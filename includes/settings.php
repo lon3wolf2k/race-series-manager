@@ -21,7 +21,80 @@ function rsm_get_settings_defaults() {
         'rest_api_events'             => 1,
         'rest_api_races'              => 1,
         'rest_api_results'            => 0,
+        'embed_extra_hosts'           => '',
     );
+}
+
+/**
+ * Normalize a newline/comma separated list of hostnames.
+ *
+ * Accepts bare hosts or full URLs, drops schemes, paths, ports and a leading
+ * "*." wildcard (subdomains of every allowed host are permitted anyway), and
+ * discards anything that is not a plausible hostname.
+ *
+ * @param string|array $raw Raw input.
+ * @return string[] Unique, lower-case hostnames.
+ */
+function rsm_parse_embed_host_list( $raw ) {
+    if ( is_array( $raw ) ) {
+        $raw = implode( "\n", $raw );
+    }
+
+    $items = preg_split( '/[\s,]+/', strtolower( (string) $raw ) );
+    $hosts = array();
+
+    foreach ( $items as $item ) {
+        $item = trim( $item );
+        if ( '' === $item ) {
+            continue;
+        }
+
+        if ( false !== strpos( $item, '//' ) ) {
+            $parsed = wp_parse_url( 0 === strpos( $item, '//' ) ? 'https:' . $item : $item );
+            $item   = isset( $parsed['host'] ) ? $parsed['host'] : '';
+        } else {
+            $item = preg_replace( '#[/:?].*$#', '', $item );
+        }
+
+        $item = preg_replace( '/^\*\./', '', $item );
+        $item = trim( $item, '.' );
+
+        // Require at least one dot so a bare TLD such as "com" cannot be added.
+        if ( ! preg_match( '/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}$/', $item ) ) {
+            continue;
+        }
+
+        $hosts[ $item ] = true;
+    }
+
+    return array_keys( $hosts );
+}
+
+/**
+ * Render a textarea listing extra embed hosts (one per line).
+ */
+function rsm_render_embed_hosts_setting_field() {
+    $settings = rsm_get_settings();
+    $value    = implode( "\n", rsm_parse_embed_host_list( $settings['embed_extra_hosts'] ) );
+    ?>
+    <textarea name="rsm_settings[embed_extra_hosts]"
+              id="rsm_settings_embed_extra_hosts"
+              rows="5"
+              class="large-text code"
+              placeholder="maps.example.com"><?php echo esc_textarea( $value ); ?></textarea>
+    <p class="description">
+        <?php esc_html_e( 'One hostname per line, e.g. www.komoot.com. Subdomains are allowed automatically. Only https iframes from these hosts or the built-in list are kept in race map and video embeds.', 'race-series-manager' ); ?>
+    </p>
+    <p class="description">
+        <?php
+        printf(
+            /* translators: %s: comma separated list of hostnames */
+            esc_html__( 'Always allowed: %s', 'race-series-manager' ),
+            '<code>' . esc_html( implode( ', ', rsm_race_get_default_embed_hosts() ) ) . '</code>'
+        );
+        ?>
+    </p>
+    <?php
 }
 
 /**
@@ -103,6 +176,10 @@ function rsm_sanitize_settings( $input ) {
     $output['rest_api_events']  = empty( $input['rest_api_events'] ) ? 0 : 1;
     $output['rest_api_races']   = empty( $input['rest_api_races'] ) ? 0 : 1;
     $output['rest_api_results'] = empty( $input['rest_api_results'] ) ? 0 : 1;
+
+    $output['embed_extra_hosts'] = isset( $input['embed_extra_hosts'] )
+        ? implode( "\n", rsm_parse_embed_host_list( $input['embed_extra_hosts'] ) )
+        : $defaults['embed_extra_hosts'];
 
     return $output;
 }
@@ -393,6 +470,23 @@ function rsm_register_settings() {
             'name'        => 'rest_api_results',
             'description' => esc_html__( 'Allow Results custom post type to appear in the REST API.', 'race-series-manager' ),
         )
+    );
+
+    add_settings_section(
+        'rsm_embed_settings',
+        esc_html__( 'Map & video embeds', 'race-series-manager' ),
+        function() {
+            echo '<p>' . esc_html__( 'Race map and video embed codes may only load iframes from trusted hosts. Embeds from any other site are removed when the race is saved and when the page is shown.', 'race-series-manager' ) . '</p>';
+        },
+        'rsm-settings'
+    );
+
+    add_settings_field(
+        'embed_extra_hosts',
+        esc_html__( 'Additional allowed hosts', 'race-series-manager' ),
+        'rsm_render_embed_hosts_setting_field',
+        'rsm-settings',
+        'rsm_embed_settings'
     );
 }
 add_action( 'admin_init', 'rsm_register_settings' );

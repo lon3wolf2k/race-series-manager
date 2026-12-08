@@ -25,27 +25,49 @@ function rsm_race_get_allowed_embed_html() {
 }
 
 /**
- * List of allowed iframe embed hostnames.
+ * Built-in iframe embed hostnames that are always allowed.
  *
  * Subdomains of these hosts are also permitted.
  *
  * @return string[]
  */
-function rsm_race_get_allowed_embed_hosts() {
+function rsm_race_get_default_embed_hosts() {
     return array(
         'plotaroute.com',
-        'www.plotaroute.com',
-        'www.youtube.com',
         'youtube.com',
+        'youtube-nocookie.com',
         'youtu.be',
-        'www.youtube-nocookie.com',
         'player.vimeo.com',
-        'vimeo.com',
         'www.google.com',
         'maps.google.com',
-        'www.openstreetmap.org',
         'openstreetmap.org',
     );
+}
+
+/**
+ * List of allowed iframe embed hostnames.
+ *
+ * Built-in hosts plus any extra hosts from Settings > Map & video embeds,
+ * filterable via `rsm_race_allowed_embed_hosts`.
+ *
+ * @return string[]
+ */
+function rsm_race_get_allowed_embed_hosts() {
+    $hosts = rsm_race_get_default_embed_hosts();
+
+    if ( function_exists( 'rsm_get_settings' ) && function_exists( 'rsm_parse_embed_host_list' ) ) {
+        $settings = rsm_get_settings();
+        $hosts    = array_merge( $hosts, rsm_parse_embed_host_list( $settings['embed_extra_hosts'] ) );
+    }
+
+    /**
+     * Filter the hostnames allowed as iframe src in race map/video embeds.
+     *
+     * @param string[] $hosts Hostnames; subdomains of each are allowed too.
+     */
+    $hosts = apply_filters( 'rsm_race_allowed_embed_hosts', $hosts );
+
+    return array_values( array_unique( array_filter( array_map( 'strtolower', (array) $hosts ) ) ) );
 }
 
 /**
@@ -169,6 +191,17 @@ function rsm_race_sanitize_embed_html( $embed ) {
     $clean = wp_kses( $embed, rsm_race_get_allowed_embed_html() );
 
     if ( false === stripos( $clean, '<iframe' ) ) {
+        return '';
+    }
+
+    // Rebuild each iframe, dropping any whose src is not https on an allowed host.
+    $clean = preg_replace_callback(
+        '/<iframe\b[^>]*>.*?<\/iframe>/is',
+        'rsm_race_sanitize_iframe_tag',
+        $clean
+    );
+
+    if ( null === $clean || false === stripos( $clean, '<iframe' ) ) {
         return '';
     }
 
@@ -366,6 +399,15 @@ function rsm_race_media_meta_box_callback( $post ) {
         <?php esc_html_e( 'Paste the iframe code from Plotaroute (or similar). It will be embedded on the race page.', 'race-series-manager' ); ?>
     </p>
     <textarea name="rsm_race_plotaroute_embed" id="rsm_race_plotaroute_embed" rows="5" class="large-text code"><?php echo esc_textarea( $plotaroute_embed ); ?></textarea>
+    <p class="description">
+        <?php
+        printf(
+            /* translators: %s: comma separated list of hostnames */
+            esc_html__( 'Allowed hosts: %s. Add more under RS Manager > Settings.', 'race-series-manager' ),
+            esc_html( implode( ', ', rsm_race_get_allowed_embed_hosts() ) )
+        );
+        ?>
+    </p>
 
     <h4 style="margin-top:1.5em;"><?php esc_html_e( 'GPX / route download URL', 'race-series-manager' ); ?></h4>
     <input type="url" name="rsm_race_route_url" id="rsm_race_route_url" value="<?php echo esc_attr( $route_url ); ?>" class="regular-text">
@@ -409,6 +451,15 @@ function rsm_race_media_meta_box_callback( $post ) {
         <?php esc_html_e( 'Paste a YouTube iframe embed code. It will appear in the Race Video section.', 'race-series-manager' ); ?>
     </p>
     <textarea name="rsm_race_video_embed" id="rsm_race_video_embed" rows="5" class="large-text code"><?php echo esc_textarea( $video_embed ); ?></textarea>
+    <p class="description">
+        <?php
+        printf(
+            /* translators: %s: comma separated list of hostnames */
+            esc_html__( 'Allowed hosts: %s. Add more under RS Manager > Settings.', 'race-series-manager' ),
+            esc_html( implode( ', ', rsm_race_get_allowed_embed_hosts() ) )
+        );
+        ?>
+    </p>
 
     <h4 style="margin-top:1.5em;"><?php esc_html_e( 'Hero image', 'race-series-manager' ); ?></h4>
     <label>
