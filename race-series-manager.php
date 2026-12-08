@@ -235,12 +235,6 @@ function rsm_template_loader( $template ) {
         }
     }
 
-    // Archive Races (αν αποφασίσουμε να το χρησιμοποιήσουμε αργότερα)
-    $archive_template = RSM_PLUGIN_DIR . 'templates/archive-cmt_race.php';
-    if ( is_post_type_archive( 'cmt_race' ) && file_exists( $archive_template ) ) {
-        return $archive_template;
-    }
-
     return $template;
 }
 add_filter( 'template_include', 'rsm_template_loader' );

@@ -44,9 +44,6 @@ function rsm_build_event_results_block( $event_id ) {
         'post_type'      => 'cmt_result',
         'post_status'    => 'publish',
         'posts_per_page' => -1,
-        'orderby'        => 'meta_value',
-        'meta_key'       => '_rsm_res_edition',
-        'order'          => 'DESC',
         'meta_query'     => array(
             array(
                 'key'   => '_rsm_res_event_id',
@@ -56,6 +53,20 @@ function rsm_build_event_results_block( $event_id ) {
     );
 
     $q = new WP_Query( $args );
+
+    // Newest edition first, comparing numbers naturally ("14th" before "9th",
+    // "2025" before "2024"). Sorting by the meta value in SQL compared text
+    // and also hid results with an empty edition.
+    usort(
+        $q->posts,
+        function ( $a, $b ) {
+            $edition_a = (string) get_post_meta( $a->ID, '_rsm_res_edition', true );
+            $edition_b = (string) get_post_meta( $b->ID, '_rsm_res_edition', true );
+            $cmp       = strnatcasecmp( $edition_b, $edition_a );
+
+            return 0 !== $cmp ? $cmp : strcmp( $b->post_date, $a->post_date );
+        }
+    );
 
     ob_start();
     ?>
