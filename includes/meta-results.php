@@ -194,8 +194,12 @@ function rsm_save_result_details( $post_id ) {
 
     $event_name   = isset( $_POST['rsm_res_event_name'] )   ? sanitize_text_field( $_POST['rsm_res_event_name'] )   : '';
     $edition      = isset( $_POST['rsm_res_edition'] )      ? sanitize_text_field( $_POST['rsm_res_edition'] )      : '';
-    $linked_event = isset( $_POST['rsm_res_event_id'] )     ? intval( $_POST['rsm_res_event_id'] )                  : 0;
-    $pdf_id       = isset( $_POST['rsm_res_pdf_id'] )       ? intval( $_POST['rsm_res_pdf_id'] )                    : 0;
+    $linked_event = isset( $_POST['rsm_res_event_id'] )     ? absint( $_POST['rsm_res_event_id'] )                  : 0;
+    $pdf_id       = isset( $_POST['rsm_res_pdf_id'] )       ? rsm_sanitize_attachment_id( wp_unslash( $_POST['rsm_res_pdf_id'] ) ) : 0;
+
+    if ( $linked_event && 'cmt_event' !== get_post_type( $linked_event ) ) {
+        $linked_event = 0;
+    }
     $external_url = isset( $_POST['rsm_res_external_url'] ) ? esc_url_raw( $_POST['rsm_res_external_url'] )         : '';
 
     update_post_meta( $post_id, '_rsm_res_event_name',   $event_name );

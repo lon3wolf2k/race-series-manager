@@ -61,7 +61,7 @@ use Dompdf\Options;
 
 function rsm_race_get_pdf_image_src_from_attachment( $attachment_id ) {
     $attachment_id = intval( $attachment_id );
-    if ( ! $attachment_id ) {
+    if ( ! $attachment_id || ! wp_attachment_is_image( $attachment_id ) ) {
         return '';
     }
 
@@ -101,11 +101,17 @@ function rsm_maybe_output_race_booklet_pdf() {
         wp_die( esc_html__( 'Race not found for PDF generation.', 'race-series-manager' ) );
     }
 
+    if ( post_password_required( $race_id ) ) {
+        wp_die( esc_html__( 'This race is password protected.', 'race-series-manager' ), '', array( 'response' => 403 ) );
+    }
+
     $filename = rsm_race_booklet_download_name( $race_id );
 
     // Serve a cached copy when the race and its event have not changed.
-    // Only published races are cached: the cache folder is publicly reachable.
-    $cache_file = 'publish' === get_post_status( $race_id ) ? rsm_race_booklet_cache_path( $race_id ) : '';
+    // Only published races without a password are cached: the cache folder
+    // is publicly reachable.
+    $cacheable  = 'publish' === get_post_status( $race_id ) && '' === get_post_field( 'post_password', $race_id );
+    $cache_file = $cacheable ? rsm_race_booklet_cache_path( $race_id ) : '';
     if ( $cache_file && is_readable( $cache_file ) ) {
         rsm_send_race_booklet( file_get_contents( $cache_file ), $filename );
     }

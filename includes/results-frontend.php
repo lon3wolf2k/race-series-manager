@@ -185,8 +185,8 @@ function rsm_maybe_render_event_results_page() {
     }
 
     $event_id = get_queried_object_id();
-    if ( ! $event_id ) {
-        return;
+    if ( ! $event_id || post_password_required( $event_id ) ) {
+        return; // Password-protected events show the normal page with the password form.
     }
 
     // Βάζουμε status 200 και φορτώνουμε κανονικά το header/footer του theme.

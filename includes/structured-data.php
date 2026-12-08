@@ -267,7 +267,7 @@ function rsm_print_structured_data() {
         return;
     }
 
-    if ( empty( $schema ) ) {
+    if ( empty( $schema ) || post_password_required( get_queried_object_id() ) ) {
         return;
     }
 
@@ -441,7 +441,11 @@ function rsm_maybe_output_race_ics() {
     }
 
     $race_id = get_queried_object_id();
-    $ics     = rsm_build_race_ics( $race_id );
+    if ( post_password_required( $race_id ) ) {
+        wp_die( esc_html__( 'This race is password protected.', 'race-series-manager' ), '', array( 'response' => 403 ) );
+    }
+
+    $ics = rsm_build_race_ics( $race_id );
 
     if ( '' === $ics ) {
         wp_die( esc_html__( 'This race has no date yet.', 'race-series-manager' ), '', array( 'response' => 404 ) );

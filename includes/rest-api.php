@@ -5,26 +5,91 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Determine whether a post's meta should be publicly readable over REST.
+ * Who may change an RS Manager meta field over REST.
  *
- * @param bool        $allowed   Existing allowed value.
- * @param string      $meta_key  Meta key.
- * @param int         $object_id Post ID.
- * @param int         $user_id   Current user ID.
- * @param string|array $cap      Capability name(s).
- * @param array       $caps      Primitive capabilities.
+ * WordPress calls this only for writes (add, update, delete); reading meta
+ * follows the post's own read permission. Only users who can edit the post
+ * may change its fields.
+ *
+ * @param bool   $allowed   Existing allowed value.
+ * @param string $meta_key  Meta key.
+ * @param int    $object_id Post ID.
  *
  * @return bool
  */
-function rsm_rest_allow_public_meta( $allowed, $meta_key, $object_id, $user_id, $cap, $caps ) {
-    $post = get_post( $object_id );
-
-    if ( $post && is_post_publicly_viewable( $post ) ) {
-        return true;
-    }
-
+function rsm_rest_meta_auth( $allowed, $meta_key, $object_id ) {
     return current_user_can( 'edit_post', $object_id );
 }
+
+/**
+ * Clean a meta value written over REST with the same rules as the edit
+ * screen and the data import, so the API cannot store unfiltered values.
+ *
+ * @param mixed  $value    Meta value.
+ * @param string $meta_key Meta key.
+ *
+ * @return mixed
+ */
+function rsm_rest_sanitize_meta( $value, $meta_key ) {
+    if ( '_rsm_race_gallery_ids' === $meta_key ) {
+        return rsm_sanitize_gallery_ids( is_array( $value ) ? $value : (string) $value );
+    }
+
+    if ( is_array( $value ) || is_object( $value ) ) {
+        return '';
+    }
+
+    if ( in_array( $meta_key, array( '_rsm_race_show_hero', '_rsm_race_show_gpx_map' ), true ) ) {
+        return ( true === $value || '1' === (string) $value ) ? '1' : '0';
+    }
+
+    $clean = rsm_sanitize_imported_meta_value( $meta_key, $value );
+
+    if ( null === $clean ) {
+        $attachment_kinds = rsm_get_attachment_meta_kinds();
+        return isset( $attachment_kinds[ $meta_key ] ) ? 0 : '';
+    }
+
+    return $clean;
+}
+
+/**
+ * Hide RS Manager fields of password-protected posts in REST responses
+ * until the right password is sent, as WordPress does for the content.
+ *
+ * @param WP_REST_Response $response Response.
+ * @param WP_Post          $post     Post.
+ * @param WP_REST_Request  $request  Request.
+ *
+ * @return WP_REST_Response
+ */
+function rsm_rest_hide_protected_fields( $response, $post, $request ) {
+    if ( '' === $post->post_password || current_user_can( 'edit_post', $post->ID ) ) {
+        return $response;
+    }
+
+    if ( hash_equals( $post->post_password, (string) $request['password'] ) ) {
+        return $response;
+    }
+
+    $data = $response->get_data();
+
+    if ( isset( $data['meta'] ) && is_array( $data['meta'] ) ) {
+        foreach ( array_keys( $data['meta'] ) as $key ) {
+            if ( 0 === strpos( $key, '_rsm_' ) ) {
+                unset( $data['meta'][ $key ] );
+            }
+        }
+    }
+
+    unset( $data['gpx_file_url'] );
+
+    $response->set_data( $data );
+
+    return $response;
+}
+add_filter( 'rest_prepare_cmt_event', 'rsm_rest_hide_protected_fields', 10, 3 );
+add_filter( 'rest_prepare_cmt_race', 'rsm_rest_hide_protected_fields', 10, 3 );
 
 /**
  * Apply REST visibility preferences to custom post types.
@@ -103,7 +168,8 @@ function rsm_register_event_rest_meta() {
                         'type' => $schema['type'],
                     ),
                 ),
-                'auth_callback' => 'rsm_rest_allow_public_meta',
+                'auth_callback'     => 'rsm_rest_meta_auth',
+                'sanitize_callback' => 'rsm_rest_sanitize_meta',
             )
         );
     }
@@ -159,7 +225,8 @@ function rsm_register_race_rest_meta() {
                 'show_in_rest'  => array(
                     'schema' => $schema_definition,
                 ),
-                'auth_callback' => 'rsm_rest_allow_public_meta',
+                'auth_callback'     => 'rsm_rest_meta_auth',
+                'sanitize_callback' => 'rsm_rest_sanitize_meta',
             )
         );
     }

@@ -200,6 +200,10 @@ function rsm_get_race_showcase_image_url( $race_id ) {
  * @return string
  */
 function rsm_get_race_showcase_markup( $event_id, $race_count ) {
+    if ( $event_id && ! rsm_post_is_viewable( $event_id, 'cmt_event' ) ) {
+        return '';
+    }
+
     $races = rsm_get_race_showcase_races( $event_id, $race_count );
     $settings = function_exists( 'rsm_get_settings' ) ? rsm_get_settings() : array();
     $aspect_ratio = isset( $settings['race_showcase_aspect_ratio'] ) ? $settings['race_showcase_aspect_ratio'] : '4:3';
@@ -282,7 +286,7 @@ function rsm_get_event_banner_markup( $event_id, $title = '' ) {
 
     $event_id = absint( $event_id );
 
-    if ( ! $event_id ) {
+    if ( ! $event_id || ! rsm_post_is_viewable( $event_id, 'cmt_event' ) ) {
         return '<p>' . esc_html__( 'No event selected.', 'race-series-manager' ) . '</p>';
     }
 

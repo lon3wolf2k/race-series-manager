@@ -40,3 +40,103 @@ function rsm_local_datetime_to_timestamp( $date, $time = '' ) {
 
     return $datetime->getTimestamp();
 }
+
+/**
+ * Validate an attachment ID before it is saved in race, event or result meta.
+ *
+ * The ID must be an existing attachment of the expected kind, and when it
+ * belongs to a post the current user cannot read (e.g. someone else's private
+ * draft), it is refused.
+ *
+ * @param mixed  $id   Attachment ID.
+ * @param string $kind 'image', 'gpx' or 'any'.
+ *
+ * @return int Attachment ID, or 0 when it is not acceptable.
+ */
+function rsm_sanitize_attachment_id( $id, $kind = 'any' ) {
+    $id = absint( $id );
+
+    if ( ! $id || 'attachment' !== get_post_type( $id ) ) {
+        return 0;
+    }
+
+    $parent = (int) wp_get_post_parent_id( $id );
+    if ( $parent && is_user_logged_in() && ! current_user_can( 'read_post', $parent ) ) {
+        return 0;
+    }
+
+    if ( 'image' === $kind && ! wp_attachment_is_image( $id ) ) {
+        return 0;
+    }
+
+    if ( 'gpx' === $kind ) {
+        $file = (string) get_attached_file( $id );
+        $ext  = strtolower( pathinfo( $file, PATHINFO_EXTENSION ) );
+        $mime = (string) get_post_mime_type( $id );
+
+        if ( ! in_array( $ext, array( 'gpx', 'xml' ), true ) && false === strpos( $mime, 'gpx' ) && false === strpos( $mime, 'xml' ) ) {
+            return 0;
+        }
+    }
+
+    return $id;
+}
+
+/**
+ * Meta keys that hold a single attachment ID, with the kind each expects.
+ *
+ * @return array Meta key => kind for rsm_sanitize_attachment_id().
+ */
+function rsm_get_attachment_meta_kinds() {
+    return array(
+        '_thumbnail_id'           => 'image',
+        '_rsm_event_logo_id'      => 'image',
+        '_rsm_race_static_map_id' => 'image',
+        '_rsm_race_elev_chart_id' => 'image',
+        '_rsm_race_gpx_file_id'   => 'gpx',
+        '_rsm_res_pdf_id'         => 'any',
+    );
+}
+
+/**
+ * Clean a list of gallery image IDs.
+ *
+ * @param mixed $ids Array or comma-separated string of IDs.
+ *
+ * @return int[]
+ */
+function rsm_sanitize_gallery_ids( $ids ) {
+    if ( ! is_array( $ids ) ) {
+        $ids = explode( ',', (string) $ids );
+    }
+
+    $clean = array();
+    foreach ( $ids as $id ) {
+        $id = rsm_sanitize_attachment_id( is_scalar( $id ) ? trim( (string) $id ) : 0, 'image' );
+        if ( $id && ! in_array( $id, $clean, true ) ) {
+            $clean[] = $id;
+        }
+    }
+
+    return $clean;
+}
+
+/**
+ * Whether the current visitor may see a race or event that a shortcode,
+ * widget or block refers to: published (or readable by the current user)
+ * and not waiting for a post password.
+ *
+ * @param int    $post_id   Post ID.
+ * @param string $post_type Expected post type.
+ *
+ * @return bool
+ */
+function rsm_post_is_viewable( $post_id, $post_type ) {
+    $post = get_post( $post_id );
+
+    if ( ! $post || $post_type !== $post->post_type || post_password_required( $post ) ) {
+        return false;
+    }
+
+    return is_post_publicly_viewable( $post ) || current_user_can( 'read_post', $post->ID );
+}

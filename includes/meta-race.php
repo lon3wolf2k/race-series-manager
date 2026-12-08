@@ -726,7 +726,10 @@ function rsm_save_race_meta( $post_id ) {
             return;
         }
 
-        $event_id         = isset( $_POST['rsm_race_event_id'] ) ? intval( $_POST['rsm_race_event_id'] ) : 0;
+        $event_id         = isset( $_POST['rsm_race_event_id'] ) ? absint( $_POST['rsm_race_event_id'] ) : 0;
+        if ( $event_id && 'cmt_event' !== get_post_type( $event_id ) ) {
+            $event_id = 0;
+        }
         $distance         = isset( $_POST['rsm_race_distance'] ) ? sanitize_text_field( $_POST['rsm_race_distance'] ) : '';
         $elevation        = isset( $_POST['rsm_race_elevation'] ) ? sanitize_text_field( $_POST['rsm_race_elevation'] ) : '';
         $date             = isset( $_POST['rsm_race_date'] ) ? sanitize_text_field( $_POST['rsm_race_date'] ) : '';
@@ -787,24 +790,16 @@ function rsm_save_race_meta( $post_id ) {
             : '';
 
         $gallery_ids = isset( $_POST['rsm_race_gallery_ids'] )
-            ? sanitize_text_field( $_POST['rsm_race_gallery_ids'] )
+            ? sanitize_text_field( wp_unslash( $_POST['rsm_race_gallery_ids'] ) )
             : '';
 
-        $static_map  = isset( $_POST['rsm_race_static_map_id'] ) ? intval( $_POST['rsm_race_static_map_id'] ) : 0;
-        $elev_chart  = isset( $_POST['rsm_race_elev_chart_id'] ) ? intval( $_POST['rsm_race_elev_chart_id'] ) : 0;
-        $gpx_file_id = isset( $_POST['rsm_race_gpx_file_id'] ) ? intval( $_POST['rsm_race_gpx_file_id'] ) : 0;
+        // Attachment IDs must point to an existing attachment of the right kind.
+        $static_map  = isset( $_POST['rsm_race_static_map_id'] ) ? rsm_sanitize_attachment_id( wp_unslash( $_POST['rsm_race_static_map_id'] ), 'image' ) : 0;
+        $elev_chart  = isset( $_POST['rsm_race_elev_chart_id'] ) ? rsm_sanitize_attachment_id( wp_unslash( $_POST['rsm_race_elev_chart_id'] ), 'image' ) : 0;
+        $gpx_file_id = isset( $_POST['rsm_race_gpx_file_id'] ) ? rsm_sanitize_attachment_id( wp_unslash( $_POST['rsm_race_gpx_file_id'] ), 'gpx' ) : 0;
         $show_hero   = isset( $_POST['rsm_race_show_hero'] ) && '1' === $_POST['rsm_race_show_hero'] ? '1' : '0';
 
-        $gallery_array = array();
-        if ( ! empty( $gallery_ids ) ) {
-            $parts = array_map( 'trim', explode( ',', $gallery_ids ) );
-            foreach ( $parts as $pid ) {
-                $pid = intval( $pid );
-                if ( $pid ) {
-                    $gallery_array[] = $pid;
-                }
-            }
-        }
+        $gallery_array = '' === $gallery_ids ? array() : rsm_sanitize_gallery_ids( $gallery_ids );
 
         update_post_meta( $post_id, '_rsm_race_plotaroute_embed', $plot_embed );
         update_post_meta( $post_id, '_rsm_race_route_url',        $route_url );

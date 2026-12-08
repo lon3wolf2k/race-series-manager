@@ -12,6 +12,12 @@ get_header();
 while ( have_posts() ) :
     the_post();
 
+    // Password-protected: show only the password form, none of the details.
+    if ( post_password_required() ) {
+        echo '<div class="rsm-password-protected">' . get_the_password_form() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core form.
+        continue;
+    }
+
     $race_id = get_the_ID();
 
     // Βασικά meta

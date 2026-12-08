@@ -15,20 +15,16 @@ function rsm_resolve_event_id( $event_attr ) {
         return 0;
     }
 
-    // If numeric, treat as ID.
+    // If numeric, treat as ID; otherwise assume slug.
     if ( is_numeric( $event_attr ) ) {
-        return intval( $event_attr );
+        $event_id = absint( $event_attr );
+    } else {
+        $event    = get_page_by_path( sanitize_title( $event_attr ), OBJECT, 'cmt_event' );
+        $event_id = $event ? $event->ID : 0;
     }
 
-    // Assume slug.
-    $slug  = sanitize_title( $event_attr );
-    $event = get_page_by_path( $slug, OBJECT, 'cmt_event' );
-
-    if ( $event ) {
-        return $event->ID;
-    }
-
-    return 0;
+    // Drafts, private and password-protected events stay hidden.
+    return ( $event_id && rsm_post_is_viewable( $event_id, 'cmt_event' ) ) ? $event_id : 0;
 }
 
 /**
@@ -43,17 +39,14 @@ function rsm_resolve_race_id( $race_attr ) {
     }
 
     if ( is_numeric( $race_attr ) ) {
-        return intval( $race_attr );
+        $race_id = absint( $race_attr );
+    } else {
+        $race    = get_page_by_path( sanitize_title( $race_attr ), OBJECT, 'cmt_race' );
+        $race_id = $race ? $race->ID : 0;
     }
 
-    $slug = sanitize_title( $race_attr );
-    $race = get_page_by_path( $slug, OBJECT, 'cmt_race' );
-
-    if ( $race ) {
-        return $race->ID;
-    }
-
-    return 0;
+    // Drafts, private and password-protected races stay hidden.
+    return ( $race_id && rsm_post_is_viewable( $race_id, 'cmt_race' ) ) ? $race_id : 0;
 }
 
 /**

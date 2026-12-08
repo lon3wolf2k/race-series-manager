@@ -930,14 +930,7 @@ function rsm_sanitize_imported_meta_value( $meta_key, $value ) {
     }
 
     if ( '_rsm_race_gallery_ids' === $meta_key ) {
-        $ids = array();
-        foreach ( (array) $value as $id ) {
-            $id = absint( $id );
-            if ( $id && 'attachment' === get_post_type( $id ) ) {
-                $ids[] = $id;
-            }
-        }
-        return $ids;
+        return rsm_sanitize_gallery_ids( (array) $value );
     }
 
     if ( is_array( $value ) || '_rsm_res_table' === $meta_key ) {
@@ -951,22 +944,17 @@ function rsm_sanitize_imported_meta_value( $meta_key, $value ) {
 
     $value = (string) $value;
 
-    // Attachment references: keep only if the attachment exists on this site.
-    $attachment_keys = array(
-        '_thumbnail_id',
-        '_rsm_event_logo_id',
-        '_rsm_race_static_map_id',
-        '_rsm_race_elev_chart_id',
-        '_rsm_race_gpx_file_id',
-        '_rsm_res_pdf_id',
-    );
-    if ( in_array( $meta_key, $attachment_keys, true ) ) {
-        $id = absint( $value );
-        return ( $id && 'attachment' === get_post_type( $id ) ) ? $id : null;
+    // Attachment references: keep only if an attachment of the right kind
+    // exists on this site.
+    $attachment_kinds = rsm_get_attachment_meta_kinds();
+    if ( isset( $attachment_kinds[ $meta_key ] ) ) {
+        $id = rsm_sanitize_attachment_id( $value, $attachment_kinds[ $meta_key ] );
+        return $id ? $id : null;
     }
 
     if ( in_array( $meta_key, array( '_rsm_race_event_id', '_rsm_res_event_id' ), true ) ) {
-        return absint( $value );
+        $id = absint( $value );
+        return ( $id && 'cmt_event' === get_post_type( $id ) ) ? $id : 0;
     }
 
     if ( in_array( $meta_key, array( '_rsm_race_plotaroute_embed', '_rsm_race_video_embed' ), true ) ) {
