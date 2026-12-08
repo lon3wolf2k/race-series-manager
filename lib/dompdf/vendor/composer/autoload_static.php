@@ -4,8 +4,13 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit4a9d4cf747e4313ccce026c5290258f3
+class ComposerStaticInit302eb8bf437897533bbc30a0030b43e8
 {
+    public static $files = array (
+        '0174385c3be07e86008907d06ee66531' => __DIR__ . '/..' . '/sabberworm/php-css-parser/src/Rule/Rule.php',
+        '98aea6e41b9cb79b379b10f37ba1f0b7' => __DIR__ . '/..' . '/sabberworm/php-css-parser/src/RuleSet/RuleContainer.php',
+    );
+
     public static $prefixLengthsPsr4 = array (
         'S' => 
         array (
@@ -57,9 +62,9 @@ class ComposerStaticInit4a9d4cf747e4313ccce026c5290258f3
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit4a9d4cf747e4313ccce026c5290258f3::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit4a9d4cf747e4313ccce026c5290258f3::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit4a9d4cf747e4313ccce026c5290258f3::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit302eb8bf437897533bbc30a0030b43e8::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit302eb8bf437897533bbc30a0030b43e8::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit302eb8bf437897533bbc30a0030b43e8::$classMap;
 
         }, null, ClassLoader::class);
     }
