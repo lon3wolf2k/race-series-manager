@@ -194,18 +194,22 @@ function rsm_race_sanitize_embed_html( $embed ) {
         return '';
     }
 
-    // Rebuild each iframe, dropping any whose src is not https on an allowed host.
-    $clean = preg_replace_callback(
-        '/<iframe\b[^>]*>.*?<\/iframe>/is',
-        'rsm_race_sanitize_iframe_tag',
-        $clean
-    );
-
-    if ( null === $clean || false === stripos( $clean, '<iframe' ) ) {
+    // Rebuild every iframe opening tag, closed or not, dropping any whose src
+    // is not https on an allowed host. Only the rebuilt tags are kept, so an
+    // unclosed or self-closing iframe cannot slip past the allow-list.
+    if ( ! preg_match_all( '/<iframe\b[^>]*>/i', $clean, $matches ) ) {
         return '';
     }
 
-    return trim( $clean );
+    $iframes = array();
+    foreach ( $matches[0] as $tag ) {
+        $rebuilt = rsm_race_sanitize_iframe_tag( $tag );
+        if ( '' !== $rebuilt ) {
+            $iframes[] = $rebuilt;
+        }
+    }
+
+    return implode( "\n", $iframes );
 }
 
 /**
