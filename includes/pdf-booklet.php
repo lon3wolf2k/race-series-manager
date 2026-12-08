@@ -96,9 +96,18 @@ function rsm_maybe_output_race_booklet_pdf() {
         return;
     }
 
-    $nonce = isset( $_GET['rsm_booklet_nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['rsm_booklet_nonce'] ) ) : '';
-    if ( ! $nonce || ! wp_verify_nonce( $nonce, 'rsm_booklet_' . get_queried_object_id() ) ) {
-        wp_die( esc_html__( 'Invalid booklet request.', 'race-series-manager' ) );
+    $race_id = get_queried_object_id();
+    if ( ! $race_id ) {
+        wp_die( esc_html__( 'Race not found for PDF generation.', 'race-series-manager' ) );
+    }
+
+    $filename = rsm_race_booklet_download_name( $race_id );
+
+    // Serve a cached copy when the race and its event have not changed.
+    // Only published races are cached: the cache folder is publicly reachable.
+    $cache_file = 'publish' === get_post_status( $race_id ) ? rsm_race_booklet_cache_path( $race_id ) : '';
+    if ( $cache_file && is_readable( $cache_file ) ) {
+        rsm_send_race_booklet( file_get_contents( $cache_file ), $filename );
     }
 
     if ( ! class_exists( '\Dompdf\Dompdf' ) ) {
@@ -108,11 +117,6 @@ function rsm_maybe_output_race_booklet_pdf() {
                 'race-series-manager'
             )
         );
-    }
-
-    $race_id = get_queried_object_id();
-    if ( ! $race_id ) {
-        wp_die( esc_html__( 'Race not found for PDF generation.', 'race-series-manager' ) );
     }
 
     $html = rsm_build_race_booklet_html( $race_id );
@@ -137,12 +141,144 @@ function rsm_maybe_output_race_booklet_pdf() {
     $dompdf->setPaper( 'A4', 'portrait' );
     $dompdf->render();
 
-    $filename = sanitize_title( get_the_title( $race_id ) ) . '-booklet.pdf';
+    $pdf = $dompdf->output();
 
-    $dompdf->stream( $filename, array( 'Attachment' => true ) );
-    exit;
+    if ( $cache_file ) {
+        rsm_store_race_booklet_cache( $race_id, $cache_file, $pdf );
+    }
+
+    rsm_send_race_booklet( $pdf, $filename );
 }
 add_action( 'template_redirect', 'rsm_maybe_output_race_booklet_pdf' );
+
+/**
+ * Directory that holds cached booklet PDFs.
+ *
+ * @return string Empty string when uploads are unavailable.
+ */
+function rsm_race_booklet_cache_dir() {
+    $uploads = wp_upload_dir( null, false );
+    if ( ! empty( $uploads['error'] ) || empty( $uploads['basedir'] ) ) {
+        return '';
+    }
+
+    return trailingslashit( $uploads['basedir'] ) . 'rsm-booklets';
+}
+
+/**
+ * Cache file path for a race booklet. The name changes whenever the race,
+ * its event or the plugin version changes, so stale copies are never served.
+ *
+ * @param int $race_id Race post ID.
+ *
+ * @return string
+ */
+function rsm_race_booklet_cache_path( $race_id ) {
+    $dir = rsm_race_booklet_cache_dir();
+    if ( ! $dir ) {
+        return '';
+    }
+
+    $race     = get_post( $race_id );
+    $event_id = absint( get_post_meta( $race_id, '_rsm_race_event_id', true ) );
+    $event    = $event_id ? get_post( $event_id ) : null;
+
+    $key = implode(
+        '|',
+        array(
+            RSM_PLUGIN_VERSION,
+            $race ? $race->post_modified_gmt : '',
+            $event ? $event->post_modified_gmt : '',
+            determine_locale(),
+        )
+    );
+
+    return $dir . '/' . absint( $race_id ) . '-' . md5( $key ) . '.pdf';
+}
+
+/**
+ * Write a booklet to the cache and drop older copies for the same race.
+ *
+ * @param int    $race_id    Race post ID.
+ * @param string $cache_file Target path.
+ * @param string $pdf        PDF bytes.
+ */
+function rsm_store_race_booklet_cache( $race_id, $cache_file, $pdf ) {
+    $dir = dirname( $cache_file );
+
+    if ( ! wp_mkdir_p( $dir ) ) {
+        return;
+    }
+
+    if ( ! file_exists( $dir . '/index.php' ) ) {
+        file_put_contents( $dir . '/index.php', "<?php\n// Silence is golden.\n" );
+    }
+
+    foreach ( (array) glob( $dir . '/' . absint( $race_id ) . '-*.pdf' ) as $old ) {
+        if ( $old && $old !== $cache_file ) {
+            wp_delete_file( $old );
+        }
+    }
+
+    file_put_contents( $cache_file, $pdf, LOCK_EX );
+}
+
+/**
+ * Download file name for a booklet. Falls back to the race ID when the title
+ * has no Latin characters (e.g. Greek titles would otherwise be URL-encoded).
+ *
+ * @param int $race_id Race post ID.
+ *
+ * @return string
+ */
+function rsm_race_booklet_download_name( $race_id ) {
+    $slug = sanitize_title( remove_accents( get_the_title( $race_id ) ) );
+
+    if ( '' === $slug || false !== strpos( $slug, '%' ) ) {
+        $slug = 'race-' . absint( $race_id );
+    }
+
+    return $slug . '-booklet.pdf';
+}
+
+/**
+ * Send PDF bytes as a download and stop.
+ *
+ * @param string $pdf      PDF bytes.
+ * @param string $filename Download file name.
+ */
+function rsm_send_race_booklet( $pdf, $filename ) {
+    status_header( 200 );
+    header( 'Content-Type: application/pdf' );
+    header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
+    header( 'Content-Length: ' . strlen( $pdf ) );
+    header( 'X-Robots-Tag: noindex' );
+    echo $pdf; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+    exit;
+}
+
+/**
+ * Remove cached booklets when a race is deleted.
+ *
+ * @param int $post_id Post ID being deleted.
+ */
+function rsm_delete_race_booklet_cache( $post_id ) {
+    if ( 'cmt_race' !== get_post_type( $post_id ) ) {
+        return;
+    }
+
+    $dir = rsm_race_booklet_cache_dir();
+    if ( ! $dir ) {
+        return;
+    }
+
+    foreach ( (array) glob( $dir . '/' . absint( $post_id ) . '-*.pdf' ) as $file ) {
+        if ( $file ) {
+            wp_delete_file( $file );
+        }
+    }
+}
+add_action( 'before_delete_post', 'rsm_delete_race_booklet_cache' );
 
 // -----------------------------------------------------------------------------
 // Build HTML
