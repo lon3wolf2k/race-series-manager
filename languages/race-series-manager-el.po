@@ -1107,11 +1107,11 @@ msgstr ""
 
 #: includes/results-frontend.php:106
 msgid "Open results page"
-msgstr ""
+msgstr "Άνοιγμα σελίδας αποτελεσμάτων"
 
 #: includes/results-frontend.php:109
 msgid "Open results PDF"
-msgstr ""
+msgstr "Άνοιγμα PDF αποτελεσμάτων"
 
 #: includes/admin-menu.php:206
 msgid "Open settings"
@@ -2080,3 +2080,104 @@ msgstr ""
 #: includes/meta-race.php:235 includes/meta-results.php:85
 msgid "— None —"
 msgstr ""
+
+msgid "Add to calendar (.ics)"
+msgstr "Προσθήκη στο ημερολόγιο (.ics)"
+
+msgid "All editions"
+msgstr "Όλες οι διοργανώσεις"
+
+msgid "Google Calendar"
+msgstr "Google Calendar"
+
+#, php-format
+msgid "Results for %1$s %2$s"
+msgstr "Αποτελέσματα %1$s %2$s"
+
+msgid "Show an interactive map and elevation profile from this GPX file on the race page"
+msgstr "Εμφάνιση διαδραστικού χάρτη και υψομετρικού προφίλ από αυτό το αρχείο GPX στη σελίδα του αγώνα"
+
+msgid "View results table"
+msgstr "Πίνακας αποτελεσμάτων"
+
+#, php-format
+msgid "All: %s"
+msgstr "Όλα: %s"
+
+msgid "Ascent"
+msgstr "Θετική υψομετρική"
+
+msgid "Cancelled"
+msgstr "Ακυρώθηκε"
+
+msgid "Clear"
+msgstr "Καθαρισμός"
+
+msgid "Finish"
+msgstr "Τερματισμός"
+
+msgid "Interactive route map"
+msgstr "Διαδραστικός χάρτης διαδρομής"
+
+msgid "Load CSV file…"
+msgstr "Φόρτωση αρχείου CSV…"
+
+msgid "Max altitude"
+msgstr "Μέγιστο υψόμετρο"
+
+msgid "No runners match your search."
+msgstr "Κανένας δρομέας δεν ταιριάζει με την αναζήτηση."
+
+msgid "Paste the results exported from your timing system, or load a .csv file. The first row must contain the column names (e.g. Rank, Bib, Name, Category, Time). Commas, semicolons and tabs are all accepted."
+msgstr "Επικολλήστε τα αποτελέσματα από το σύστημα χρονομέτρησης ή φορτώστε ένα αρχείο .csv. Η πρώτη γραμμή πρέπει να έχει τα ονόματα των στηλών (π.χ. Θέση, Αριθμός, Ονοματεπώνυμο, Κατηγορία, Χρόνος). Γίνονται δεκτά κόμμα, ερωτηματικό και tab ως διαχωριστικά."
+
+msgid "Postponed"
+msgstr "Αναβλήθηκε"
+
+msgid "Race status"
+msgstr "Κατάσταση αγώνα"
+
+msgid "Results table (CSV)"
+msgstr "Πίνακας αποτελεσμάτων (CSV)"
+
+#, php-format
+msgid "Saved table: %1$d rows. Columns: %2$s"
+msgstr "Αποθηκευμένος πίνακας: %1$d γραμμές. Στήλες: %2$s"
+
+msgid "Scheduled"
+msgstr "Προγραμματισμένος"
+
+msgid "Search name, bib, club…"
+msgstr "Αναζήτηση ονόματος, αριθμού, συλλόγου…"
+
+msgid "Search runners"
+msgstr "Αναζήτηση δρομέων"
+
+#, php-format
+msgid "Showing %1$s of %2$s"
+msgstr "Εμφανίζονται %1$s από %2$s"
+
+msgid "Shown as a badge on the site. Cancelled, postponed and sold out races hide the registration button and are skipped by countdowns."
+msgstr "Εμφανίζεται ως σήμα στο site. Στους αγώνες που ακυρώθηκαν, αναβλήθηκαν ή είναι sold out κρύβεται το κουμπί εγγραφής, και η αντίστροφη μέτρηση τους παραλείπει."
+
+msgid "Sold out"
+msgstr "Sold out"
+
+msgid "Status"
+msgstr "Κατάσταση"
+
+msgid "The route map could not be loaded."
+msgstr "Δεν ήταν δυνατή η φόρτωση του χάρτη διαδρομής."
+
+msgid "This race has no date yet."
+msgstr "Ο αγώνας δεν έχει ακόμη ημερομηνία."
+
+#, php-format
+msgid "Up to %d rows. Visitors can search by name or bib and filter columns such as race, category or gender."
+msgstr "Έως %d γραμμές. Οι επισκέπτες μπορούν να αναζητήσουν με όνομα ή αριθμό και να φιλτράρουν στήλες όπως αγώνας, κατηγορία ή φύλο."
+
+#, php-format
+msgid "%d item was skipped because an item with the same slug already exists."
+msgid_plural "%d items were skipped because items with the same slug already exist."
+msgstr[0] "Παραλείφθηκε %d στοιχείο, γιατί υπάρχει ήδη στοιχείο με το ίδιο slug."
+msgstr[1] "Παραλείφθηκαν %d στοιχεία, γιατί υπάρχουν ήδη στοιχεία με το ίδιο slug."
