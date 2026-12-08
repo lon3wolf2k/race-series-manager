@@ -40,6 +40,7 @@ add_action( 'plugins_loaded', 'rsm_load_textdomain' );
 // -----------------------------------------------------------------------------
 // Includes
 // -----------------------------------------------------------------------------
+require_once RSM_PLUGIN_DIR . 'includes/helpers.php';
 require_once RSM_PLUGIN_DIR . 'includes/post-types.php';
 require_once RSM_PLUGIN_DIR . 'includes/admin-menu.php';
 require_once RSM_PLUGIN_DIR . 'includes/admin-help.php';

@@ -192,7 +192,7 @@ function rsm_event_overview_shortcode( $atts ) {
 
                     $race_date_formatted = '';
                     if ( $race_date ) {
-                        $ts = strtotime( $race_date );
+                        $ts = rsm_local_datetime_to_timestamp( $race_date );
                         if ( $ts ) {
                             $race_date_formatted = wp_date( $date_format, $ts );
                         }
@@ -200,7 +200,7 @@ function rsm_event_overview_shortcode( $atts ) {
 
                     $start_time_formatted = '';
                     if ( $start_time ) {
-                        $ts = strtotime( $start_time );
+                        $ts = rsm_local_datetime_to_timestamp( $race_date ? $race_date : wp_date( 'Y-m-d' ), $start_time );
                         if ( $ts ) {
                             $start_time_formatted = wp_date( get_option( 'time_format' ), $ts );
                         }

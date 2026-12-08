@@ -64,11 +64,7 @@ function rsm_get_event_next_race_datetime( $event_id ) {
     $display_override = get_post_meta( $event_id, '_rsm_event_display_date', true );
 
     if ( $event_date ) {
-        $timestamp = strtotime( trim( $event_date . ' ' . $event_time ) );
-
-        if ( ! $timestamp ) {
-            $timestamp = strtotime( $event_date );
-        }
+        $timestamp = rsm_local_datetime_to_timestamp( $event_date, $event_time );
 
         if ( $timestamp ) {
             $result['display'] = wp_date( $date_format, $timestamp );
@@ -107,7 +103,7 @@ function rsm_get_event_next_race_datetime( $event_id ) {
         return $result;
     }
 
-    $now          = current_time( 'timestamp' );
+    $now          = time();
     $fallback     = null;
     $fallback_id  = 0;
 
@@ -119,8 +115,7 @@ function rsm_get_event_next_race_datetime( $event_id ) {
         }
 
         $start_time = get_post_meta( $race->ID, '_rsm_race_start_time', true );
-        $datetime   = trim( $race_date . ' ' . $start_time );
-        $timestamp  = strtotime( $datetime );
+        $timestamp  = rsm_local_datetime_to_timestamp( $race_date, $start_time );
 
         if ( ! $timestamp ) {
             continue;
