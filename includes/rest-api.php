@@ -143,6 +143,8 @@ function rsm_register_race_rest_meta() {
         '_rsm_race_elev_chart_id'        => array( 'type' => 'integer' ),
         '_rsm_race_gpx_file_id'          => array( 'type' => 'integer' ),
         '_rsm_race_show_hero'            => array( 'type' => 'boolean' ),
+        '_rsm_race_status'               => array( 'type' => 'string' ),
+        '_rsm_race_show_gpx_map'         => array( 'type' => 'string' ),
     );
 
     foreach ( $meta_fields as $key => $schema ) {

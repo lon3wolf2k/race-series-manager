@@ -211,6 +211,7 @@ function rsm_event_overview_shortcode( $atts ) {
                             <a href="<?php echo esc_url( get_permalink() ); ?>" class="rsm-event-overview-race-link">
                                 <?php echo esc_html( get_the_title() ); ?>
                             </a>
+                            <?php echo rsm_get_race_status_badge( get_the_ID() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
                         </td>
                         <td><?php echo $distance ? esc_html( $distance ) : '—'; ?></td>
                         <td><?php echo $elevation ? esc_html( $elevation ) : '—'; ?></td>

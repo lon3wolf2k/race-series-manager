@@ -110,7 +110,7 @@ function rsm_get_event_next_race_datetime( $event_id ) {
     foreach ( $races as $race ) {
         $race_date = get_post_meta( $race->ID, '_rsm_race_date', true );
 
-        if ( empty( $race_date ) ) {
+        if ( empty( $race_date ) || in_array( rsm_get_race_status( $race->ID ), array( 'cancelled', 'postponed' ), true ) ) {
             continue;
         }
 
@@ -237,6 +237,7 @@ function rsm_get_race_showcase_markup( $event_id, $race_count ) {
                             </div>
                             <div class="rsm-race-card__body">
                                 <h3 class="rsm-race-card__title"><?php echo esc_html( get_the_title( $race ) ); ?></h3>
+                                <?php echo rsm_get_race_status_badge( $race->ID ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
                                 <div class="rsm-race-card__meta">
                                     <?php if ( $distance ) : ?>
                                         <span class="rsm-race-card__meta-item">

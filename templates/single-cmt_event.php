@@ -250,6 +250,7 @@ while ( have_posts() ) :
                             <li class="rsm-event-race-item">
                                 <a href="<?php echo esc_url( get_permalink( $race_id ) ); ?>" class="rsm-event-race-link">
                                     <span class="rsm-event-race-title"><?php echo esc_html( get_the_title( $race_id ) ); ?></span>
+                                    <?php echo rsm_get_race_status_badge( $race_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
                                     <?php if ( $distance || $elevation ) : ?>
                                         <span class="rsm-event-race-meta">
                                             <?php if ( $distance ) : ?>

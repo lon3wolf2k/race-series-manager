@@ -846,8 +846,13 @@ function rsm_sanitize_imported_meta_value( $meta_key, $value ) {
         return $ids;
     }
 
-    if ( is_array( $value ) ) {
+    if ( is_array( $value ) || '_rsm_res_table' === $meta_key ) {
+        // The results table is rebuilt from _rsm_res_csv after import.
         return null;
+    }
+
+    if ( '_rsm_res_csv' === $meta_key ) {
+        return sanitize_textarea_field( (string) $value );
     }
 
     $value = (string) $value;
@@ -874,7 +879,11 @@ function rsm_sanitize_imported_meta_value( $meta_key, $value ) {
         return function_exists( 'rsm_race_sanitize_embed_html' ) ? rsm_race_sanitize_embed_html( $value ) : '';
     }
 
-    if ( '_rsm_race_show_hero' === $meta_key ) {
+    if ( '_rsm_race_status' === $meta_key ) {
+        return rsm_sanitize_race_status( $value );
+    }
+
+    if ( in_array( $meta_key, array( '_rsm_race_show_hero', '_rsm_race_show_gpx_map' ), true ) ) {
         return '1' === $value ? '1' : '0';
     }
 
@@ -1044,6 +1053,13 @@ function rsm_import_posts_from_payload( $items, $post_type, $event_map = array()
                 }
 
                 add_post_meta( $new_id, $meta_key, wp_slash( $clean ) );
+            }
+        }
+
+        if ( 'cmt_result' === $post_type && function_exists( 'rsm_parse_results_csv' ) ) {
+            $table = rsm_parse_results_csv( get_post_meta( $new_id, '_rsm_res_csv', true ) );
+            if ( ! empty( $table['rows'] ) ) {
+                update_post_meta( $new_id, '_rsm_res_table', wp_slash( $table ) );
             }
         }
     }

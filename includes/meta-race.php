@@ -241,6 +241,8 @@ function rsm_race_details_meta_box_callback( $post ) {
         <br><small><?php esc_html_e( 'Link this race to an event (for schedule, access, logo, etc.).', 'race-series-manager' ); ?></small>
     </p>
 
+    <?php rsm_render_race_status_field( $post ); ?>
+
     <table class="form-table">
         <tr>
             <th><label for="rsm_race_distance"><?php esc_html_e( 'Distance', 'race-series-manager' ); ?></label></th>
@@ -394,6 +396,13 @@ function rsm_race_media_meta_box_callback( $post ) {
         endif;
         ?>
     </div>
+    <p>
+        <input type="hidden" name="rsm_race_show_gpx_map" value="0">
+        <label>
+            <input type="checkbox" name="rsm_race_show_gpx_map" value="1" <?php checked( rsm_race_gpx_map_enabled( $post->ID ) ); ?>>
+            <?php esc_html_e( 'Show an interactive map and elevation profile from this GPX file on the race page', 'race-series-manager' ); ?>
+        </label>
+    </p>
 
     <h4 style="margin-top:1.5em;"><?php esc_html_e( 'Race video embed code', 'race-series-manager' ); ?></h4>
     <p class="description">
@@ -689,6 +698,7 @@ function rsm_save_race_meta( $post_id ) {
         update_post_meta( $post_id, '_rsm_race_itra_link',              $itra_link );
         update_post_meta( $post_id, '_rsm_race_registration_link',      $reg_link );
         update_post_meta( $post_id, '_rsm_race_aid_stations',           $aid );
+        update_post_meta( $post_id, '_rsm_race_status', isset( $_POST['rsm_race_status'] ) ? rsm_sanitize_race_status( wp_unslash( $_POST['rsm_race_status'] ) ) : '' );
     }
 
     // -----------------------------------------------------------------
@@ -749,6 +759,7 @@ function rsm_save_race_meta( $post_id ) {
         update_post_meta( $post_id, '_rsm_race_elev_chart_id',    $elev_chart );
         update_post_meta( $post_id, '_rsm_race_gpx_file_id',      $gpx_file_id );
         update_post_meta( $post_id, '_rsm_race_show_hero',        $show_hero );
+        update_post_meta( $post_id, '_rsm_race_show_gpx_map', ( isset( $_POST['rsm_race_show_gpx_map'] ) && '1' === $_POST['rsm_race_show_gpx_map'] ) ? '1' : '0' );
     }
 }
 add_action( 'save_post_cmt_race', 'rsm_save_race_meta' );

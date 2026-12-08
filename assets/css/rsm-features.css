@@ -1,0 +1,168 @@
+/* ==========================================================
+   RACE SERIES MANAGER - STATUS BADGES, GPX MAP, RESULTS TABLE
+   ======================================================= */
+
+/* Race status badges
+---------------------------------------------------------- */
+.rsm-status-badge {
+    display: inline-block;
+    margin: 4px 0 0 8px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    color: #ffffff;
+    background: #6b6b6b;
+}
+
+.rsm-status-badge--cancelled { background: #b42318; }
+.rsm-status-badge--postponed { background: #b54708; }
+.rsm-status-badge--sold-out  { background: #1f3c8a; }
+
+.rsm-race-header .rsm-status-badge {
+    margin-left: 0;
+    font-size: 13px;
+}
+
+/* GPX map and elevation profile
+---------------------------------------------------------- */
+.rsm-gpx {
+    margin: 0 0 20px;
+}
+
+.rsm-gpx__map {
+    height: 420px;
+    border: 1px solid var(--rsm-border, #e5e7f0);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--rsm-surface-muted, #f4f6fa);
+}
+
+.rsm-gpx--error .rsm-gpx__map {
+    height: auto;
+    padding: 16px;
+    font-size: 14px;
+    color: var(--rsm-text-muted, #7d7d7d);
+}
+
+@media (max-width: 640px) {
+    .rsm-gpx__map { height: 300px; }
+}
+
+.rsm-gpx__stats {
+    margin: 10px 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--rsm-text-primary, #111111);
+}
+
+.rsm-gpx__profile-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: pan-y;
+}
+
+.rsm-gpx__profile-area { fill: var(--rsm-accent, #1f3c8a); fill-opacity: 0.15; }
+.rsm-gpx__profile-line { stroke: var(--rsm-accent, #1f3c8a); stroke-width: 2; }
+.rsm-gpx__profile-cursor { stroke: var(--rsm-text-primary, #111111); stroke-width: 1; stroke-dasharray: 3 3; }
+.rsm-gpx__profile-label { font-size: 11px; fill: var(--rsm-text-muted, #7d7d7d); }
+.rsm-gpx__profile-tip { font-size: 12px; font-weight: 700; fill: var(--rsm-text-primary, #111111); }
+
+.rsm-gpx .rsm-gpx__route  { stroke: var(--rsm-badge, #f05a24); }
+.rsm-gpx .rsm-gpx__start  { stroke: #ffffff; fill: #12b76a; fill-opacity: 1; stroke-width: 2; }
+.rsm-gpx .rsm-gpx__finish { stroke: #ffffff; fill: #b42318; fill-opacity: 1; stroke-width: 2; }
+.rsm-gpx .rsm-gpx__hover  { stroke: #ffffff; fill: var(--rsm-accent, #1f3c8a); fill-opacity: 1; stroke-width: 2; }
+
+/* Calendar buttons
+---------------------------------------------------------- */
+.rsm-calendar-btn::before {
+    content: "\1F4C5";
+    margin-right: 6px;
+}
+
+/* Results table
+---------------------------------------------------------- */
+.rsm-results-table {
+    margin: 20px 0 40px;
+}
+
+.rsm-results-table__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.rsm-results-table__search {
+    flex: 1 1 240px;
+}
+
+.rsm-results-table__search input,
+.rsm-results-table__filter select {
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--rsm-border-strong, #e1e1e1);
+    border-radius: 8px;
+    font-size: 15px;
+    background: var(--rsm-surface, #ffffff);
+    color: var(--rsm-text-primary, #111111);
+}
+
+.rsm-results-table__count {
+    font-size: 13px;
+    color: var(--rsm-text-muted, #7d7d7d);
+}
+
+.rsm-results-table__scroll {
+    overflow-x: auto;
+    border: 1px solid var(--rsm-border, #e5e7f0);
+    border-radius: 10px;
+}
+
+.rsm-results-table table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.rsm-results-table th,
+.rsm-results-table td {
+    padding: 8px 12px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--rsm-border, #e5e7f0);
+}
+
+.rsm-results-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--rsm-table-header, #f6f7fb);
+    color: var(--rsm-text-primary, #111111);
+    font-weight: 700;
+}
+
+.rsm-results-table tbody tr:nth-child(even) { background: var(--rsm-table-row-alt, #fafbff); }
+.rsm-results-table tbody tr:hover { background: var(--rsm-table-row-hover, #eef2ff); }
+
+.rsm-results-table__empty {
+    padding: 16px;
+    margin: 0;
+    color: var(--rsm-text-muted, #7d7d7d);
+}
+
+.rsm-event-results-back {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.rsm-event-result-actions .rsm-btn + .rsm-btn {
+    margin-left: 8px;
+}

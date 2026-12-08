@@ -42,6 +42,9 @@ add_action( 'plugins_loaded', 'rsm_load_textdomain' );
 // -----------------------------------------------------------------------------
 require_once RSM_PLUGIN_DIR . 'includes/helpers.php';
 require_once RSM_PLUGIN_DIR . 'includes/post-types.php';
+require_once RSM_PLUGIN_DIR . 'includes/race-status.php';
+require_once RSM_PLUGIN_DIR . 'includes/structured-data.php';
+require_once RSM_PLUGIN_DIR . 'includes/gpx-map.php';
 require_once RSM_PLUGIN_DIR . 'includes/admin-menu.php';
 require_once RSM_PLUGIN_DIR . 'includes/admin-help.php';
 require_once RSM_PLUGIN_DIR . 'includes/admin-columns.php';
@@ -52,6 +55,7 @@ require_once RSM_PLUGIN_DIR . 'includes/meta-event.php';
 require_once RSM_PLUGIN_DIR . 'includes/meta-race.php';
 require_once RSM_PLUGIN_DIR . 'includes/meta-shortcodes.php';
 require_once RSM_PLUGIN_DIR . 'includes/meta-results.php';      // αποτελέσματα (backend)
+require_once RSM_PLUGIN_DIR . 'includes/results-table.php';
 require_once RSM_PLUGIN_DIR . 'includes/results-frontend.php';  // αποτελέσματα (frontend)
 require_once RSM_PLUGIN_DIR . 'includes/shortcodes.php';
 require_once RSM_PLUGIN_DIR . 'includes/widgets.php';
@@ -83,6 +87,7 @@ function rsm_register_frontend_assets() {
     wp_register_style( 'rsm-event', RSM_PLUGIN_URL . 'assets/css/rsm-event.css', array( 'rsm-core' ), RSM_PLUGIN_VERSION );
     wp_register_style( 'rsm-showcase', RSM_PLUGIN_URL . 'assets/css/rsm-showcase.css', array( 'rsm-core' ), RSM_PLUGIN_VERSION );
     wp_register_style( 'rsm-banner', RSM_PLUGIN_URL . 'assets/css/rsm-banner.css', array( 'rsm-core' ), RSM_PLUGIN_VERSION );
+    wp_register_style( 'rsm-features', RSM_PLUGIN_URL . 'assets/css/rsm-features.css', array( 'rsm-core' ), RSM_PLUGIN_VERSION );
     wp_register_style( 'rsm-lightbox-style', RSM_PLUGIN_URL . 'assets/css/rsm-lightbox.css', array(), RSM_PLUGIN_VERSION );
     wp_register_style( 'rsm-theme-light', RSM_PLUGIN_URL . 'assets/css/rsm-theme-light.css', array(), RSM_PLUGIN_VERSION );
     wp_register_style( 'rsm-theme-dark', RSM_PLUGIN_URL . 'assets/css/rsm-theme-dark.css', array(), RSM_PLUGIN_VERSION );
@@ -137,6 +142,7 @@ function rsm_enqueue_style_bundle() {
     wp_enqueue_style( 'rsm-event' );
     wp_enqueue_style( 'rsm-showcase' );
     wp_enqueue_style( 'rsm-banner' );
+    wp_enqueue_style( 'rsm-features' );
     wp_enqueue_style( 'rsm-lightbox-style' );
     rsm_enqueue_theme_style();
 }
