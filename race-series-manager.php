@@ -58,6 +58,24 @@ require_once RSM_PLUGIN_DIR . 'includes/widgets.php';
 require_once RSM_PLUGIN_DIR . 'includes/pdf-booklet.php';
 
 // -----------------------------------------------------------------------------
+// Activation / deactivation: register rewrite rules so /events/ and /races/
+// work right away without re-saving the Permalinks settings.
+// -----------------------------------------------------------------------------
+function rsm_activate() {
+    rsm_register_post_types();
+    flush_rewrite_rules();
+}
+register_activation_hook( __FILE__, 'rsm_activate' );
+
+function rsm_deactivate() {
+    unregister_post_type( 'cmt_event' );
+    unregister_post_type( 'cmt_race' );
+    unregister_post_type( 'cmt_result' );
+    flush_rewrite_rules();
+}
+register_deactivation_hook( __FILE__, 'rsm_deactivate' );
+
+// -----------------------------------------------------------------------------
 // Front-end assets
 // -----------------------------------------------------------------------------
 function rsm_register_frontend_assets() {
