@@ -358,7 +358,6 @@ function rsm_race_gpx_profile_static( $race_id ) {
     $stats = implode(
         ' · ',
         array(
-            __( 'Distance', 'race-series-manager' ) . ': ' . rsm_gpx_format_km( $points[ count( $points ) - 1 ]['dist'] ),
             __( 'Ascent', 'race-series-manager' ) . ': ' . rsm_gpx_ascent( $points ) . ' m',
             __( 'Max altitude', 'race-series-manager' ) . ': ' . round( max( $eles ) ) . ' m',
         )
