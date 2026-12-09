@@ -359,16 +359,143 @@ function rsm_race_details_meta_box_callback( $post ) {
         </tr>
 
         <tr>
-            <th><label for="rsm_race_aid_stations"><?php esc_html_e( 'Aid stations & cut-offs', 'race-series-manager' ); ?></label></th>
+            <th><?php esc_html_e( 'Aid stations & cut-offs', 'race-series-manager' ); ?></th>
             <td>
-                <textarea name="rsm_race_aid_stations" id="rsm_race_aid_stations" rows="8" class="large-text code"><?php echo esc_textarea( $aid_stations ); ?></textarea>
-                <p class="description">
-                    <?php esc_html_e( 'One station per line, use pipe-separated fields:', 'race-series-manager' ); ?><br>
-                    <code><?php esc_html_e( 'Station name | KM | D+ | D- | Cut-off', 'race-series-manager' ); ?></code>
+                <?php
+                $aid_rows = rsm_parse_aid_stations( $aid_stations );
+                if ( empty( $aid_rows ) ) {
+                    $aid_rows = array( array() );
+                }
+                wp_enqueue_script( 'jquery-ui-sortable' );
+                ?>
+                <input type="hidden" name="rsm_race_aid_editor" value="1">
+                <table class="widefat striped rsm-aid-editor" id="rsm-aid-editor">
+                    <thead>
+                        <tr>
+                            <th class="rsm-aid-col-handle"><span class="screen-reader-text"><?php esc_html_e( 'Drag to reorder', 'race-series-manager' ); ?></span></th>
+                            <th><?php esc_html_e( 'Station', 'race-series-manager' ); ?></th>
+                            <th class="rsm-aid-col-short"><?php esc_html_e( 'KM', 'race-series-manager' ); ?></th>
+                            <th class="rsm-aid-col-short"><?php esc_html_e( 'D+', 'race-series-manager' ); ?></th>
+                            <th class="rsm-aid-col-short"><?php esc_html_e( 'D-', 'race-series-manager' ); ?></th>
+                            <th class="rsm-aid-col-short"><?php esc_html_e( 'Cut-off', 'race-series-manager' ); ?></th>
+                            <th class="rsm-aid-col-actions"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'race-series-manager' ); ?></span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ( $aid_rows as $aid_row ) {
+                            rsm_render_aid_station_row( $aid_row );
+                        } ?>
+                    </tbody>
+                </table>
+                <template id="rsm-aid-row-template"><?php rsm_render_aid_station_row( array() ); ?></template>
+                <p>
+                    <button type="button" class="button" id="rsm-aid-add">
+                        <span class="dashicons dashicons-plus-alt2" aria-hidden="true" style="vertical-align:text-bottom;"></span>
+                        <?php esc_html_e( 'Add station', 'race-series-manager' ); ?>
+                    </button>
                 </p>
+                <p class="description">
+                    <?php esc_html_e( 'Type every value yourself; nothing is filled in from the GPX file. Drag a row by its handle or use the arrows to change the order. Empty rows are ignored.', 'race-series-manager' ); ?>
+                </p>
+                <style>
+                    #rsm-aid-editor { max-width: 900px; }
+                    #rsm-aid-editor th, #rsm-aid-editor td { vertical-align: middle; padding: 6px 8px; }
+                    #rsm-aid-editor .rsm-aid-col-handle { width: 24px; }
+                    #rsm-aid-editor .rsm-aid-col-short { width: 13%; }
+                    #rsm-aid-editor .rsm-aid-col-actions { width: 96px; }
+                    #rsm-aid-editor input[type="text"] { width: 100%; }
+                    #rsm-aid-editor .rsm-aid-handle { cursor: move; color: #8c8f94; }
+                    #rsm-aid-editor .rsm-aid-actions { white-space: nowrap; text-align: right; }
+                    #rsm-aid-editor .rsm-aid-actions .button-link { padding: 2px; color: #50575e; }
+                    #rsm-aid-editor .rsm-aid-actions .rsm-aid-remove { color: #b32d2e; }
+                    #rsm-aid-editor .ui-sortable-placeholder { visibility: visible !important; background: #f0f6fc; }
+                </style>
+                <script>
+                jQuery(function ($) {
+                    var $body = $('#rsm-aid-editor tbody');
+                    var tpl   = document.getElementById('rsm-aid-row-template');
+
+                    function addRow() {
+                        var $row = $($.trim(tpl.innerHTML));
+                        $body.append($row);
+                        $row.find('input').first().trigger('focus');
+                    }
+
+                    $('#rsm-aid-add').on('click', function (e) {
+                        e.preventDefault();
+                        addRow();
+                    });
+
+                    $body.on('click', '.rsm-aid-remove', function (e) {
+                        e.preventDefault();
+                        $(this).closest('tr').remove();
+                        if (!$body.children('tr').length) {
+                            addRow();
+                        }
+                    });
+
+                    $body.on('click', '.rsm-aid-up', function (e) {
+                        e.preventDefault();
+                        var $tr = $(this).closest('tr');
+                        $tr.prev('tr').before($tr);
+                        $(this).trigger('focus');
+                    });
+
+                    $body.on('click', '.rsm-aid-down', function (e) {
+                        e.preventDefault();
+                        var $tr = $(this).closest('tr');
+                        $tr.next('tr').after($tr);
+                        $(this).trigger('focus');
+                    });
+
+                    if ($.fn.sortable) {
+                        $body.sortable({
+                            handle: '.rsm-aid-handle',
+                            axis: 'y',
+                            helper: function (e, tr) {
+                                var $orig = tr.children();
+                                var $help = tr.clone();
+                                $help.children().each(function (i) {
+                                    $(this).width($orig.eq(i).width());
+                                });
+                                return $help;
+                            }
+                        });
+                    }
+                });
+                </script>
             </td>
         </tr>
     </table>
+    <?php
+}
+
+/**
+ * One editable aid-station row for the race details meta box.
+ *
+ * @param array $row Row keyed by rsm_aid_station_fields(); empty for a blank row.
+ */
+function rsm_render_aid_station_row( $row ) {
+    $row    = wp_parse_args( (array) $row, array_fill_keys( rsm_aid_station_fields(), '' ) );
+    $labels = array(
+        'station' => __( 'Station', 'race-series-manager' ),
+        'km'      => __( 'KM', 'race-series-manager' ),
+        'dplus'   => __( 'D+', 'race-series-manager' ),
+        'dminus'  => __( 'D-', 'race-series-manager' ),
+        'cutoff'  => __( 'Cut-off', 'race-series-manager' ),
+    );
+    ?>
+    <tr class="rsm-aid-row">
+        <td class="rsm-aid-handle" title="<?php esc_attr_e( 'Drag to reorder', 'race-series-manager' ); ?>"><span class="dashicons dashicons-menu" aria-hidden="true"></span></td>
+        <?php foreach ( $labels as $key => $label ) : ?>
+            <td><input type="text" name="rsm_aid[<?php echo esc_attr( $key ); ?>][]" value="<?php echo esc_attr( $row[ $key ] ); ?>" aria-label="<?php echo esc_attr( $label ); ?>"></td>
+        <?php endforeach; ?>
+        <td class="rsm-aid-actions">
+            <button type="button" class="button-link rsm-aid-up" title="<?php esc_attr_e( 'Move up', 'race-series-manager' ); ?>"><span class="dashicons dashicons-arrow-up-alt2" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'Move up', 'race-series-manager' ); ?></span></button>
+            <button type="button" class="button-link rsm-aid-down" title="<?php esc_attr_e( 'Move down', 'race-series-manager' ); ?>"><span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'Move down', 'race-series-manager' ); ?></span></button>
+            <button type="button" class="button-link rsm-aid-remove" title="<?php esc_attr_e( 'Remove station', 'race-series-manager' ); ?>"><span class="dashicons dashicons-trash" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'Remove station', 'race-series-manager' ); ?></span></button>
+        </td>
+    </tr>
     <?php
 }
 
@@ -741,7 +868,29 @@ function rsm_save_race_meta( $post_id ) {
         $cutoff_hours     = isset( $_POST['rsm_race_cutoff_hours'] ) ? sanitize_text_field( $_POST['rsm_race_cutoff_hours'] ) : '';
         $itra_link        = isset( $_POST['rsm_race_itra_link'] ) ? esc_url_raw( $_POST['rsm_race_itra_link'] ) : '';
         $reg_link         = isset( $_POST['rsm_race_registration_link'] ) ? esc_url_raw( $_POST['rsm_race_registration_link'] ) : '';
-        $aid              = isset( $_POST['rsm_race_aid_stations'] ) ? wp_kses_post( $_POST['rsm_race_aid_stations'] ) : '';
+        if ( isset( $_POST['rsm_race_aid_editor'] ) ) {
+            // Row editor: parallel arrays rsm_aid[field][]. Values stay slashed,
+            // because update_post_meta() unslashes them, as for the fields above.
+            $aid_post = ( isset( $_POST['rsm_aid'] ) && is_array( $_POST['rsm_aid'] ) ) ? $_POST['rsm_aid'] : array();
+            $aid_rows = array();
+            $aid_max  = 0;
+            foreach ( rsm_aid_station_fields() as $key ) {
+                if ( isset( $aid_post[ $key ] ) && is_array( $aid_post[ $key ] ) ) {
+                    $aid_post[ $key ] = array_values( $aid_post[ $key ] );
+                    $aid_max          = max( $aid_max, count( $aid_post[ $key ] ) );
+                }
+            }
+            for ( $i = 0; $i < $aid_max; $i++ ) {
+                $aid_row = array();
+                foreach ( rsm_aid_station_fields() as $key ) {
+                    $aid_row[ $key ] = isset( $aid_post[ $key ][ $i ] ) ? $aid_post[ $key ][ $i ] : '';
+                }
+                $aid_rows[] = $aid_row;
+            }
+            $aid = rsm_aid_stations_to_text( $aid_rows );
+        } else {
+            $aid = isset( $_POST['rsm_race_aid_stations'] ) ? wp_kses_post( $_POST['rsm_race_aid_stations'] ) : '';
+        }
 
         update_post_meta( $post_id, '_rsm_race_event_id',               $event_id );
         update_post_meta( $post_id, '_rsm_race_distance',               $distance );

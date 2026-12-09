@@ -140,3 +140,84 @@ function rsm_post_is_viewable( $post_id, $post_type ) {
 
     return is_post_publicly_viewable( $post ) || current_user_can( 'read_post', $post->ID );
 }
+
+/**
+ * Field keys of one aid-station row, in column order.
+ *
+ * @return string[]
+ */
+function rsm_aid_station_fields() {
+    return array( 'station', 'km', 'dplus', 'dminus', 'cutoff' );
+}
+
+/**
+ * Parse the stored aid-stations text into rows.
+ *
+ * Storage format (unchanged since 1.0, also exposed over REST):
+ * one station per line, "Station | KM | D+ | D- | Cut-off".
+ *
+ * @param string $raw Stored meta value.
+ *
+ * @return array[] Rows keyed by rsm_aid_station_fields().
+ */
+function rsm_parse_aid_stations( $raw ) {
+    $rows = array();
+
+    if ( ! is_string( $raw ) || '' === trim( $raw ) ) {
+        return $rows;
+    }
+
+    $fields = rsm_aid_station_fields();
+
+    foreach ( preg_split( '/\r\n|\r|\n/', $raw ) as $line ) {
+        $line = trim( $line );
+        if ( '' === $line ) {
+            continue;
+        }
+
+        $parts = array_map( 'trim', explode( '|', $line ) );
+        $row   = array();
+        foreach ( $fields as $i => $key ) {
+            $row[ $key ] = isset( $parts[ $i ] ) ? $parts[ $i ] : '';
+        }
+
+        if ( '' === implode( '', $row ) ) {
+            continue;
+        }
+
+        $rows[] = $row;
+    }
+
+    return $rows;
+}
+
+/**
+ * Build the stored aid-stations text from editor rows.
+ *
+ * Every value is free text typed by the editor. A "|" inside a value would
+ * split the column, so it is turned into "/". Rows left completely empty
+ * are dropped.
+ *
+ * @param array[] $rows Rows keyed by rsm_aid_station_fields().
+ *
+ * @return string
+ */
+function rsm_aid_stations_to_text( $rows ) {
+    $lines = array();
+
+    foreach ( (array) $rows as $row ) {
+        $values = array();
+        foreach ( rsm_aid_station_fields() as $key ) {
+            $value    = ( isset( $row[ $key ] ) && is_scalar( $row[ $key ] ) ) ? (string) $row[ $key ] : '';
+            $values[] = trim( str_replace( '|', '/', sanitize_text_field( $value ) ) );
+        }
+
+        if ( '' === implode( '', $values ) ) {
+            continue;
+        }
+
+        $lines[] = rtrim( implode( ' | ', $values ) );
+    }
+
+    return implode( "\n", $lines );
+}

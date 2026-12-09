@@ -2056,3 +2056,31 @@ msgstr "εμφανίζει μια εκδήλωση με τους αγώνες τ
 #: includes/meta-race.php:271 includes/meta-results.php:85
 msgid "— None —"
 msgstr "— Καμία —"
+
+#: includes/meta-race.php
+msgid "Drag to reorder"
+msgstr "Σύρετε για αλλαγή σειράς"
+
+#: includes/meta-race.php
+msgid "Actions"
+msgstr "Ενέργειες"
+
+#: includes/meta-race.php
+msgid "Add station"
+msgstr "Προσθήκη σταθμού"
+
+#: includes/meta-race.php
+msgid "Type every value yourself; nothing is filled in from the GPX file. Drag a row by its handle or use the arrows to change the order. Empty rows are ignored."
+msgstr "Συμπληρώστε όλες τις τιμές χειροκίνητα· τίποτα δεν συμπληρώνεται από το αρχείο GPX. Σύρετε μια γραμμή από τη λαβή της ή χρησιμοποιήστε τα βέλη για να αλλάξετε τη σειρά. Οι κενές γραμμές αγνοούνται."
+
+#: includes/meta-race.php
+msgid "Move up"
+msgstr "Μετακίνηση πάνω"
+
+#: includes/meta-race.php
+msgid "Move down"
+msgstr "Μετακίνηση κάτω"
+
+#: includes/meta-race.php
+msgid "Remove station"
+msgstr "Αφαίρεση σταθμού"
