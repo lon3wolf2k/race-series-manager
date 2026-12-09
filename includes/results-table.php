@@ -407,6 +407,10 @@ function rsm_results_table_shortcode( $atts ) {
     $atts = shortcode_atts( array( 'id' => 0 ), $atts, 'rsm_results_table' );
     $id   = absint( $atts['id'] );
 
+    if ( $id && 'cmt_result' === get_post_type( $id ) && function_exists( 'rsm_polylang_result_in_current_language' ) ) {
+        $id = rsm_polylang_result_in_current_language( $id );
+    }
+
     if ( ! $id || 'cmt_result' !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) || post_password_required( $id ) ) {
         return '';
     }
