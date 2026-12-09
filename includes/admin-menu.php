@@ -139,7 +139,13 @@ function rsm_render_admin_home() {
     $dompdf_status = function_exists( 'rsm_get_dompdf_status_data' ) ? rsm_get_dompdf_status_data() : array();
     ?>
     <div class="wrap rsm-dashboard-wrap">
-        <h1><?php esc_html_e( 'RS Manager Dashboard', 'race-series-manager' ); ?></h1>
+        <h1>
+            <?php esc_html_e( 'RS Manager Dashboard', 'race-series-manager' ); ?>
+            <span class="rsm-version-badge"><?php
+                /* translators: %s: plugin version number */
+                echo esc_html( sprintf( __( 'Version %s', 'race-series-manager' ), RSM_PLUGIN_VERSION ) );
+            ?></span>
+        </h1>
         <p class="description"><?php esc_html_e( 'Manage events, races, results, shortcodes, and tools from one place.', 'race-series-manager' ); ?></p>
 
         <div class="rsm-branding-card">
