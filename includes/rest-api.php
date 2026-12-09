@@ -39,7 +39,7 @@ function rsm_rest_sanitize_meta( $value, $meta_key ) {
         return '';
     }
 
-    if ( in_array( $meta_key, array( '_rsm_race_show_hero', '_rsm_race_show_gpx_map' ), true ) ) {
+    if ( in_array( $meta_key, array( '_rsm_race_show_hero', '_rsm_race_show_gpx_map', '_rsm_race_show_gpx_profile', '_rsm_race_show_elev_chart' ), true ) ) {
         return ( true === $value || '1' === (string) $value ) ? '1' : '0';
     }
 
@@ -211,6 +211,8 @@ function rsm_register_race_rest_meta() {
         '_rsm_race_show_hero'            => array( 'type' => 'boolean' ),
         '_rsm_race_status'               => array( 'type' => 'string' ),
         '_rsm_race_show_gpx_map'         => array( 'type' => 'string' ),
+        '_rsm_race_show_gpx_profile'     => array( 'type' => 'string' ),
+        '_rsm_race_show_elev_chart'      => array( 'type' => 'string' ),
     );
 
     foreach ( $meta_fields as $key => $schema ) {

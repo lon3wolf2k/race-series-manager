@@ -994,7 +994,7 @@ function rsm_sanitize_imported_meta_value( $meta_key, $value ) {
         return rsm_sanitize_race_status( $value );
     }
 
-    if ( in_array( $meta_key, array( '_rsm_race_show_hero', '_rsm_race_show_gpx_map' ), true ) ) {
+    if ( in_array( $meta_key, array( '_rsm_race_show_hero', '_rsm_race_show_gpx_map', '_rsm_race_show_gpx_profile', '_rsm_race_show_elev_chart' ), true ) ) {
         return '1' === $value ? '1' : '0';
     }
 

@@ -190,13 +190,15 @@
         var statsEl = wrapper.querySelector('.rsm-gpx__stats');
         var profileEl = wrapper.querySelector('.rsm-gpx__profile');
 
-        if (!url || !mapEl || typeof L === 'undefined') {
+        // The map and the elevation profile are switched on separately, so
+        // either container may be missing.
+        if (!url || (!mapEl && !profileEl) || (mapEl && typeof L === 'undefined')) {
             return;
         }
 
         function fail() {
             wrapper.classList.add('rsm-gpx--error');
-            mapEl.textContent = i18n.error || 'The route map could not be loaded.';
+            (mapEl || statsEl).textContent = i18n.error || 'The route map could not be loaded.';
         }
 
         fetch(url, { credentials: 'same-origin' })
@@ -211,19 +213,24 @@
                     return;
                 }
 
-                var latlngs = points.map(function (p) { return [p.lat, p.lon]; });
-                var map = L.map(mapEl, { scrollWheelZoom: false });
-                L.tileLayer(i18n.tileUrl, { maxZoom: 17, attribution: i18n.attribution }).addTo(map);
+                var map = null;
+                var hoverMarker = null;
 
-                var route = L.polyline(latlngs, { className: 'rsm-gpx__route', weight: 4 }).addTo(map);
-                map.fitBounds(route.getBounds(), { padding: [20, 20] });
+                if (mapEl) {
+                    var latlngs = points.map(function (p) { return [p.lat, p.lon]; });
+                    map = L.map(mapEl, { scrollWheelZoom: false });
+                    L.tileLayer(i18n.tileUrl, { maxZoom: 17, attribution: i18n.attribution }).addTo(map);
 
-                L.circleMarker(latlngs[0], { radius: 7, className: 'rsm-gpx__start' })
-                    .bindTooltip(i18n.start || 'Start').addTo(map);
-                L.circleMarker(latlngs[latlngs.length - 1], { radius: 7, className: 'rsm-gpx__finish' })
-                    .bindTooltip(i18n.finish || 'Finish').addTo(map);
+                    var route = L.polyline(latlngs, { className: 'rsm-gpx__route', weight: 4 }).addTo(map);
+                    map.fitBounds(route.getBounds(), { padding: [20, 20] });
 
-                var hoverMarker = L.circleMarker(latlngs[0], { radius: 6, className: 'rsm-gpx__hover' });
+                    L.circleMarker(latlngs[0], { radius: 7, className: 'rsm-gpx__start' })
+                        .bindTooltip(i18n.start || 'Start').addTo(map);
+                    L.circleMarker(latlngs[latlngs.length - 1], { radius: 7, className: 'rsm-gpx__finish' })
+                        .bindTooltip(i18n.finish || 'Finish').addTo(map);
+
+                    hoverMarker = L.circleMarker(latlngs[0], { radius: 6, className: 'rsm-gpx__hover' });
+                }
 
                 var maxEle = null;
                 points.forEach(function (p) {
@@ -237,7 +244,14 @@
                 }
                 statsEl.textContent = parts.join(' · ');
 
+                if (!profileEl) {
+                    return;
+                }
+
                 drawProfile(profileEl, points, function (p) {
+                    if (!map) {
+                        return;
+                    }
                     if (p) {
                         hoverMarker.setLatLng([p.lat, p.lon]);
                         if (!map.hasLayer(hoverMarker)) { hoverMarker.addTo(map); }
