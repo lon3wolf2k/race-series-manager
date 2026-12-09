@@ -51,16 +51,37 @@ function rsm_race_gpx_map_enabled( $race_id ) {
 }
 
 /**
- * Render the map and elevation profile, enqueueing the assets.
+ * Whether the GPX elevation profile is turned on for a race. Races saved
+ * before the map and profile had separate checkboxes have no profile flag:
+ * they keep whatever the old combined checkbox (now the map flag) says.
  *
  * @param int $race_id Race post ID.
  *
- * @return string HTML, empty when there is no GPX file or the map is off.
+ * @return bool
+ */
+function rsm_race_gpx_profile_enabled( $race_id ) {
+    $flag = (string) get_post_meta( $race_id, '_rsm_race_show_gpx_profile', true );
+
+    if ( '' === $flag ) {
+        return rsm_race_gpx_map_enabled( $race_id );
+    }
+
+    return '1' === $flag;
+}
+
+/**
+ * Render the map and/or elevation profile, enqueueing the assets.
+ *
+ * @param int $race_id Race post ID.
+ *
+ * @return string HTML, empty when there is no GPX file or both are off.
  */
 function rsm_render_race_gpx_map( $race_id ) {
-    $gpx_url = rsm_get_race_gpx_attachment_url( $race_id );
+    $gpx_url      = rsm_get_race_gpx_attachment_url( $race_id );
+    $show_map     = rsm_race_gpx_map_enabled( $race_id );
+    $show_profile = rsm_race_gpx_profile_enabled( $race_id );
 
-    if ( ! $gpx_url || ! rsm_race_gpx_map_enabled( $race_id ) ) {
+    if ( ! $gpx_url || ( ! $show_map && ! $show_profile ) ) {
         return '';
     }
 
@@ -84,10 +105,14 @@ function rsm_render_race_gpx_map( $race_id ) {
 
     ob_start();
     ?>
-    <div class="rsm-gpx" data-gpx-url="<?php echo esc_url( $gpx_url ); ?>">
-        <div class="rsm-gpx__map" role="region" aria-label="<?php esc_attr_e( 'Interactive route map', 'race-series-manager' ); ?>"></div>
+    <div class="rsm-gpx<?php echo $show_map ? '' : ' rsm-gpx--no-map'; ?>" data-gpx-url="<?php echo esc_url( $gpx_url ); ?>">
+        <?php if ( $show_map ) : ?>
+            <div class="rsm-gpx__map" role="region" aria-label="<?php esc_attr_e( 'Interactive route map', 'race-series-manager' ); ?>"></div>
+        <?php endif; ?>
         <div class="rsm-gpx__stats" aria-live="polite"></div>
-        <div class="rsm-gpx__profile"></div>
+        <?php if ( $show_profile ) : ?>
+            <div class="rsm-gpx__profile"></div>
+        <?php endif; ?>
     </div>
     <?php
     return ob_get_clean();

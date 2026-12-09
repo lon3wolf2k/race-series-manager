@@ -1671,9 +1671,13 @@ msgstr "Shortcodes"
 msgid "Shortcuts"
 msgstr "Συντομεύσεις"
 
-#: includes/meta-race.php:449
-msgid "Show an interactive map and elevation profile from this GPX file on the race page"
-msgstr "Εμφάνιση διαδραστικού χάρτη και υψομετρικού προφίλ από αυτό το αρχείο GPX στη σελίδα του αγώνα"
+#: includes/meta-race.php
+msgid "Show an interactive map from this GPX file on the race page"
+msgstr "Εμφάνιση διαδραστικού χάρτη από αυτό το αρχείο GPX στη σελίδα του αγώνα"
+
+#: includes/meta-race.php
+msgid "Show an elevation profile from this GPX file on the race page"
+msgstr "Εμφάνιση υψομετρικού προφίλ από αυτό το αρχείο GPX στη σελίδα του αγώνα"
 
 #: includes/settings.php:339
 msgid "Show event excerpt above table"

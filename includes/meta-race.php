@@ -573,7 +573,14 @@ function rsm_race_media_meta_box_callback( $post ) {
         <input type="hidden" name="rsm_race_show_gpx_map" value="0">
         <label>
             <input type="checkbox" name="rsm_race_show_gpx_map" value="1" <?php checked( rsm_race_gpx_map_enabled( $post->ID ) ); ?>>
-            <?php esc_html_e( 'Show an interactive map and elevation profile from this GPX file on the race page', 'race-series-manager' ); ?>
+            <?php esc_html_e( 'Show an interactive map from this GPX file on the race page', 'race-series-manager' ); ?>
+        </label>
+    </p>
+    <p>
+        <input type="hidden" name="rsm_race_show_gpx_profile" value="0">
+        <label>
+            <input type="checkbox" name="rsm_race_show_gpx_profile" value="1" <?php checked( rsm_race_gpx_profile_enabled( $post->ID ) ); ?>>
+            <?php esc_html_e( 'Show an elevation profile from this GPX file on the race page', 'race-series-manager' ); ?>
         </label>
     </p>
 
@@ -959,6 +966,7 @@ function rsm_save_race_meta( $post_id ) {
         update_post_meta( $post_id, '_rsm_race_gpx_file_id',      $gpx_file_id );
         update_post_meta( $post_id, '_rsm_race_show_hero',        $show_hero );
         update_post_meta( $post_id, '_rsm_race_show_gpx_map', ( isset( $_POST['rsm_race_show_gpx_map'] ) && '1' === $_POST['rsm_race_show_gpx_map'] ) ? '1' : '0' );
+        update_post_meta( $post_id, '_rsm_race_show_gpx_profile', ( isset( $_POST['rsm_race_show_gpx_profile'] ) && '1' === $_POST['rsm_race_show_gpx_profile'] ) ? '1' : '0' );
     }
 }
 add_action( 'save_post_cmt_race', 'rsm_save_race_meta' );
