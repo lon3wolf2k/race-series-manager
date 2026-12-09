@@ -52,6 +52,7 @@ require_once RSM_PLUGIN_DIR . 'includes/post-types.php';
 require_once RSM_PLUGIN_DIR . 'includes/race-status.php';
 require_once RSM_PLUGIN_DIR . 'includes/structured-data.php';
 require_once RSM_PLUGIN_DIR . 'includes/gpx-map.php';
+require_once RSM_PLUGIN_DIR . 'includes/gpx-upload.php';
 require_once RSM_PLUGIN_DIR . 'includes/admin-menu.php';
 require_once RSM_PLUGIN_DIR . 'includes/admin-help.php';
 require_once RSM_PLUGIN_DIR . 'includes/admin-columns.php';

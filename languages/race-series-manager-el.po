@@ -2085,6 +2085,14 @@ msgstr "Μετακίνηση κάτω"
 msgid "Remove station"
 msgstr "Αφαίρεση σταθμού"
 
+#: includes/gpx-upload.php
+msgid "This does not look like a GPX file. Export the route again as GPX and try once more."
+msgstr "Αυτό δεν φαίνεται να είναι αρχείο GPX. Εξαγάγετε ξανά τη διαδρομή ως GPX και δοκιμάστε πάλι."
+
+#: includes/gpx-upload.php
+msgid "This GPX file contains code that is not allowed (scripts or embedded HTML), so it was not uploaded."
+msgstr "Αυτό το αρχείο GPX περιέχει κώδικα που δεν επιτρέπεται (scripts ή ενσωματωμένη HTML), γι' αυτό δεν ανέβηκε."
+
 #: includes/data-transfer.php
 msgid "This server cannot create ZIP files (the PHP zip extension is missing). Use the JSON export instead."
 msgstr "Αυτός ο διακομιστής δεν μπορεί να δημιουργήσει αρχεία ZIP (λείπει η επέκταση zip της PHP). Χρησιμοποιήστε την εξαγωγή JSON."
