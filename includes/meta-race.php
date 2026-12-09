@@ -5,6 +5,177 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Allowed HTML for race embed fields (iframe-based providers only).
+ */
+function rsm_race_get_allowed_embed_html() {
+    return array(
+        'iframe' => array(
+            'src'             => true,
+            'width'           => true,
+            'height'          => true,
+            'frameborder'     => true,
+            'allow'           => true,
+            'allowfullscreen' => true,
+            'title'           => true,
+            'loading'         => true,
+            'referrerpolicy'  => true,
+            'class'           => true,
+        ),
+    );
+}
+
+/**
+ * List of allowed iframe embed hostnames.
+ *
+ * Subdomains of these hosts are also permitted.
+ *
+ * @return string[]
+ */
+function rsm_race_get_allowed_embed_hosts() {
+    return array(
+        'plotaroute.com',
+        'www.plotaroute.com',
+        'www.youtube.com',
+        'youtube.com',
+        'youtu.be',
+        'www.youtube-nocookie.com',
+        'player.vimeo.com',
+        'vimeo.com',
+        'www.google.com',
+        'maps.google.com',
+        'www.openstreetmap.org',
+        'openstreetmap.org',
+    );
+}
+
+/**
+ * Validate embed src against allowed schemes and host list.
+ *
+ * @param string $src Raw src value.
+ * @return string Sanitized https URL or empty string when blocked.
+ */
+function rsm_race_sanitize_embed_src( $src ) {
+    if ( empty( $src ) ) {
+        return '';
+    }
+
+    // Allow scheme-relative URLs by normalizing them to https for validation.
+    if ( strpos( $src, '//' ) === 0 ) {
+        $src = 'https:' . $src;
+    }
+
+    $src = esc_url_raw( $src, array( 'https' ) );
+    if ( empty( $src ) ) {
+        return '';
+    }
+
+    $parts = wp_parse_url( $src );
+    if ( empty( $parts['host'] ) ) {
+        return '';
+    }
+
+    $host          = strtolower( $parts['host'] );
+    $allowed_hosts = rsm_race_get_allowed_embed_hosts();
+
+    foreach ( $allowed_hosts as $allowed_host ) {
+        $allowed_host = strtolower( $allowed_host );
+
+        if ( $host === $allowed_host ) {
+            return $src;
+        }
+
+        $suffix = '.' . $allowed_host;
+        if ( substr( $host, -strlen( $suffix ) ) === $suffix ) {
+            return $src;
+        }
+    }
+
+    return '';
+}
+
+/**
+ * Rebuild iframe tag with sanitized attributes or drop if invalid.
+ *
+ * @param string|array $iframe_html Raw iframe markup after kses or preg_replace_callback match array.
+ * @return string Sanitized iframe markup or empty string.
+ */
+function rsm_race_sanitize_iframe_tag( $iframe_html ) {
+    if ( is_array( $iframe_html ) ) {
+        $iframe_html = isset( $iframe_html[0] ) ? $iframe_html[0] : '';
+    }
+
+    if ( ! preg_match( '/<iframe\b([^>]*)>/i', $iframe_html, $matches ) ) {
+        return '';
+    }
+
+    $attributes = wp_kses_hair( '<iframe ' . $matches[1] . '>', array( 'https' ) );
+
+    if ( empty( $attributes['src']['value'] ) ) {
+        return '';
+    }
+
+    $safe_src = rsm_race_sanitize_embed_src( $attributes['src']['value'] );
+    if ( ! $safe_src ) {
+        return '';
+    }
+
+    $allowed_keys = array(
+        'src',
+        'width',
+        'height',
+        'frameborder',
+        'allow',
+        'allowfullscreen',
+        'title',
+        'loading',
+        'referrerpolicy',
+        'class',
+    );
+
+    $rebuilt = array();
+
+    foreach ( $attributes as $name => $attribute ) {
+        if ( ! in_array( $name, $allowed_keys, true ) ) {
+            continue;
+        }
+
+        $value = $attribute['value'];
+
+        if ( 'src' === $name ) {
+            $value = $safe_src;
+        }
+
+        $rebuilt[] = $name . '="' . esc_attr( $value ) . '"';
+    }
+
+    if ( empty( $rebuilt ) ) {
+        return '';
+    }
+
+    return '<iframe ' . implode( ' ', $rebuilt ) . '></iframe>';
+}
+
+/**
+ * Sanitize iframe embed markup for storage/output.
+ *
+ * @param string $embed Raw embed HTML.
+ * @return string Sanitized embed HTML.
+ */
+function rsm_race_sanitize_embed_html( $embed ) {
+    if ( empty( $embed ) ) {
+        return '';
+    }
+
+    $clean = wp_kses( $embed, rsm_race_get_allowed_embed_html() );
+
+    if ( false === stripos( $clean, '<iframe' ) ) {
+        return '';
+    }
+
+    return trim( $clean );
+}
+
+/**
  * Race meta boxes
  */
 
@@ -36,18 +207,19 @@ function rsm_race_details_meta_box_callback( $post ) {
 
     wp_nonce_field( 'rsm_save_race_details', 'rsm_race_details_nonce' );
 
-    $event_id      = get_post_meta( $post->ID, '_rsm_race_event_id', true );
-    $distance      = get_post_meta( $post->ID, '_rsm_race_distance', true );
-    $elevation     = get_post_meta( $post->ID, '_rsm_race_elevation', true );
-    $date          = get_post_meta( $post->ID, '_rsm_race_date', true );
-    $start_time    = get_post_meta( $post->ID, '_rsm_race_start_time', true );
-    $start_loc     = get_post_meta( $post->ID, '_rsm_race_start_location', true );
-    $finish_loc    = get_post_meta( $post->ID, '_rsm_race_finish_location', true );
-    $fee           = get_post_meta( $post->ID, '_rsm_race_fee', true );
-    $cutoff_hours  = get_post_meta( $post->ID, '_rsm_race_cutoff_hours', true );
-    $itra_link     = get_post_meta( $post->ID, '_rsm_race_itra_link', true );
-    $reg_link      = get_post_meta( $post->ID, '_rsm_race_registration_link', true );
-    $aid_stations  = get_post_meta( $post->ID, '_rsm_race_aid_stations', true );
+    $event_id         = get_post_meta( $post->ID, '_rsm_race_event_id', true );
+    $distance         = get_post_meta( $post->ID, '_rsm_race_distance', true );
+    $elevation        = get_post_meta( $post->ID, '_rsm_race_elevation', true );
+    $date             = get_post_meta( $post->ID, '_rsm_race_date', true );
+    $start_time       = get_post_meta( $post->ID, '_rsm_race_start_time', true );
+    $start_loc        = get_post_meta( $post->ID, '_rsm_race_start_location', true );
+    $start_loc_link   = get_post_meta( $post->ID, '_rsm_race_start_location_link', true );
+    $finish_loc       = get_post_meta( $post->ID, '_rsm_race_finish_location', true );
+    $finish_loc_link  = get_post_meta( $post->ID, '_rsm_race_finish_location_link', true );
+    $cutoff_hours     = get_post_meta( $post->ID, '_rsm_race_cutoff_hours', true );
+    $itra_link        = get_post_meta( $post->ID, '_rsm_race_itra_link', true );
+    $reg_link         = get_post_meta( $post->ID, '_rsm_race_registration_link', true );
+    $aid_stations     = get_post_meta( $post->ID, '_rsm_race_aid_stations', true );
 
     $events = get_posts( array(
         'post_type'      => 'cmt_event',
@@ -104,6 +276,12 @@ function rsm_race_details_meta_box_callback( $post ) {
             <th><label for="rsm_race_start_location"><?php esc_html_e( 'Start point', 'race-series-manager' ); ?></label></th>
             <td>
                 <input type="text" name="rsm_race_start_location" id="rsm_race_start_location" value="<?php echo esc_attr( $start_loc ); ?>" class="regular-text">
+                <p class="description"><?php esc_html_e( 'Optional: provide a label for the start location.', 'race-series-manager' ); ?></p>
+                <p>
+                    <label for="rsm_race_start_location_link"><?php esc_html_e( 'Start point map link (Google Maps)', 'race-series-manager' ); ?></label><br>
+                    <input type="url" name="rsm_race_start_location_link" id="rsm_race_start_location_link" value="<?php echo esc_attr( $start_loc_link ); ?>" class="regular-text">
+                    <span class="description"><?php esc_html_e( 'Paste a Google Maps URL to make the start point clickable.', 'race-series-manager' ); ?></span>
+                </p>
             </td>
         </tr>
 
@@ -111,14 +289,12 @@ function rsm_race_details_meta_box_callback( $post ) {
             <th><label for="rsm_race_finish_location"><?php esc_html_e( 'Finish point', 'race-series-manager' ); ?></label></th>
             <td>
                 <input type="text" name="rsm_race_finish_location" id="rsm_race_finish_location" value="<?php echo esc_attr( $finish_loc ); ?>" class="regular-text">
-            </td>
-        </tr>
-
-        <tr>
-            <th><label for="rsm_race_fee"><?php esc_html_e( 'Entry fee', 'race-series-manager' ); ?></label></th>
-            <td>
-                <input type="text" name="rsm_race_fee" id="rsm_race_fee" value="<?php echo esc_attr( $fee ); ?>" class="regular-text">
-                <p class="description"><?php esc_html_e( 'e.g. 40€', 'race-series-manager' ); ?></p>
+                <p class="description"><?php esc_html_e( 'Optional: provide a label for the finish location.', 'race-series-manager' ); ?></p>
+                <p>
+                    <label for="rsm_race_finish_location_link"><?php esc_html_e( 'Finish point map link (Google Maps)', 'race-series-manager' ); ?></label><br>
+                    <input type="url" name="rsm_race_finish_location_link" id="rsm_race_finish_location_link" value="<?php echo esc_attr( $finish_loc_link ); ?>" class="regular-text">
+                    <span class="description"><?php esc_html_e( 'Paste a Google Maps URL to make the finish point clickable.', 'race-series-manager' ); ?></span>
+                </p>
             </td>
         </tr>
 
@@ -166,10 +342,16 @@ function rsm_race_media_meta_box_callback( $post ) {
 
     $plotaroute_embed = get_post_meta( $post->ID, '_rsm_race_plotaroute_embed', true );
     $route_url        = get_post_meta( $post->ID, '_rsm_race_route_url', true );
+    $gpx_file_id      = get_post_meta( $post->ID, '_rsm_race_gpx_file_id', true );
     $video_embed      = get_post_meta( $post->ID, '_rsm_race_video_embed', true );
     $gallery_ids      = get_post_meta( $post->ID, '_rsm_race_gallery_ids', true );
     $static_map_id    = get_post_meta( $post->ID, '_rsm_race_static_map_id', true );
     $elev_chart_id    = get_post_meta( $post->ID, '_rsm_race_elev_chart_id', true );
+    $show_hero        = get_post_meta( $post->ID, '_rsm_race_show_hero', true );
+
+    if ( '' === $show_hero ) {
+        $show_hero = '1';
+    }
 
     if ( ! is_array( $gallery_ids ) ) {
         $gallery_ids = array();
@@ -187,11 +369,44 @@ function rsm_race_media_meta_box_callback( $post ) {
     <input type="url" name="rsm_race_route_url" id="rsm_race_route_url" value="<?php echo esc_attr( $route_url ); ?>" class="regular-text">
     <p class="description"><?php esc_html_e( 'Used for the “Download GPX / Route” button.', 'race-series-manager' ); ?></p>
 
+    <h4 style="margin-top:1.5em;"><?php esc_html_e( 'Android app GPX file', 'race-series-manager' ); ?></h4>
+    <p class="description">
+        <?php esc_html_e( 'Upload the official GPX file that will be used by the Android app API.', 'race-series-manager' ); ?>
+    </p>
+    <input type="hidden" id="rsm_race_gpx_file_id" name="rsm_race_gpx_file_id" value="<?php echo esc_attr( $gpx_file_id ); ?>">
+    <button type="button" class="button" id="rsm_race_gpx_file_button">
+        <?php echo $gpx_file_id ? esc_html__( 'Change GPX file', 'race-series-manager' ) : esc_html__( 'Select GPX file', 'race-series-manager' ); ?>
+    </button>
+    <button type="button" class="button" id="rsm_race_gpx_file_remove" <?php echo $gpx_file_id ? '' : 'style="display:none;"'; ?>>
+        <?php esc_html_e( 'Remove', 'race-series-manager' ); ?>
+    </button>
+    <div id="rsm_race_gpx_file_preview" style="margin-top:10px;">
+        <?php
+        if ( $gpx_file_id ) :
+            $gpx_file_url = wp_get_attachment_url( $gpx_file_id );
+            if ( $gpx_file_url ) :
+                ?>
+                <a href="<?php echo esc_url( $gpx_file_url ); ?>" target="_blank" rel="noopener noreferrer">
+                    <?php echo esc_html( basename( $gpx_file_url ) ); ?>
+                </a>
+                <?php
+            endif;
+        endif;
+        ?>
+    </div>
+
     <h4 style="margin-top:1.5em;"><?php esc_html_e( 'Race video embed code', 'race-series-manager' ); ?></h4>
     <p class="description">
         <?php esc_html_e( 'Paste a YouTube iframe embed code. It will appear in the Race Video section.', 'race-series-manager' ); ?>
     </p>
     <textarea name="rsm_race_video_embed" id="rsm_race_video_embed" rows="5" class="large-text code"><?php echo esc_textarea( $video_embed ); ?></textarea>
+
+    <h4 style="margin-top:1.5em;"><?php esc_html_e( 'Hero image', 'race-series-manager' ); ?></h4>
+    <label>
+        <input type="checkbox" name="rsm_race_show_hero" value="1" <?php checked( $show_hero, '1' ); ?>>
+        <?php esc_html_e( 'Display the featured image as a hero banner on the race page.', 'race-series-manager' ); ?>
+    </label>
+    <p class="description"><?php esc_html_e( 'Uncheck to hide the featured image on the race frontend.', 'race-series-manager' ); ?></p>
 
     <h4 style="margin-top:1.5em;"><?php esc_html_e( 'Race gallery', 'race-series-manager' ); ?></h4>
     <p class="description">
@@ -271,7 +486,7 @@ function rsm_race_media_meta_box_callback( $post ) {
 
     <script>
     jQuery(document).ready(function($){
-        var galleryFrame, mapFrame, elevFrame;
+        var galleryFrame, mapFrame, elevFrame, gpxFrame;
 
         $('#rsm_race_gallery_button').on('click', function(e){
             e.preventDefault();
@@ -384,6 +599,41 @@ function rsm_race_media_meta_box_callback( $post ) {
             $('#rsm_race_elev_chart_remove').hide();
             $('#rsm_race_elev_chart_button').text('<?php echo esc_js( __( 'Select image', 'race-series-manager' ) ); ?>');
         });
+
+        $('#rsm_race_gpx_file_button').on('click', function(e){
+            e.preventDefault();
+
+            if (gpxFrame) {
+                gpxFrame.open();
+                return;
+            }
+
+            gpxFrame = wp.media({
+                title: '<?php echo esc_js( __( 'Select GPX file', 'race-series-manager' ) ); ?>',
+                button: { text: '<?php echo esc_js( __( 'Use this file', 'race-series-manager' ) ); ?>' },
+                multiple: false
+            });
+
+            gpxFrame.on('select', function(){
+                var attachment = gpxFrame.state().get('selection').first().toJSON();
+                $('#rsm_race_gpx_file_id').val(attachment.id);
+                $('#rsm_race_gpx_file_preview').html(
+                    '<a href="'+attachment.url+'" target="_blank" rel="noopener noreferrer">'+attachment.filename+'</a>'
+                );
+                $('#rsm_race_gpx_file_remove').show();
+                $('#rsm_race_gpx_file_button').text('<?php echo esc_js( __( 'Change GPX file', 'race-series-manager' ) ); ?>');
+            });
+
+            gpxFrame.open();
+        });
+
+        $('#rsm_race_gpx_file_remove').on('click', function(e){
+            e.preventDefault();
+            $('#rsm_race_gpx_file_id').val('');
+            $('#rsm_race_gpx_file_preview').empty();
+            $('#rsm_race_gpx_file_remove').hide();
+            $('#rsm_race_gpx_file_button').text('<?php echo esc_js( __( 'Select GPX file', 'race-series-manager' ) ); ?>');
+        });
     });
     </script>
     <?php
@@ -412,31 +662,33 @@ function rsm_save_race_meta( $post_id ) {
             return;
         }
 
-        $event_id     = isset( $_POST['rsm_race_event_id'] ) ? intval( $_POST['rsm_race_event_id'] ) : 0;
-        $distance     = isset( $_POST['rsm_race_distance'] ) ? sanitize_text_field( $_POST['rsm_race_distance'] ) : '';
-        $elevation    = isset( $_POST['rsm_race_elevation'] ) ? sanitize_text_field( $_POST['rsm_race_elevation'] ) : '';
-        $date         = isset( $_POST['rsm_race_date'] ) ? sanitize_text_field( $_POST['rsm_race_date'] ) : '';
-        $start_time   = isset( $_POST['rsm_race_start_time'] ) ? sanitize_text_field( $_POST['rsm_race_start_time'] ) : '';
-        $start_loc    = isset( $_POST['rsm_race_start_location'] ) ? sanitize_text_field( $_POST['rsm_race_start_location'] ) : '';
-        $finish_loc   = isset( $_POST['rsm_race_finish_location'] ) ? sanitize_text_field( $_POST['rsm_race_finish_location'] ) : '';
-        $fee          = isset( $_POST['rsm_race_fee'] ) ? sanitize_text_field( $_POST['rsm_race_fee'] ) : '';
-        $cutoff_hours = isset( $_POST['rsm_race_cutoff_hours'] ) ? sanitize_text_field( $_POST['rsm_race_cutoff_hours'] ) : '';
-        $itra_link    = isset( $_POST['rsm_race_itra_link'] ) ? esc_url_raw( $_POST['rsm_race_itra_link'] ) : '';
-        $reg_link     = isset( $_POST['rsm_race_registration_link'] ) ? esc_url_raw( $_POST['rsm_race_registration_link'] ) : '';
-        $aid          = isset( $_POST['rsm_race_aid_stations'] ) ? wp_kses_post( $_POST['rsm_race_aid_stations'] ) : '';
+        $event_id         = isset( $_POST['rsm_race_event_id'] ) ? intval( $_POST['rsm_race_event_id'] ) : 0;
+        $distance         = isset( $_POST['rsm_race_distance'] ) ? sanitize_text_field( $_POST['rsm_race_distance'] ) : '';
+        $elevation        = isset( $_POST['rsm_race_elevation'] ) ? sanitize_text_field( $_POST['rsm_race_elevation'] ) : '';
+        $date             = isset( $_POST['rsm_race_date'] ) ? sanitize_text_field( $_POST['rsm_race_date'] ) : '';
+        $start_time       = isset( $_POST['rsm_race_start_time'] ) ? sanitize_text_field( $_POST['rsm_race_start_time'] ) : '';
+        $start_loc        = isset( $_POST['rsm_race_start_location'] ) ? sanitize_text_field( $_POST['rsm_race_start_location'] ) : '';
+        $start_loc_link   = isset( $_POST['rsm_race_start_location_link'] ) ? esc_url_raw( $_POST['rsm_race_start_location_link'] ) : '';
+        $finish_loc       = isset( $_POST['rsm_race_finish_location'] ) ? sanitize_text_field( $_POST['rsm_race_finish_location'] ) : '';
+        $finish_loc_link  = isset( $_POST['rsm_race_finish_location_link'] ) ? esc_url_raw( $_POST['rsm_race_finish_location_link'] ) : '';
+        $cutoff_hours     = isset( $_POST['rsm_race_cutoff_hours'] ) ? sanitize_text_field( $_POST['rsm_race_cutoff_hours'] ) : '';
+        $itra_link        = isset( $_POST['rsm_race_itra_link'] ) ? esc_url_raw( $_POST['rsm_race_itra_link'] ) : '';
+        $reg_link         = isset( $_POST['rsm_race_registration_link'] ) ? esc_url_raw( $_POST['rsm_race_registration_link'] ) : '';
+        $aid              = isset( $_POST['rsm_race_aid_stations'] ) ? wp_kses_post( $_POST['rsm_race_aid_stations'] ) : '';
 
-        update_post_meta( $post_id, '_rsm_race_event_id',          $event_id );
-        update_post_meta( $post_id, '_rsm_race_distance',          $distance );
-        update_post_meta( $post_id, '_rsm_race_elevation',         $elevation );
-        update_post_meta( $post_id, '_rsm_race_date',              $date );
-        update_post_meta( $post_id, '_rsm_race_start_time',        $start_time );
-        update_post_meta( $post_id, '_rsm_race_start_location',    $start_loc );
-        update_post_meta( $post_id, '_rsm_race_finish_location',   $finish_loc );
-        update_post_meta( $post_id, '_rsm_race_fee',               $fee );
-        update_post_meta( $post_id, '_rsm_race_cutoff_hours',      $cutoff_hours );
-        update_post_meta( $post_id, '_rsm_race_itra_link',         $itra_link );
-        update_post_meta( $post_id, '_rsm_race_registration_link', $reg_link );
-        update_post_meta( $post_id, '_rsm_race_aid_stations',      $aid );
+        update_post_meta( $post_id, '_rsm_race_event_id',               $event_id );
+        update_post_meta( $post_id, '_rsm_race_distance',               $distance );
+        update_post_meta( $post_id, '_rsm_race_elevation',              $elevation );
+        update_post_meta( $post_id, '_rsm_race_date',                   $date );
+        update_post_meta( $post_id, '_rsm_race_start_time',             $start_time );
+        update_post_meta( $post_id, '_rsm_race_start_location',         $start_loc );
+        update_post_meta( $post_id, '_rsm_race_start_location_link',    $start_loc_link );
+        update_post_meta( $post_id, '_rsm_race_finish_location',        $finish_loc );
+        update_post_meta( $post_id, '_rsm_race_finish_location_link',   $finish_loc_link );
+        update_post_meta( $post_id, '_rsm_race_cutoff_hours',           $cutoff_hours );
+        update_post_meta( $post_id, '_rsm_race_itra_link',              $itra_link );
+        update_post_meta( $post_id, '_rsm_race_registration_link',      $reg_link );
+        update_post_meta( $post_id, '_rsm_race_aid_stations',           $aid );
     }
 
     // -----------------------------------------------------------------
@@ -457,9 +709,8 @@ function rsm_save_race_meta( $post_id ) {
             return;
         }
 
-        // ΠΡΟΣΟΧΗ: Εδώ ΔΕΝ κάνουμε wp_kses_post, για να μην κόβονται τα iframes
         $plot_embed  = isset( $_POST['rsm_race_plotaroute_embed'] )
-            ? wp_unslash( $_POST['rsm_race_plotaroute_embed'] )
+            ? rsm_race_sanitize_embed_html( wp_unslash( $_POST['rsm_race_plotaroute_embed'] ) )
             : '';
 
         $route_url   = isset( $_POST['rsm_race_route_url'] )
@@ -467,7 +718,7 @@ function rsm_save_race_meta( $post_id ) {
             : '';
 
         $video_embed = isset( $_POST['rsm_race_video_embed'] )
-            ? wp_unslash( $_POST['rsm_race_video_embed'] )
+            ? rsm_race_sanitize_embed_html( wp_unslash( $_POST['rsm_race_video_embed'] ) )
             : '';
 
         $gallery_ids = isset( $_POST['rsm_race_gallery_ids'] )
@@ -476,6 +727,8 @@ function rsm_save_race_meta( $post_id ) {
 
         $static_map  = isset( $_POST['rsm_race_static_map_id'] ) ? intval( $_POST['rsm_race_static_map_id'] ) : 0;
         $elev_chart  = isset( $_POST['rsm_race_elev_chart_id'] ) ? intval( $_POST['rsm_race_elev_chart_id'] ) : 0;
+        $gpx_file_id = isset( $_POST['rsm_race_gpx_file_id'] ) ? intval( $_POST['rsm_race_gpx_file_id'] ) : 0;
+        $show_hero   = isset( $_POST['rsm_race_show_hero'] ) && '1' === $_POST['rsm_race_show_hero'] ? '1' : '0';
 
         $gallery_array = array();
         if ( ! empty( $gallery_ids ) ) {
@@ -494,6 +747,8 @@ function rsm_save_race_meta( $post_id ) {
         update_post_meta( $post_id, '_rsm_race_gallery_ids',      $gallery_array );
         update_post_meta( $post_id, '_rsm_race_static_map_id',    $static_map );
         update_post_meta( $post_id, '_rsm_race_elev_chart_id',    $elev_chart );
+        update_post_meta( $post_id, '_rsm_race_gpx_file_id',      $gpx_file_id );
+        update_post_meta( $post_id, '_rsm_race_show_hero',        $show_hero );
     }
 }
 add_action( 'save_post_cmt_race', 'rsm_save_race_meta' );

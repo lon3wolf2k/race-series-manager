@@ -1,9 +1,9 @@
 <?php
 /*
 Plugin Name: Race Series Manager
-Description: Manage trail running events and races, similar to Corfu Mountain Trail.
-Version: 0.4.0
-Author: Nikos
+Description: Manage trail running events and races.
+Version: 1.0
+Author: lon3wolf (lon3wolf2k@gmail.com)
 Text Domain: race-series-manager
 Domain Path: /languages
 */
@@ -20,6 +20,9 @@ if ( ! defined( 'RSM_PLUGIN_DIR' ) ) {
 }
 if ( ! defined( 'RSM_PLUGIN_URL' ) ) {
     define( 'RSM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+}
+if ( ! defined( 'RSM_PLUGIN_VERSION' ) ) {
+    define( 'RSM_PLUGIN_VERSION', '1.0' );
 }
 
 // -----------------------------------------------------------------------------
@@ -38,40 +41,159 @@ add_action( 'plugins_loaded', 'rsm_load_textdomain' );
 // Includes
 // -----------------------------------------------------------------------------
 require_once RSM_PLUGIN_DIR . 'includes/post-types.php';
+require_once RSM_PLUGIN_DIR . 'includes/admin-menu.php';
+require_once RSM_PLUGIN_DIR . 'includes/admin-help.php';
+require_once RSM_PLUGIN_DIR . 'includes/admin-columns.php';
+require_once RSM_PLUGIN_DIR . 'includes/settings.php';
+require_once RSM_PLUGIN_DIR . 'includes/rest-api.php';
+require_once RSM_PLUGIN_DIR . 'includes/clone.php';
 require_once RSM_PLUGIN_DIR . 'includes/meta-event.php';
 require_once RSM_PLUGIN_DIR . 'includes/meta-race.php';
+require_once RSM_PLUGIN_DIR . 'includes/meta-shortcodes.php';
 require_once RSM_PLUGIN_DIR . 'includes/meta-results.php';      // αποτελέσματα (backend)
 require_once RSM_PLUGIN_DIR . 'includes/results-frontend.php';  // αποτελέσματα (frontend)
 require_once RSM_PLUGIN_DIR . 'includes/shortcodes.php';
+require_once RSM_PLUGIN_DIR . 'includes/widgets.php';
 require_once RSM_PLUGIN_DIR . 'includes/pdf-booklet.php';
 
 // -----------------------------------------------------------------------------
 // Front-end assets
 // -----------------------------------------------------------------------------
+function rsm_register_frontend_assets() {
+    wp_register_style( 'rsm-core', RSM_PLUGIN_URL . 'assets/css/rsm-core.css', array(), RSM_PLUGIN_VERSION );
+    wp_register_style( 'rsm-event', RSM_PLUGIN_URL . 'assets/css/rsm-event.css', array( 'rsm-core' ), RSM_PLUGIN_VERSION );
+    wp_register_style( 'rsm-showcase', RSM_PLUGIN_URL . 'assets/css/rsm-showcase.css', array( 'rsm-core' ), RSM_PLUGIN_VERSION );
+    wp_register_style( 'rsm-banner', RSM_PLUGIN_URL . 'assets/css/rsm-banner.css', array( 'rsm-core' ), RSM_PLUGIN_VERSION );
+    wp_register_style( 'rsm-lightbox-style', RSM_PLUGIN_URL . 'assets/css/rsm-lightbox.css', array(), RSM_PLUGIN_VERSION );
+    wp_register_style( 'rsm-theme-light', RSM_PLUGIN_URL . 'assets/css/rsm-theme-light.css', array(), RSM_PLUGIN_VERSION );
+    wp_register_style( 'rsm-theme-dark', RSM_PLUGIN_URL . 'assets/css/rsm-theme-dark.css', array(), RSM_PLUGIN_VERSION );
+    wp_register_style( 'rsm-theme-green', RSM_PLUGIN_URL . 'assets/css/rsm-theme-green.css', array(), RSM_PLUGIN_VERSION );
+    wp_register_style( 'rsm-theme-autumn', RSM_PLUGIN_URL . 'assets/css/rsm-theme-autumn.css', array(), RSM_PLUGIN_VERSION );
+    wp_register_style( 'rsm-theme-summer', RSM_PLUGIN_URL . 'assets/css/rsm-theme-summer.css', array(), RSM_PLUGIN_VERSION );
+
+    wp_register_script(
+        'rsm-lightbox',
+        RSM_PLUGIN_URL . 'assets/js/rsm-lightbox.js',
+        array( 'jquery' ),
+        RSM_PLUGIN_VERSION,
+        true
+    );
+
+    wp_register_script(
+        'rsm-countdown',
+        RSM_PLUGIN_URL . 'assets/js/rsm-countdown.js',
+        array(),
+        RSM_PLUGIN_VERSION,
+        true
+    );
+
+    wp_register_script(
+        'rsm-race',
+        RSM_PLUGIN_URL . 'assets/js/rsm-race.js',
+        array(),
+        RSM_PLUGIN_VERSION,
+        true
+    );
+}
+add_action( 'wp_enqueue_scripts', 'rsm_register_frontend_assets', 5 );
+
+function rsm_enqueue_theme_style() {
+    if ( ! function_exists( 'rsm_get_settings' ) ) {
+        return;
+    }
+
+    $settings      = rsm_get_settings();
+    $theme        = isset( $settings['theme'] ) ? $settings['theme'] : 'light';
+    $allowed_theme = array( 'light', 'dark', 'green', 'autumn', 'summer' );
+
+    if ( ! in_array( $theme, $allowed_theme, true ) ) {
+        $theme = 'light';
+    }
+
+    wp_enqueue_style( 'rsm-theme-' . $theme );
+}
+
+function rsm_enqueue_style_bundle() {
+    wp_enqueue_style( 'rsm-core' );
+    wp_enqueue_style( 'rsm-event' );
+    wp_enqueue_style( 'rsm-showcase' );
+    wp_enqueue_style( 'rsm-banner' );
+    wp_enqueue_style( 'rsm-lightbox-style' );
+    rsm_enqueue_theme_style();
+}
+
+function rsm_enqueue_countdown_assets() {
+    wp_enqueue_script( 'rsm-countdown' );
+
+    wp_localize_script(
+        'rsm-countdown',
+        'rsmCountdown',
+        array(
+            'days'        => __( 'Days', 'race-series-manager' ),
+            'hours'       => __( 'Hours', 'race-series-manager' ),
+            'minutes'     => __( 'Minutes', 'race-series-manager' ),
+            'live'        => __( 'Live now', 'race-series-manager' ),
+            'unavailable' => __( 'Countdown unavailable', 'race-series-manager' ),
+        )
+    );
+}
+
 function rsm_enqueue_assets() {
 
+    $widget_active = function_exists( 'is_active_widget' ) && (
+        is_active_widget( false, false, 'rsm_race_showcase_widget', true ) ||
+        is_active_widget( false, false, 'rsm_event_banner_widget', true )
+    );
+
     if (
+        $widget_active ||
         is_singular( 'cmt_race' ) ||
         is_singular( 'cmt_event' ) ||
         is_post_type_archive( 'cmt_race' )
     ) {
-        wp_enqueue_style(
-            'rsm-styles',
-            RSM_PLUGIN_URL . 'assets/css/rsm-styles.css',
-            array(),
-            '0.4.0'
+        rsm_enqueue_style_bundle();
+
+        wp_enqueue_script( 'rsm-lightbox' );
+
+        wp_localize_script(
+            'rsm-lightbox',
+            'rsmLightbox',
+            array(
+                'i18nClose' => __( 'Close', 'race-series-manager' ),
+                'i18nPrev'  => __( 'Previous', 'race-series-manager' ),
+                'i18nNext'  => __( 'Next', 'race-series-manager' ),
+            )
         );
 
-        wp_enqueue_script(
-            'rsm-lightbox',
-            RSM_PLUGIN_URL . 'assets/js/rsm-lightbox.js',
-            array( 'jquery' ),
-            '0.4.0',
-            true
-        );
+        if ( $widget_active ) {
+            rsm_enqueue_countdown_assets();
+        }
+
+        if ( is_singular( 'cmt_event' ) ) {
+            rsm_enqueue_countdown_assets();
+        }
+
+        if ( is_singular( 'cmt_race' ) ) {
+            wp_enqueue_script( 'rsm-race' );
+        }
     }
 }
 add_action( 'wp_enqueue_scripts', 'rsm_enqueue_assets' );
+
+function rsm_add_theme_body_class( $classes ) {
+    $settings      = rsm_get_settings();
+    $theme        = isset( $settings['theme'] ) ? $settings['theme'] : 'light';
+    $allowed_theme = array( 'light', 'dark', 'green', 'autumn', 'summer' );
+
+    if ( ! in_array( $theme, $allowed_theme, true ) ) {
+        $theme = 'light';
+    }
+
+    $classes[] = 'rsm-theme-' . $theme;
+
+    return $classes;
+}
+add_filter( 'body_class', 'rsm_add_theme_body_class' );
 
 // -----------------------------------------------------------------------------
 // Template loader για Event & Race & Archive Races
