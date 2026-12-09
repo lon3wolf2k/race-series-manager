@@ -34,6 +34,13 @@ function rsm_load_textdomain() {
         false,
         dirname( plugin_basename( __FILE__ ) ) . '/languages'
     );
+
+    // Also load the translation bundled with the plugin. An older copy in
+    // wp-content/languages/plugins/ (for example from Loco Translate) takes
+    // precedence and may be missing newer strings, which then showed in English.
+    // Strings missing there are now filled in from the bundled file.
+    $locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+    load_textdomain( 'race-series-manager', RSM_PLUGIN_DIR . 'languages/race-series-manager-' . $locale . '.mo', $locale );
 }
 add_action( 'plugins_loaded', 'rsm_load_textdomain' );
 
