@@ -16,7 +16,11 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - Front-end results display with lightbox galleries.
 - Shortcodes for showcasing events, races, banners, and results on any page.
 - Widgets for race showcases and event banners with theme-aware styling.
-- PDF race booklet generation (via bundled Dompdf).
+- PDF race booklet generation (via bundled Dompdf), cached between downloads.
+- Race status (scheduled, postponed, cancelled, sold out) with badges on the site.
+- Interactive route map and elevation profile from the race GPX file (bundled Leaflet, OpenStreetMap tiles).
+- Searchable per-runner results tables imported from CSV, with race/category/gender filters.
+- schema.org `SportsEvent` structured data and "Add to calendar" (.ics and Google Calendar) buttons.
 - Custom admin dashboard, help tabs, and settings pages.
 - REST API integration for external consumption of race data.
 - Translation-ready with `.po`/`.mo` files in `/languages`.
@@ -38,6 +42,8 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - **Events & Races:** Create events (`cmt_event`) and attach one or more races (`cmt_race`) with full metadata.
 - **Results:** Add results (`cmt_result`) and display them via shortcodes or the built-in results layout.
 - **Shortcodes & Widgets:** Use the provided shortcodes and widgets to place showcases, banners, and countdowns anywhere on your site.
+- **Results tables:** On a result record, paste or load the CSV from your timing system (first row = column names). Visitors open it from the event results page, or place it anywhere with `[rsm_results_table id="123"]`.
+- **Route map:** Upload the race GPX file under *Race media* and tick "Show an interactive map…".
 - **PDF Booklet:** Generate printable race booklets from the admin area; bundled Dompdf is used if no system version is available.
 - **Themes:** Choose a frontend theme (light, dark, green, autumn, summer) under **RS Manager > Settings** to match your site style.
 

@@ -12,6 +12,12 @@ get_header();
 while ( have_posts() ) :
     the_post();
 
+    // Password-protected: show only the password form, none of the details.
+    if ( post_password_required() ) {
+        echo '<div class="rsm-password-protected">' . get_the_password_form() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core form.
+        continue;
+    }
+
     $race_id = get_the_ID();
 
     // Βασικά meta
@@ -30,16 +36,16 @@ while ( have_posts() ) :
 
     // GPX / route download
     $gpx_url        = get_post_meta( $race_id, '_rsm_race_route_url', true );
+    if ( ! $gpx_url ) {
+        $gpx_url = rsm_get_race_gpx_attachment_url( $race_id );
+    }
 
-    // Booklet URL (protected by nonce)
-    $booklet_nonce  = wp_create_nonce( 'rsm_booklet_' . $race_id );
-    $booklet_url    = add_query_arg(
-        array(
-            'rsm_booklet'       => '1',
-            'rsm_booklet_nonce' => $booklet_nonce,
-        ),
-        get_permalink( $race_id )
-    );
+    // Interactive map from the GPX file (empty when off or no file).
+    $gpx_map_html   = rsm_render_race_gpx_map( $race_id );
+
+    // Booklet URL. No nonce: the booklet is public, and a nonce in a cached
+    // page expires and breaks the link for visitors.
+    $booklet_url    = add_query_arg( 'rsm_booklet', '1', get_permalink( $race_id ) );
 
     // Plotaroute / route embed
     $plot_embed     = rsm_race_sanitize_embed_html( get_post_meta( $race_id, '_rsm_race_plotaroute_embed', true ) );
@@ -93,7 +99,7 @@ while ( have_posts() ) :
     }
 
     // Buttons logic (registration/participants/live) - μόνο URLs, same tab
-    $reg_btn_url   = $event_reg_url ? $event_reg_url : '';
+    $reg_btn_url   = ( $event_reg_url && rsm_race_registration_open( $race_id ) ) ? $event_reg_url : '';
     $part_btn_url  = $event_part_url ? $event_part_url : '';
     $live_btn_url  = $event_live_url ? $event_live_url : '';
 
@@ -153,6 +159,7 @@ while ( have_posts() ) :
             <!-- TITLE -->
             <header class="rsm-race-header">
                 <h1 class="rsm-race-title"><?php the_title(); ?></h1>
+                <?php echo rsm_get_race_status_badge( $race_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
             </header>
 
             <!-- 1. TOP STATS CARDS -->
@@ -283,11 +290,15 @@ while ( have_posts() ) :
                     <?php endif; ?>
                 </div>
 
+                <?php if ( $gpx_map_html ) : ?>
+                    <?php echo $gpx_map_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in rsm_render_race_gpx_map(). ?>
+                <?php endif; ?>
+
                 <?php if ( ! empty( $plot_embed ) ) : ?>
                     <div class="rsm-race-map-embed">
                         <?php echo $plot_embed; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                     </div>
-                <?php else : ?>
+                <?php elseif ( ! $gpx_map_html ) : ?>
                     <p style="font-size:13px;color:#888;">
                         <?php esc_html_e( 'No route map embed has been set for this race yet.', 'race-series-manager' ); ?>
                     </p>
@@ -532,6 +543,20 @@ while ( have_posts() ) :
                            target="_blank"
                            rel="noopener">
                             <?php esc_html_e( 'Race booklet', 'race-series-manager' ); ?>
+                        </a>
+                    <?php endif; ?>
+
+                    <?php if ( rsm_race_has_calendar( $race_id ) ) : ?>
+                        <a href="<?php echo esc_url( rsm_get_race_ics_url( $race_id ) ); ?>"
+                           class="rsm-summary-btn rsm-calendar-btn"
+                           rel="nofollow">
+                            <?php esc_html_e( 'Add to calendar (.ics)', 'race-series-manager' ); ?>
+                        </a>
+                        <a href="<?php echo esc_url( rsm_get_race_google_calendar_url( $race_id ) ); ?>"
+                           class="rsm-summary-btn rsm-calendar-btn"
+                           target="_blank"
+                           rel="noopener nofollow">
+                            <?php esc_html_e( 'Google Calendar', 'race-series-manager' ); ?>
                         </a>
                     <?php endif; ?>
 

@@ -64,11 +64,7 @@ function rsm_get_event_next_race_datetime( $event_id ) {
     $display_override = get_post_meta( $event_id, '_rsm_event_display_date', true );
 
     if ( $event_date ) {
-        $timestamp = strtotime( trim( $event_date . ' ' . $event_time ) );
-
-        if ( ! $timestamp ) {
-            $timestamp = strtotime( $event_date );
-        }
+        $timestamp = rsm_local_datetime_to_timestamp( $event_date, $event_time );
 
         if ( $timestamp ) {
             $result['display'] = wp_date( $date_format, $timestamp );
@@ -107,20 +103,19 @@ function rsm_get_event_next_race_datetime( $event_id ) {
         return $result;
     }
 
-    $now          = current_time( 'timestamp' );
+    $now          = time();
     $fallback     = null;
     $fallback_id  = 0;
 
     foreach ( $races as $race ) {
         $race_date = get_post_meta( $race->ID, '_rsm_race_date', true );
 
-        if ( empty( $race_date ) ) {
+        if ( empty( $race_date ) || in_array( rsm_get_race_status( $race->ID ), array( 'cancelled', 'postponed' ), true ) ) {
             continue;
         }
 
         $start_time = get_post_meta( $race->ID, '_rsm_race_start_time', true );
-        $datetime   = trim( $race_date . ' ' . $start_time );
-        $timestamp  = strtotime( $datetime );
+        $timestamp  = rsm_local_datetime_to_timestamp( $race_date, $start_time );
 
         if ( ! $timestamp ) {
             continue;
@@ -205,6 +200,10 @@ function rsm_get_race_showcase_image_url( $race_id ) {
  * @return string
  */
 function rsm_get_race_showcase_markup( $event_id, $race_count ) {
+    if ( $event_id && ! rsm_post_is_viewable( $event_id, 'cmt_event' ) ) {
+        return '';
+    }
+
     $races = rsm_get_race_showcase_races( $event_id, $race_count );
     $settings = function_exists( 'rsm_get_settings' ) ? rsm_get_settings() : array();
     $aspect_ratio = isset( $settings['race_showcase_aspect_ratio'] ) ? $settings['race_showcase_aspect_ratio'] : '4:3';
@@ -242,6 +241,7 @@ function rsm_get_race_showcase_markup( $event_id, $race_count ) {
                             </div>
                             <div class="rsm-race-card__body">
                                 <h3 class="rsm-race-card__title"><?php echo esc_html( get_the_title( $race ) ); ?></h3>
+                                <?php echo rsm_get_race_status_badge( $race->ID ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
                                 <div class="rsm-race-card__meta">
                                     <?php if ( $distance ) : ?>
                                         <span class="rsm-race-card__meta-item">
@@ -286,7 +286,7 @@ function rsm_get_event_banner_markup( $event_id, $title = '' ) {
 
     $event_id = absint( $event_id );
 
-    if ( ! $event_id ) {
+    if ( ! $event_id || ! rsm_post_is_viewable( $event_id, 'cmt_event' ) ) {
         return '<p>' . esc_html__( 'No event selected.', 'race-series-manager' ) . '</p>';
     }
 

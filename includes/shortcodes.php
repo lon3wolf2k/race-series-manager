@@ -15,20 +15,16 @@ function rsm_resolve_event_id( $event_attr ) {
         return 0;
     }
 
-    // If numeric, treat as ID.
+    // If numeric, treat as ID; otherwise assume slug.
     if ( is_numeric( $event_attr ) ) {
-        return intval( $event_attr );
+        $event_id = absint( $event_attr );
+    } else {
+        $event    = get_page_by_path( sanitize_title( $event_attr ), OBJECT, 'cmt_event' );
+        $event_id = $event ? $event->ID : 0;
     }
 
-    // Assume slug.
-    $slug  = sanitize_title( $event_attr );
-    $event = get_page_by_path( $slug, OBJECT, 'cmt_event' );
-
-    if ( $event ) {
-        return $event->ID;
-    }
-
-    return 0;
+    // Drafts, private and password-protected events stay hidden.
+    return ( $event_id && rsm_post_is_viewable( $event_id, 'cmt_event' ) ) ? $event_id : 0;
 }
 
 /**
@@ -43,17 +39,14 @@ function rsm_resolve_race_id( $race_attr ) {
     }
 
     if ( is_numeric( $race_attr ) ) {
-        return intval( $race_attr );
+        $race_id = absint( $race_attr );
+    } else {
+        $race    = get_page_by_path( sanitize_title( $race_attr ), OBJECT, 'cmt_race' );
+        $race_id = $race ? $race->ID : 0;
     }
 
-    $slug = sanitize_title( $race_attr );
-    $race = get_page_by_path( $slug, OBJECT, 'cmt_race' );
-
-    if ( $race ) {
-        return $race->ID;
-    }
-
-    return 0;
+    // Drafts, private and password-protected races stay hidden.
+    return ( $race_id && rsm_post_is_viewable( $race_id, 'cmt_race' ) ) ? $race_id : 0;
 }
 
 /**
@@ -192,7 +185,7 @@ function rsm_event_overview_shortcode( $atts ) {
 
                     $race_date_formatted = '';
                     if ( $race_date ) {
-                        $ts = strtotime( $race_date );
+                        $ts = rsm_local_datetime_to_timestamp( $race_date );
                         if ( $ts ) {
                             $race_date_formatted = wp_date( $date_format, $ts );
                         }
@@ -200,7 +193,7 @@ function rsm_event_overview_shortcode( $atts ) {
 
                     $start_time_formatted = '';
                     if ( $start_time ) {
-                        $ts = strtotime( $start_time );
+                        $ts = rsm_local_datetime_to_timestamp( $race_date ? $race_date : wp_date( 'Y-m-d' ), $start_time );
                         if ( $ts ) {
                             $start_time_formatted = wp_date( get_option( 'time_format' ), $ts );
                         }
@@ -211,6 +204,7 @@ function rsm_event_overview_shortcode( $atts ) {
                             <a href="<?php echo esc_url( get_permalink() ); ?>" class="rsm-event-overview-race-link">
                                 <?php echo esc_html( get_the_title() ); ?>
                             </a>
+                            <?php echo rsm_get_race_status_badge( get_the_ID() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
                         </td>
                         <td><?php echo $distance ? esc_html( $distance ) : '—'; ?></td>
                         <td><?php echo $elevation ? esc_html( $elevation ) : '—'; ?></td>

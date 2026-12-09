@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: race-series-manager\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-05 04:48+0000\n"
-"PO-Revision-Date: 2025-12-10 14:51+0200\n"
+"PO-Revision-Date: 2026-12-08 23:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: Greek\n"
 "Language: el\n"
@@ -11,194 +11,236 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Race Series Manager build script\n"
 "X-Loco-Version: 2.8.0; wp-6.9; php-8.2.27\n"
 
 #. 1: Post type label, 2: cloned post ID, 3: source post ID.
 #: includes/clone.php:189
-#, php-format
 msgid "%1$s cloned. New draft ID: %2$d (from #%3$d)."
-msgstr ""
+msgstr "%1$s: έγινε κλωνοποίηση. Νέο πρόχειρο ID: %2$d (από #%3$d)."
+
+#: includes/settings.php:1200
+msgid "%d item was skipped because an item with the same slug already exists."
+msgid_plural "%d items were skipped because items with the same slug already exist."
+msgstr[0] "Παραλείφθηκε %d στοιχείο, γιατί υπάρχει ήδη στοιχείο με το ίδιο slug."
+msgstr[1] "Παραλείφθηκαν %d στοιχεία, γιατί υπάρχουν ήδη στοιχεία με το ίδιο slug."
 
 #. %s: Original post title.
 #: includes/clone.php:73
-#, php-format
 msgid "%s (Copy)"
-msgstr ""
+msgstr "%s (Αντίγραφο)"
 
-#: includes/settings.php:189
+#: includes/settings.php:398
 msgid "16:9"
-msgstr ""
+msgstr "16:9"
 
-#: includes/settings.php:188
+#: includes/settings.php:397
 msgid "1:1"
-msgstr ""
+msgstr "1:1"
 
-#: includes/settings.php:187
+#: includes/settings.php:396
 msgid "4:3 (default)"
-msgstr ""
+msgstr "4:3 (προεπιλογή)"
 
-#: templates/single-cmt_event.php:98
+#: includes/rest-api.php:240
+msgid "Absolute URL of the GPX file"
+msgstr "Πλήρες URL του αρχείου GPX"
+
+#: templates/single-cmt_event.php:114
 msgid "Access"
 msgstr "Πρόσβαση"
 
 #: includes/meta-event.php:115
 msgid "Access info is also used in the PDF race booklet."
-msgstr ""
-
-#: includes/admin-menu.php:365
-msgid ""
-"Add event date/time and an optional banner date label for countdown banners."
-msgstr ""
+msgstr "Οι πληροφορίες πρόσβασης χρησιμοποιούνται και στο PDF φυλλάδιο του αγώνα."
 
 #: includes/admin-help.php:65
-msgid ""
-"Add Google Maps links for race start and finish points to make the labels "
-"clickable on the race page."
-msgstr ""
+msgid "Add Google Maps links for race start and finish points to make the labels clickable on the race page."
+msgstr "Προσθέστε συνδέσμους Google Maps για την εκκίνηση και τον τερματισμό, ώστε οι ετικέτες να γίνονται σύνδεσμοι στη σελίδα του αγώνα."
 
 #: includes/admin-menu.php:47 includes/admin-menu.php:48
 #: includes/post-types.php:21 includes/post-types.php:22
 msgid "Add New Event"
 msgstr "Προσθήκη νέας εκδήλωσης"
 
-#: includes/admin-menu.php:203
-msgid "Add new Event"
-msgstr ""
-
 #: includes/admin-menu.php:63 includes/admin-menu.php:64
-#: includes/post-types.php:62 includes/post-types.php:63
+#: includes/post-types.php:63 includes/post-types.php:64
 msgid "Add New Race"
 msgstr "Προσθήκη νέου αγώνα"
 
+#: includes/admin-menu.php:79 includes/admin-menu.php:80
+#: includes/post-types.php:105 includes/post-types.php:106
+msgid "Add New Result"
+msgstr "Προσθήκη νέου αποτελέσματος"
+
+#: includes/admin-menu.php:365
+msgid "Add event date/time and an optional banner date label for countdown banners."
+msgstr "Προσθέστε ημερομηνία/ώρα εκδήλωσης και προαιρετική ετικέτα ημερομηνίας για τα banner αντίστροφης μέτρησης."
+
+#: includes/admin-menu.php:203
+msgid "Add new Event"
+msgstr "Νέα εκδήλωση"
+
 #: includes/admin-menu.php:204
 msgid "Add new Race"
-msgstr ""
-
-#: includes/admin-menu.php:79 includes/admin-menu.php:80
-#: includes/post-types.php:103 includes/post-types.php:104
-msgid "Add New Result"
-msgstr ""
+msgstr "Νέος αγώνας"
 
 #: includes/admin-menu.php:205
 msgid "Add new Result"
-msgstr ""
+msgstr "Νέο αποτέλεσμα"
 
 #: includes/admin-help.php:76
-msgid ""
-"Add the “RS Manager: Event Banner” widget for a wide countdown banner with "
-"Registration/Participants/Live buttons, or drop the [rsm_event_banner] "
-"shortcode anywhere on your site."
-msgstr ""
+msgid "Add the “RS Manager: Event Banner” widget for a wide countdown banner with Registration/Participants/Live buttons, or drop the [rsm_event_banner] shortcode anywhere on your site."
+msgstr "Προσθέστε το widget «RS Manager: Banner εκδήλωσης» για φαρδύ banner αντίστροφης μέτρησης με κουμπιά Εγγραφή/Συμμετέχοντες/Live, ή βάλτε το shortcode [rsm_event_banner] οπουδήποτε στο site."
 
 #: includes/admin-help.php:72
-msgid ""
-"Add the “RS Manager: Race Showcase” widget in Appearance → Widgets to "
-"highlight races on your front page."
-msgstr ""
+msgid "Add the “RS Manager: Race Showcase” widget in Appearance → Widgets to highlight races on your front page."
+msgstr "Προσθέστε το widget «RS Manager: Παρουσίαση αγώνων» από Εμφάνιση → Widgets για να προβάλετε αγώνες στην αρχική σας σελίδα."
+
+#: templates/single-cmt_race.php:553
+msgid "Add to calendar (.ics)"
+msgstr "Προσθήκη στο ημερολόγιο (.ics)"
+
+#: includes/settings.php:486
+msgid "Additional allowed hosts"
+msgstr "Επιπλέον επιτρεπόμενοι hosts"
 
 #: includes/admin-help.php:53
 msgid "Admin Lists & Ordering"
-msgstr ""
+msgstr "Λίστες διαχείρισης & ταξινόμηση"
 
-#: includes/meta-race.php:324
+#: includes/meta-race.php:362
 msgid "Aid stations & cut-offs"
-msgstr "Σταθμοι και όρια"
+msgstr "Σταθμοί και χρονικά όρια"
 
 #: includes/admin-menu.php:377
 msgid "Aid-station and route map print buttons offer quick printable views."
-msgstr ""
+msgstr "Τα κουμπιά εκτύπωσης σταθμών και χάρτη διαδρομής δίνουν γρήγορες εκτυπώσιμες προβολές."
 
 #: includes/admin-menu.php:40 includes/post-types.php:30
 msgid "All Events"
 msgstr "Όλες οι εκδηλώσεις"
 
-#: includes/admin-menu.php:56 includes/post-types.php:71
+#: includes/admin-menu.php:56 includes/post-types.php:72
 msgid "All Races"
 msgstr "Όλοι οι αγώνες"
 
-#: includes/admin-menu.php:72 includes/post-types.php:112
+#: includes/admin-menu.php:72 includes/post-types.php:114
 msgid "All Results"
-msgstr ""
+msgstr "Όλα τα αποτελέσματα"
 
-#: includes/meta-race.php:373
+#: includes/results-frontend.php:245
+msgid "All editions"
+msgstr "Όλες οι διοργανώσεις"
+
+#: includes/results-table.php:362
+msgid "All: %s"
+msgstr "Όλα: %s"
+
+#: includes/settings.php:471
+msgid "Allow Results custom post type to appear in the REST API."
+msgstr "Επιτρέπει στα Αποτελέσματα να εμφανίζονται στο REST API."
+
+#: includes/meta-race.php:410 includes/meta-race.php:462
+msgid "Allowed hosts: %s. Add more under RS Manager > Settings."
+msgstr "Επιτρεπόμενοι hosts: %s. Προσθέστε κι άλλους στο RS Manager > Ρυθμίσεις."
+
+#: includes/settings.php:92
+msgid "Always allowed: %s"
+msgstr "Πάντα επιτρέπονται: %s"
+
+#: includes/meta-race.php:420
 msgid "Android app GPX file"
-msgstr ""
+msgstr "Αρχείο GPX για την εφαρμογή Android"
 
-#: templates/single-cmt_event.php:80
+#: templates/single-cmt_event.php:96
 msgid "Announcement"
 msgstr "Προκήρυξη"
 
+#: includes/gpx-map.php:78
+msgid "Ascent"
+msgstr "Θετική υψομετρική"
+
 #: includes/admin-menu.php:174
 msgid "At a glance"
-msgstr ""
+msgstr "Με μια ματιά"
 
 #: includes/admin-menu.php:362
 msgid "Attach races to their parent event and publish when ready."
-msgstr ""
+msgstr "Συνδέστε τους αγώνες με την εκδήλωσή τους και δημοσιεύστε όταν είναι έτοιμοι."
 
-#: includes/settings.php:352
+#: includes/settings.php:627
 msgid "Autoload file"
-msgstr ""
+msgstr "Αρχείο autoload"
 
 #. %s: plugin-relative Dompdf autoload path
-#: includes/settings.php:317
-#, php-format
-msgid ""
-"Autoload file exists but is not readable (%s). Check file permissions on the "
-"server."
-msgstr ""
+#: includes/settings.php:592
+msgid "Autoload file exists but is not readable (%s). Check file permissions on the server."
+msgstr "Το αρχείο autoload υπάρχει αλλά δεν διαβάζεται (%s). Ελέγξτε τα δικαιώματα αρχείων στον server."
 
-#: includes/settings.php:321
-msgid ""
-"Autoload file loaded but Dompdf classes are still unavailable. Reinstall the "
-"Dompdf library."
-msgstr ""
+#: includes/settings.php:596
+msgid "Autoload file loaded but Dompdf classes are still unavailable. Reinstall the Dompdf library."
+msgstr "Το αρχείο autoload φορτώθηκε αλλά οι κλάσεις Dompdf δεν είναι διαθέσιμες. Εγκαταστήστε ξανά τη βιβλιοθήκη Dompdf."
 
 #. %s: plugin-relative Dompdf autoload path
-#: includes/settings.php:311
-#, php-format
-msgid ""
-"Autoload file missing at %s. Upload the Dompdf folder bundled with the "
-"plugin."
-msgstr ""
+#: includes/settings.php:586
+msgid "Autoload file missing at %s. Upload the Dompdf folder bundled with the plugin."
+msgstr "Το αρχείο autoload λείπει από το %s. Ανεβάστε τον φάκελο Dompdf που συνοδεύει το plugin."
 
 #: includes/admin-menu.php:325
 msgid "Autoloader path:"
-msgstr ""
+msgstr "Διαδρομή autoloader:"
 
-#: includes/settings.php:444
+#: includes/settings.php:424
+msgid "Autumn"
+msgstr "Φθινοπωρινό"
+
+#: includes/settings.php:719
 msgid "Back up your RS Manager settings or import them from another site."
-msgstr ""
+msgstr "Κρατήστε αντίγραφο των ρυθμίσεων του RS Manager ή εισαγάγετέ τις από άλλο site."
 
 #: includes/admin-menu.php:278
 msgid "Backup your setup"
-msgstr ""
+msgstr "Αντίγραφο ασφαλείας"
 
 #: includes/meta-event.php:242
 msgid "Banner date label (optional)"
-msgstr ""
+msgstr "Ετικέτα ημερομηνίας banner (προαιρετικά)"
 
 #: includes/widgets.php:581
 msgid "Banner title:"
-msgstr ""
+msgstr "Τίτλος banner:"
 
-#: includes/admin-shortcode-helper.php:67
-#: includes/admin-shortcode-helper.php:143
-msgid "By ID:"
-msgstr "Με ID:"
+#: includes/settings.php:372
+msgid "By distance (longest first)"
+msgstr "Κατά απόσταση (μεγαλύτερη πρώτα)"
 
-#: includes/admin-shortcode-helper.php:56
-#: includes/admin-shortcode-helper.php:132
-msgid "By slug:"
-msgstr "Με slug:"
+#: includes/settings.php:373
+msgid "By distance (shortest first)"
+msgstr "Κατά απόσταση (μικρότερη πρώτα)"
 
-#: includes/meta-race.php:379 includes/meta-race.php:625
+#: includes/settings.php:371
+msgid "By order field (manual order)"
+msgstr "Κατά πεδίο Σειρά (χειροκίνητα)"
+
+#: includes/settings.php:370
+msgid "By post ID (oldest first)"
+msgstr "Κατά ID (παλαιότερα πρώτα)"
+
+#: includes/race-status.php:22
+msgid "Cancelled"
+msgstr "Ακυρώθηκε"
+
+#: includes/meta-race.php:426 includes/meta-race.php:688
 msgid "Change GPX file"
-msgstr ""
+msgstr "Αλλαγή αρχείου GPX"
 
-#: includes/meta-race.php:446 includes/meta-race.php:470
-#: includes/meta-race.php:555 includes/meta-race.php:590
+#: includes/meta-results.php:103 includes/meta-results.php:155
+msgid "Change PDF"
+msgstr "Αλλαγή PDF"
+
+#: includes/meta-race.php:509 includes/meta-race.php:533
+#: includes/meta-race.php:618 includes/meta-race.php:653
 msgid "Change image"
 msgstr "Αλλαγή εικόνας"
 
@@ -206,397 +248,335 @@ msgstr "Αλλαγή εικόνας"
 msgid "Change logo"
 msgstr "Αλλαγή λογότυπου"
 
-#: includes/meta-results.php:103 includes/meta-results.php:155
-msgid "Change PDF"
-msgstr ""
-
-#: includes/meta-race.php:414
-#, fuzzy
-#| msgid ""
-#| "\"âChoose images for the race gallery. They will appear with lightbox on "
-#| "the \"ârace page.\"â"
-msgid ""
-"Choose images for the race gallery. They will appear with lightbox on the "
-"race page."
-msgstr ""
-"Επιλέξτε εικόνες για τη συλλογή του αγώνα. Θα εμφανίζονται με lightbox στη "
-"σελίδα του αγώνα."
+#: includes/meta-race.php:477
+msgid "Choose images for the race gallery. They will appear with lightbox on the race page."
+msgstr "Επιλέξτε εικόνες για τη συλλογή του αγώνα. Θα εμφανίζονται με lightbox στη σελίδα του αγώνα."
 
 #: includes/admin-help.php:73
-msgid ""
-"Choose the parent Event from the dropdown and the number of races to show; "
-"races follow your manual order."
-msgstr ""
+msgid "Choose the parent Event from the dropdown and the number of races to show; races follow your manual order."
+msgstr "Επιλέξτε την Εκδήλωση από τη λίστα και πόσους αγώνες θα εμφανίζει· οι αγώνες ακολουθούν τη χειροκίνητη σειρά σας."
 
 #: includes/admin-help.php:46
 msgid "Choose whether action links open in a new tab."
-msgstr ""
+msgstr "Επιλέξτε αν οι σύνδεσμοι ενεργειών ανοίγουν σε νέα καρτέλα."
 
-#: includes/settings.php:198
-msgid "Choose whether plugin elements render with the light or dark theme."
-msgstr ""
+#: includes/settings.php:407
+msgid "Choose which color theme is applied to the plugin elements."
+msgstr "Επιλέξτε το χρωματικό θέμα για τα στοιχεία του plugin."
 
-#: includes/meta-race.php:419
+#: includes/results-table.php:171
+msgid "Clear"
+msgstr "Καθαρισμός"
+
+#: includes/meta-race.php:482
 msgid "Clear gallery"
-msgstr ""
+msgstr "Καθαρισμός γκαλερί"
 
 #: includes/clone.php:40
 msgid "Clone"
-msgstr ""
+msgstr "Κλωνοποίηση"
 
 #: includes/admin-menu.php:251
 msgid "Clone actions duplicate Events or Races (including metadata) as drafts."
-msgstr ""
+msgstr "Η κλωνοποίηση δημιουργεί αντίγραφο Εκδηλώσεων ή Αγώνων (μαζί με τα πεδία τους) ως πρόχειρο."
 
 #: includes/admin-help.php:57
-msgid ""
-"Clone row actions let you duplicate Events or Races as drafts, including "
-"metadata and taxonomies."
-msgstr ""
+msgid "Clone row actions let you duplicate Events or Races as drafts, including metadata and taxonomies."
+msgstr "Η ενέργεια Κλωνοποίηση δημιουργεί αντίγραφο μιας Εκδήλωσης ή ενός Αγώνα ως πρόχειρο, μαζί με τα πεδία και τις ταξινομίες."
 
-#: race-series-manager.php:153
+#: race-series-manager.php:187
 msgid "Close"
-msgstr ""
+msgstr "Κλείσιμο"
 
 #: includes/admin-menu.php:386
 msgid "Common fixes"
-msgstr ""
+msgstr "Συνηθισμένες λύσεις"
 
 #: includes/admin-menu.php:261
 msgid "Configuration"
-msgstr ""
+msgstr "Παραμετροποίηση"
 
-#: includes/settings.php:92
-msgid ""
-"Configure how the event overview shortcode renders its buttons and "
-"description."
-msgstr ""
+#: includes/settings.php:280
+msgid "Configure how the event overview shortcode renders its buttons and description."
+msgstr "Ρυθμίστε πώς το shortcode επισκόπησης εκδήλωσης εμφανίζει τα κουμπιά και την περιγραφή."
 
-#: includes/pdf-booklet.php:436
+#: includes/pdf-booklet.php:578
 msgid "Contact details"
 msgstr "Στοιχεία επικοινωνίας"
 
 #: includes/meta-event.php:167
 msgid "Contact details (for PDF footer)"
-msgstr ""
+msgstr "Στοιχεία επικοινωνίας (για το υποσέλιδο του PDF)"
 
 #: includes/admin-menu.php:173
 msgid "Content"
-msgstr ""
+msgstr "Περιεχόμενο"
 
-#: includes/settings.php:173
+#: includes/settings.php:382
 msgid "Control how the race showcase widget renders its thumbnail images."
-msgstr ""
+msgstr "Ρυθμίστε πώς το widget παρουσίασης αγώνων εμφανίζει τις μικρογραφίες."
+
+#: includes/settings.php:434
+msgid "Control which post types and fields are exposed over the WordPress REST API."
+msgstr "Ρυθμίστε ποιοι τύποι περιεχομένου και πεδία εκτίθενται μέσω του WordPress REST API."
 
 #: includes/meta-shortcodes.php:95
 msgid "Copied!"
-msgstr ""
+msgstr "Αντιγράφηκε!"
 
 #: includes/meta-shortcodes.php:94 includes/meta-shortcodes.php:97
 msgid "Copy"
-msgstr ""
+msgstr "Αντιγραφή"
 
 #: includes/meta-shortcodes.php:96
 msgid "Copy shortcode"
-msgstr ""
-
-#: includes/admin-shortcode-helper.php:52
-msgid ""
-"Copy this shortcode and paste it into any page or post to display the races "
-"of this event."
-msgstr ""
-"Αντιγράψτε αυτό το shortcode και επικολλήστε το σε οποιαδήποτε σελίδα ή "
-"άρθρο για να εμφανιστούν οι αγώνες αυτής της εκδήλωσης."
+msgstr "Αντιγραφή shortcode"
 
 #: includes/meta-shortcodes.php:37 includes/meta-shortcodes.php:73
 msgid "Countdown to race day"
-msgstr ""
+msgstr "Αντίστροφη μέτρηση για την ημέρα του αγώνα"
 
-#: race-series-manager.php:127 includes/widgets.php:359
+#: includes/widgets.php:359 race-series-manager.php:161
 msgid "Countdown unavailable"
-msgstr ""
+msgstr "Η αντίστροφη μέτρηση δεν είναι διαθέσιμη"
 
 #: includes/admin-menu.php:200
 msgid "Create content fast"
-msgstr ""
+msgstr "Γρήγορη δημιουργία περιεχομένου"
 
 #: includes/admin-help.php:44
-msgid ""
-"Customize event overview button labels (Registration, Participants, Live, "
-"Results)."
-msgstr ""
+msgid "Customize event overview button labels (Registration, Participants, Live, Results)."
+msgstr "Προσαρμόστε τις ετικέτες των κουμπιών της επισκόπησης εκδήλωσης (Εγγραφή, Συμμετέχοντες, Live, Αποτελέσματα)."
 
 #: includes/admin-menu.php:265
-msgid ""
-"Customize event overview button labels and choose whether links open in a "
-"new tab."
-msgstr ""
+msgid "Customize event overview button labels and choose whether links open in a new tab."
+msgstr "Προσαρμόστε τις ετικέτες των κουμπιών της επισκόπησης εκδήλωσης και επιλέξτε αν οι σύνδεσμοι ανοίγουν σε νέα καρτέλα."
 
-#: includes/pdf-booklet.php:370 includes/pdf-booklet.php:404
-#: templates/single-cmt_race.php:228 templates/single-cmt_race.php:468
+#: includes/pdf-booklet.php:512 includes/pdf-booklet.php:546
+#: templates/single-cmt_race.php:235 templates/single-cmt_race.php:479
 msgid "Cut-off"
 msgstr "Χρονικό όριο"
 
-#: templates/single-cmt_race.php:178
+#: templates/single-cmt_race.php:185
 msgid "Cut-off time"
 msgstr "Χρονικό όριο"
 
-#: includes/meta-race.php:303
-#, fuzzy
-#| msgid "Cut-off (hours)"
+#: includes/meta-race.php:341
 msgid "Cut-off time (hours)"
 msgstr "Χρονικό όριο (ώρες)"
 
-#: includes/pdf-booklet.php:396 templates/single-cmt_race.php:204
+#: includes/pdf-booklet.php:538 templates/single-cmt_race.php:211
 msgid "Cut-off times & aid stations"
 msgstr "Χρονικά όρια & σταθμοί τροφοδοσίας"
 
-#: includes/pdf-booklet.php:402 templates/single-cmt_race.php:226
+#: includes/pdf-booklet.php:544 templates/single-cmt_race.php:233
 msgid "D+"
 msgstr "D+ (θετ. υψ.)"
 
-#: includes/pdf-booklet.php:403 templates/single-cmt_race.php:227
+#: includes/pdf-booklet.php:545 templates/single-cmt_race.php:234
 msgid "D-"
 msgstr "D- (αρν. υψ.)"
 
-#: includes/settings.php:213
+#: includes/settings.php:422
 msgid "Dark"
-msgstr ""
+msgstr "Σκούρο"
 
 #: includes/admin-menu.php:31
 msgid "Dashboard"
-msgstr ""
+msgstr "Πίνακας ελέγχου"
 
-#: includes/settings.php:750
+#: includes/settings.php:1190
 msgid "Data imported successfully."
-msgstr ""
+msgstr "Τα δεδομένα εισήχθησαν επιτυχώς."
 
-#: includes/shortcodes.php:171
+#: includes/shortcodes.php:165
 msgid "Date"
 msgstr "Ημερομηνία"
 
-#: race-series-manager.php:123 includes/widgets.php:346
+#: includes/widgets.php:346 race-series-manager.php:157
 msgid "Days"
 msgstr "Ημέρες"
 
 #: includes/widgets.php:583
 msgid "Defaults to the event title if left empty."
-msgstr ""
+msgstr "Αν μείνει κενό, χρησιμοποιείται ο τίτλος της εκδήλωσης."
 
 #: includes/widgets.php:461
 msgid "Discover the races"
-msgstr ""
+msgstr "Ανακαλύψτε τους αγώνες"
 
 #: includes/widgets.php:411
 msgid "Display a set of races from a specific event with their key details."
-msgstr ""
+msgstr "Εμφανίζει αγώνες μιας εκδήλωσης με τα βασικά τους στοιχεία."
 
 #: includes/widgets.php:512
 msgid "Display a wide banner with event countdown and action buttons."
-msgstr ""
+msgstr "Εμφανίζει φαρδύ banner με αντίστροφη μέτρηση και κουμπιά ενεργειών της εκδήλωσης."
 
-#: includes/settings.php:196
+#: includes/settings.php:405
 msgid "Display options"
-msgstr ""
+msgstr "Επιλογές εμφάνισης"
 
-#: includes/settings.php:153
+#: includes/settings.php:345
 msgid "Display the event excerpt when present to introduce the race list."
-msgstr ""
+msgstr "Εμφανίζει το απόσπασμα της εκδήλωσης, αν υπάρχει, ως εισαγωγή στη λίστα αγώνων."
 
-#: includes/meta-race.php:408
+#: includes/meta-race.php:471
 msgid "Display the featured image as a hero banner on the race page."
-msgstr ""
+msgstr "Εμφάνιση της επιλεγμένης εικόνας ως banner (hero) στη σελίδα του αγώνα."
 
 #: includes/admin-menu.php:230
 msgid "Displays"
-msgstr ""
+msgstr "Εμφανίζει"
 
-#: includes/meta-race.php:247 includes/pdf-booklet.php:358
-#: includes/shortcodes.php:169 templates/single-cmt_race.php:162
-#: templates/single-cmt_race.php:475
+#: includes/gpx-map.php:77 includes/meta-race.php:285
+#: includes/pdf-booklet.php:500 includes/shortcodes.php:163
+#: templates/single-cmt_race.php:169 templates/single-cmt_race.php:486
 msgid "Distance"
 msgstr "Απόσταση"
 
-#: includes/settings.php:360
-msgid "Dompdf classes loaded"
-msgstr ""
-
-#. %s: detected Dompdf version
-#: includes/settings.php:325
-#, php-format
-msgid "Dompdf is available (version %s)."
-msgstr ""
-
-#: includes/settings.php:326
-msgid "Dompdf is available."
-msgstr ""
-
 #: includes/pdf-booklet.php:42
-msgid ""
-"Dompdf PDF library could not be initialized. Please reinstall the Dompdf "
-"files bundled with the plugin."
-msgstr ""
+msgid "Dompdf PDF library could not be initialized. Please reinstall the Dompdf files bundled with the plugin."
+msgstr "Η βιβλιοθήκη Dompdf δεν μπόρεσε να ξεκινήσει. Εγκαταστήστε ξανά τα αρχεία Dompdf που συνοδεύουν το plugin."
 
 #. %s: plugin-relative Dompdf autoload path
 #: includes/pdf-booklet.php:38
-#, php-format
 msgid "Dompdf PDF library is missing. Please ensure %s exists and is readable."
-msgstr ""
+msgstr "Η βιβλιοθήκη Dompdf λείπει. Βεβαιωθείτε ότι το %s υπάρχει και διαβάζεται."
 
-#: includes/pdf-booklet.php:106
-msgid ""
-"Dompdf PDF library is not loaded. Check that /lib/dompdf/autoload.inc.php "
-"exists and is readable."
-msgstr ""
-"Η βιβλιοθήκη Dompdf δεν φορτώθηκε. Ελέγξτε ότι το /lib/dompdf/"
-"autoload.inc.php υπάρχει και είναι προσβάσιμο."
+#: includes/pdf-booklet.php:121
+msgid "Dompdf PDF library is not loaded. Check that /lib/dompdf/autoload.inc.php exists and is readable."
+msgstr "Η βιβλιοθήκη Dompdf δεν φορτώθηκε. Ελέγξτε ότι το /lib/dompdf/autoload.inc.php υπάρχει και είναι προσβάσιμο."
+
+#: includes/pdf-booklet.php:135
+msgid "Dompdf VERSION file is missing. Please reinstall the bundled Dompdf library."
+msgstr "Λείπει το αρχείο VERSION του Dompdf. Εγκαταστήστε ξανά την ενσωματωμένη βιβλιοθήκη Dompdf."
+
+#: includes/settings.php:635
+msgid "Dompdf classes loaded"
+msgstr "Κλάσεις Dompdf φορτωμένες"
+
+#. %s: detected Dompdf version
+#: includes/settings.php:600
+msgid "Dompdf is available (version %s)."
+msgstr "Το Dompdf είναι διαθέσιμο (έκδοση %s)."
+
+#: includes/settings.php:601
+msgid "Dompdf is available."
+msgstr "Το Dompdf είναι διαθέσιμο."
 
 #: includes/admin-menu.php:320
 msgid "Dompdf status"
-msgstr ""
+msgstr "Κατάσταση Dompdf"
 
-#: includes/pdf-booklet.php:125
-msgid ""
-"Dompdf VERSION file is missing. Please reinstall the bundled Dompdf library."
-msgstr ""
-
-#: includes/settings.php:462
-msgid ""
-"Download all Events, Races, Results, and settings as a single JSON file or "
-"import them from another site."
-msgstr ""
-
-#: templates/single-cmt_race.php:525
+#: templates/single-cmt_race.php:536
 msgid "Download GPX / Route"
 msgstr "Κατεβάστε το GPX / Διαδρομή"
 
-#: includes/meta-race.php:258
-msgid "e.g. 2000m"
-msgstr ""
-
-#: includes/meta-results.php:76
-msgid "e.g. 2025, 14th edition, etc."
-msgstr ""
-
-#: includes/meta-race.php:250
-msgid "e.g. 44km"
-msgstr ""
-
-#: includes/meta-event.php:243
-msgid "e.g. 5-7 July 2025"
-msgstr ""
-
-#: includes/meta-results.php:66
-msgid ""
-"e.g. Corfu Mountain Trail. Used even if the actual event does not exist on "
-"the site."
-msgstr ""
+#: includes/settings.php:737
+msgid "Download all Events, Races, Results, and settings as a single JSON file or import them from another site."
+msgstr "Κατεβάστε όλες τις Εκδηλώσεις, Αγώνες, Αποτελέσματα και ρυθμίσεις σε ένα αρχείο JSON ή εισαγάγετέ τα από άλλο site."
 
 #: includes/admin-menu.php:240
-msgid ""
-"Each Event or Race edit screen also includes copy-ready shortcode buttons."
-msgstr ""
+msgid "Each Event or Race edit screen also includes copy-ready shortcode buttons."
+msgstr "Κάθε οθόνη επεξεργασίας Εκδήλωσης ή Αγώνα έχει επίσης κουμπιά για αντιγραφή shortcode."
 
 #: includes/post-types.php:23
 msgid "Edit Event"
 msgstr "Επεξεργασία εκδήλωσης"
 
-#: includes/post-types.php:64
+#: includes/post-types.php:65
 msgid "Edit Race"
 msgstr "Επεξεργασία αγώνα"
 
-#: includes/post-types.php:105
+#: includes/post-types.php:107
 msgid "Edit Result"
-msgstr ""
+msgstr "Επεξεργασία αποτελέσματος"
 
 #: includes/admin-menu.php:358
 msgid "Editing tips"
-msgstr ""
+msgstr "Συμβουλές επεξεργασίας"
 
 #: includes/meta-results.php:72
 msgid "Edition / year"
-msgstr ""
+msgstr "Διοργάνωση / έτος"
 
-#: includes/shortcodes.php:170
+#: includes/shortcodes.php:164
 msgid "Elevation"
 msgstr "Υψόμετρο"
 
-#: includes/pdf-booklet.php:389 templates/single-cmt_race.php:342
-#: templates/single-cmt_race.php:354
+#: includes/gpx-map.php:81 includes/pdf-booklet.php:531
+#: templates/single-cmt_race.php:353 templates/single-cmt_race.php:365
 msgid "Elevation profile"
 msgstr "Υψομετρικό προφίλ"
 
-#: includes/meta-race.php:464
-#, fuzzy
-#| msgid "Elevation profile image (for PDF)"
+#: includes/meta-race.php:527
 msgid "Elevation profile image (for PDF only)"
 msgstr "Εικόνα υψομετρικού προφίλ (για PDF)"
 
 #: includes/admin-menu.php:231
 msgid "Embed shortcodes"
-msgstr ""
+msgstr "Ενσωμάτωση shortcodes"
 
 #: includes/admin-menu.php:237
 msgid "Embed the race showcase grid used by the widget."
-msgstr ""
+msgstr "Ενσωματώνει το πλέγμα παρουσίασης αγώνων του widget."
 
-#: includes/admin-help.php:37
-msgid ""
-"embeds the race showcase grid used by the widget so you can drop it onto any "
-"page."
-msgstr ""
+#: includes/settings.php:447
+msgid "Enable REST API access for Events and their meta fields."
+msgstr "Ενεργοποιεί την πρόσβαση REST API στις Εκδηλώσεις και τα πεδία τους."
+
+#: includes/settings.php:459
+msgid "Enable REST API access for Races and their meta fields (including GPX links)."
+msgstr "Ενεργοποιεί την πρόσβαση REST API στους Αγώνες και τα πεδία τους (μαζί με τους συνδέσμους GPX)."
 
 #: includes/post-types.php:18 includes/post-types.php:20
 msgid "Event"
 msgstr "Εκδήλωση"
 
 #: includes/admin-help.php:40
-msgid ""
-"Event and Race edit screens include a “Shortcodes” box with copy-to-"
-"clipboard buttons you can paste into pages or posts."
-msgstr ""
+msgid "Event and Race edit screens include a “Shortcodes” box with copy-to-clipboard buttons you can paste into pages or posts."
+msgstr "Οι οθόνες επεξεργασίας Εκδήλωσης και Αγώνα έχουν πλαίσιο «Shortcodes» με κουμπιά αντιγραφής, για να τα επικολλήσετε σε σελίδες ή άρθρα."
 
 #: includes/post-types.php:31
 msgid "Event archives"
-msgstr ""
+msgstr "Αρχείο εκδηλώσεων"
 
 #: includes/post-types.php:32
 msgid "Event attributes"
-msgstr ""
+msgstr "Ιδιότητες εκδήλωσης"
 
 #: includes/meta-shortcodes.php:36
 msgid "Event banner"
-msgstr ""
+msgstr "Banner εκδήλωσης"
 
 #: includes/meta-shortcodes.php:72
 msgid "Event banner for this race's event"
-msgstr ""
+msgstr "Banner της εκδήλωσης αυτού του αγώνα"
 
 #: includes/admin-menu.php:219
-msgid ""
-"Event banner widget or [rsm_event_banner] shortcode for countdowns and "
-"action buttons."
-msgstr ""
+msgid "Event banner widget or [rsm_event_banner] shortcode for countdowns and action buttons."
+msgstr "Widget banner εκδήλωσης ή shortcode [rsm_event_banner] για αντίστροφη μέτρηση και κουμπιά ενεργειών."
 
 #: includes/admin-menu.php:378
 msgid "Event banners hide the countdown automatically after race day passes."
-msgstr ""
+msgstr "Τα banner εκδηλώσεων κρύβουν αυτόματα την αντίστροφη μέτρηση μετά την ημέρα του αγώνα."
 
 #: includes/meta-event.php:16
 msgid "Event content sections"
-msgstr ""
+msgstr "Ενότητες περιεχομένου εκδήλωσης"
 
 #: includes/meta-event.php:232
 msgid "Event date"
-msgstr ""
+msgstr "Ημερομηνία εκδήλωσης"
 
 #: includes/meta-event.php:230
 msgid "Event date & time"
-msgstr ""
+msgstr "Ημερομηνία & ώρα εκδήλωσης"
 
 #: includes/post-types.php:35
 msgid "Event image"
-msgstr ""
+msgstr "Εικόνα εκδήλωσης"
 
 #: includes/widgets.php:300
 msgid "Event info"
@@ -604,53 +584,51 @@ msgstr "Πληροφορίες"
 
 #: includes/meta-shortcodes.php:44
 msgid "Event link"
-msgstr ""
+msgstr "Σύνδεσμος εκδήλωσης"
 
 #: includes/meta-event.php:144
 msgid "Event logo"
-msgstr ""
+msgstr "Λογότυπο εκδήλωσης"
 
 #: includes/meta-event.php:26
 msgid "Event logo & contact"
-msgstr ""
+msgstr "Λογότυπο & επικοινωνία εκδήλωσης"
 
 #: includes/meta-results.php:62
 msgid "Event name (text)"
-msgstr ""
+msgstr "Όνομα εκδήλωσης (κείμενο)"
 
-#: includes/shortcodes.php:90 includes/widgets.php:296
+#: includes/shortcodes.php:84 includes/widgets.php:296
 msgid "Event not found."
-msgstr ""
+msgstr "Η εκδήλωση δεν βρέθηκε."
 
 #: includes/meta-shortcodes.php:32
 msgid "Event overview"
-msgstr ""
+msgstr "Επισκόπηση εκδήλωσης"
 
 #: includes/meta-shortcodes.php:64
 msgid "Event overview for this race's event"
-msgstr ""
+msgstr "Επισκόπηση της εκδήλωσης αυτού του αγώνα"
 
-#: includes/settings.php:90
+#: includes/settings.php:278
 msgid "Event overview shortcode"
-msgstr ""
+msgstr "Shortcode επισκόπησης εκδήλωσης"
 
 #: includes/admin-help.php:67
-msgid ""
-"Event overview tables show races with dates, times, and configured action "
-"buttons that honor settings."
-msgstr ""
+msgid "Event overview tables show races with dates, times, and configured action buttons that honor settings."
+msgstr "Οι πίνακες επισκόπησης εκδήλωσης δείχνουν τους αγώνες με ημερομηνίες, ώρες και τα κουμπιά ενεργειών σύμφωνα με τις ρυθμίσεις."
 
-#: templates/single-cmt_event.php:228
+#: templates/single-cmt_event.php:244
 msgid "Event races"
 msgstr "Αγώνες εκδήλωσης"
 
-#: includes/results-frontend.php:75
+#: includes/results-frontend.php:86
 msgid "Event results"
-msgstr ""
+msgstr "Αποτελέσματα εκδήλωσης"
 
 #: includes/widgets.php:479 includes/widgets.php:586
 msgid "Event:"
-msgstr ""
+msgstr "Εκδήλωση:"
 
 #: includes/admin-menu.php:39 includes/post-types.php:17
 #: includes/post-types.php:19
@@ -659,735 +637,658 @@ msgstr "Εκδηλώσεις"
 
 #: includes/admin-menu.php:359
 msgid "Events & races"
-msgstr ""
+msgstr "Εκδηλώσεις & αγώνες"
 
-#: includes/settings.php:461
+#: includes/settings.php:736
 msgid "Export / Import content"
-msgstr ""
+msgstr "Εξαγωγή / Εισαγωγή περιεχομένου"
 
-#: includes/settings.php:443
+#: includes/settings.php:718
 msgid "Export / Import settings"
-msgstr ""
+msgstr "Εξαγωγή / Εισαγωγή ρυθμίσεων"
 
-#: includes/admin-menu.php:289 includes/settings.php:467
+#: includes/admin-menu.php:289 includes/settings.php:742
 msgid "Export all data"
-msgstr ""
+msgstr "Εξαγωγή όλων των δεδομένων"
 
 #: includes/admin-help.php:49
-msgid ""
-"Export or import all Events, Races, Results, and settings together from the "
-"Settings page for quick migrations."
-msgstr ""
+msgid "Export or import all Events, Races, Results, and settings together from the Settings page for quick migrations."
+msgstr "Εξαγάγετε ή εισαγάγετε όλες τις Εκδηλώσεις, Αγώνες, Αποτελέσματα και ρυθμίσεις μαζί από τη σελίδα Ρυθμίσεων, για γρήγορη μεταφορά."
 
-#: includes/admin-menu.php:284 includes/settings.php:449
+#: includes/admin-menu.php:284 includes/settings.php:724
 msgid "Export settings"
-msgstr ""
+msgstr "Εξαγωγή ρυθμίσεων"
 
 #: includes/admin-help.php:48
-msgid ""
-"Export settings to JSON for backups or import them from another site via the "
-"Settings page."
-msgstr ""
+msgid "Export settings to JSON for backups or import them from another site via the Settings page."
+msgstr "Εξαγάγετε τις ρυθμίσεις σε JSON για αντίγραφο ασφαλείας ή εισαγάγετέ τις από άλλο site μέσω της σελίδας Ρυθμίσεων."
 
 #: includes/admin-menu.php:153
 msgid "Export, import, and PDF tools ready for race week."
-msgstr ""
+msgstr "Εργαλεία εξαγωγής, εισαγωγής και PDF έτοιμα για την εβδομάδα του αγώνα."
 
 #: includes/admin-menu.php:277
 msgid "Exports"
-msgstr ""
+msgstr "Εξαγωγές"
+
+#: includes/settings.php:441
+msgid "Expose Events in REST"
+msgstr "Εκδηλώσεις στο REST"
+
+#: includes/settings.php:453
+msgid "Expose Races in REST"
+msgstr "Αγώνες στο REST"
+
+#: includes/settings.php:465
+msgid "Expose Results in REST"
+msgstr "Αποτελέσματα στο REST"
 
 #: includes/meta-results.php:120
 msgid "External results URL"
-msgstr ""
+msgstr "URL εξωτερικών αποτελεσμάτων"
 
 #: includes/clone.php:92
 msgid "Failed to create the clone. Please try again."
-msgstr ""
+msgstr "Η κλωνοποίηση απέτυχε. Δοκιμάστε ξανά."
 
 #: includes/widgets.php:562
 msgid "Featured event"
-msgstr ""
+msgstr "Προτεινόμενη εκδήλωση"
 
-#: includes/meta-race.php:290 includes/pdf-booklet.php:366
-#: templates/single-cmt_race.php:453
+#: includes/gpx-map.php:76
+msgid "Finish"
+msgstr "Τερματισμός"
+
+#: includes/meta-race.php:328 includes/pdf-booklet.php:508
+#: templates/single-cmt_race.php:464
 msgid "Finish point"
 msgstr "Σημείο τερματισμού"
 
-#: includes/meta-race.php:295
+#: includes/meta-race.php:333
 msgid "Finish point map link (Google Maps)"
-msgstr ""
+msgstr "Σύνδεσμος χάρτη τερματισμού (Google Maps)"
 
 #: includes/admin-help.php:86
-msgid ""
-"For Dompdf errors, ensure /lib/dompdf/autoload.inc.php exists and is "
-"readable."
-msgstr ""
+msgid "For Dompdf errors, ensure /lib/dompdf/autoload.inc.php exists and is readable."
+msgstr "Για σφάλματα Dompdf, βεβαιωθείτε ότι το /lib/dompdf/autoload.inc.php υπάρχει και διαβάζεται."
 
-#: includes/admin-menu.php:326 includes/settings.php:353
+#: includes/admin-menu.php:326 includes/settings.php:628
 msgid "Found"
-msgstr ""
+msgstr "Βρέθηκε"
 
 #: includes/admin-menu.php:214
 msgid "Front page tools"
-msgstr ""
+msgstr "Εργαλεία αρχικής σελίδας"
 
 #: includes/admin-menu.php:372
 msgid "Frontend behavior"
-msgstr ""
+msgstr "Συμπεριφορά στο site"
 
-#: includes/settings.php:433
+#: includes/meta-race.php:416
+msgid "GPX / route download URL"
+msgstr "URL λήψης GPX / διαδρομής"
+
+#: includes/settings.php:708
 msgid "General options"
-msgstr ""
+msgstr "Γενικές επιλογές"
 
 #: includes/admin-help.php:29
 msgid "Getting Started"
-msgstr ""
+msgstr "Πρώτα βήματα"
 
-#: includes/meta-race.php:369
-msgid "GPX / route download URL"
-msgstr ""
+#: templates/single-cmt_race.php:559
+msgid "Google Calendar"
+msgstr "Google Calendar"
+
+#: includes/settings.php:423
+msgid "Green"
+msgstr "Πράσινο"
 
 #: includes/admin-help.php:14 includes/admin-menu.php:165
 msgid "Help"
-msgstr ""
+msgstr "Βοήθεια"
 
 #: includes/admin-help.php:97
 msgid "Help content is unavailable."
-msgstr ""
+msgstr "Το περιεχόμενο βοήθειας δεν είναι διαθέσιμο."
 
-#: includes/meta-race.php:405
+#: includes/meta-race.php:468
 msgid "Hero image"
-msgstr ""
+msgstr "Εικόνα hero"
 
-#: templates/single-cmt_event.php:61 templates/single-cmt_race.php:134
+#: templates/single-cmt_event.php:77 templates/single-cmt_race.php:140
 msgid "Home"
 msgstr "Αρχική"
 
 #: includes/admin-help.php:70
 msgid "Homepage widgets"
-msgstr ""
+msgstr "Widgets αρχικής σελίδας"
 
-#: race-series-manager.php:124 includes/widgets.php:350
+#: includes/widgets.php:350 race-series-manager.php:158
 msgid "Hours"
-msgstr "Ωρες"
-
-#: includes/pdf-booklet.php:371 templates/single-cmt_race.php:181
-#: templates/single-cmt_race.php:469
-msgid "hours"
-msgstr "ώρες"
+msgstr "Ώρες"
 
 #: includes/admin-columns.php:17
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: includes/admin-help.php:55
-msgid ""
-"ID and Order columns appear on Events, Races, and Results list tables and "
-"can be sorted."
-msgstr ""
+msgid "ID and Order columns appear on Events, Races, and Results list tables and can be sorted."
+msgstr "Οι στήλες ID και Σειρά εμφανίζονται στις λίστες Εκδηλώσεων, Αγώνων και Αποτελεσμάτων και μπορούν να ταξινομηθούν."
+
+#: templates/single-cmt_race.php:527
+msgid "ITRA"
+msgstr "ITRA"
+
+#: includes/meta-race.php:348
+msgid "ITRA link"
+msgstr "Σύνδεσμος ITRA"
+
+#: includes/admin-menu.php:391
+msgid "If PDF generation fails, confirm /lib/dompdf/autoload.inc.php exists and is readable."
+msgstr "Αν αποτύχει η δημιουργία PDF, ελέγξτε ότι το /lib/dompdf/autoload.inc.php υπάρχει και διαβάζεται."
 
 #: includes/admin-menu.php:389
 msgid "If a shortcode is blank, confirm the slug/ID is correct and published."
-msgstr ""
+msgstr "Αν ένα shortcode είναι κενό, ελέγξτε ότι το slug/ID είναι σωστό και δημοσιευμένο."
 
 #: includes/admin-help.php:85
-msgid ""
-"If buttons disappear, confirm the link fields are filled on the event edit "
-"screen and saved."
-msgstr ""
+msgid "If buttons disappear, confirm the link fields are filled on the event edit screen and saved."
+msgstr "Αν εξαφανιστούν κουμπιά, βεβαιωθείτε ότι τα πεδία συνδέσμων είναι συμπληρωμένα στην εκδήλωση και αποθηκευμένα."
 
 #: includes/admin-menu.php:390
-msgid ""
-"If buttons disappear, fill in registration/participants/live URLs on the "
-"event."
-msgstr ""
-
-#: includes/admin-menu.php:391
-msgid ""
-"If PDF generation fails, confirm /lib/dompdf/autoload.inc.php exists and is "
-"readable."
-msgstr ""
+msgid "If buttons disappear, fill in registration/participants/live URLs on the event."
+msgstr "Αν εξαφανιστούν κουμπιά, συμπληρώστε τα URL εγγραφής/συμμετεχόντων/live στην εκδήλωση."
 
 #: includes/meta-results.php:124
-msgid ""
-"If results are hosted on another site (timing provider, PDF viewer, etc.). "
-"Can be used alone or together with the uploaded PDF."
-msgstr ""
+msgid "If results are hosted on another site (timing provider, PDF viewer, etc.). Can be used alone or together with the uploaded PDF."
+msgstr "Αν τα αποτελέσματα φιλοξενούνται σε άλλο site (εταιρεία χρονομέτρησης, προβολή PDF κ.λπ.). Μπορεί να χρησιμοποιηθεί μόνο του ή μαζί με το PDF."
 
 #: includes/admin-help.php:84
-msgid ""
-"If shortcodes render blank, verify the Event or Race slug/ID is correct and "
-"published."
-msgstr ""
+msgid "If shortcodes render blank, verify the Event or Race slug/ID is correct and published."
+msgstr "Αν ένα shortcode δεν εμφανίζει τίποτα, ελέγξτε ότι το slug/ID της Εκδήλωσης ή του Αγώνα είναι σωστό και ότι είναι δημοσιευμένο."
 
-#: includes/admin-menu.php:312 includes/settings.php:474
+#: includes/settings.php:747
+msgid "Import RS Manager export"
+msgstr "Εισαγωγή αρχείου εξαγωγής RS Manager"
+
+#: includes/admin-menu.php:312 includes/settings.php:749
 msgid "Import all data"
-msgstr ""
+msgstr "Εισαγωγή όλων των δεδομένων"
 
 #: includes/admin-menu.php:310
 msgid "Import full data file"
-msgstr ""
+msgstr "Αρχείο πλήρων δεδομένων για εισαγωγή"
 
-#: includes/settings.php:472
-msgid "Import RS Manager export"
-msgstr ""
-
-#: includes/admin-menu.php:305 includes/settings.php:456
+#: includes/admin-menu.php:305 includes/settings.php:731
 msgid "Import settings"
-msgstr ""
+msgstr "Εισαγωγή ρυθμίσεων"
 
-#: includes/admin-menu.php:303 includes/settings.php:454
+#: includes/admin-menu.php:303 includes/settings.php:729
 msgid "Import settings file"
-msgstr ""
+msgstr "Αρχείο ρυθμίσεων για εισαγωγή"
 
 #: includes/admin-menu.php:296
 msgid "Imports"
-msgstr ""
+msgstr "Εισαγωγές"
 
-#: templates/single-cmt_event.php:75
+#: templates/single-cmt_event.php:91
 msgid "Info"
 msgstr "Πληροφορίες"
 
 #: includes/post-types.php:33
 msgid "Insert into event"
-msgstr ""
+msgstr "Εισαγωγή στην εκδήλωση"
 
-#: includes/post-types.php:74
+#: includes/post-types.php:75
 msgid "Insert into race"
-msgstr ""
+msgstr "Εισαγωγή στον αγώνα"
 
-#: includes/pdf-booklet.php:101
-msgid "Invalid booklet request."
-msgstr ""
+#: includes/gpx-map.php:88
+msgid "Interactive route map"
+msgstr "Διαδραστικός χάρτης διαδρομής"
+
+#: includes/settings.php:1174
+msgid "Invalid JSON file. Please export data from RS Manager and try again."
+msgstr "Μη έγκυρο αρχείο JSON. Εξαγάγετε τα δεδομένα από το RS Manager και δοκιμάστε ξανά."
+
+#: includes/settings.php:808
+msgid "Invalid JSON file. Please export settings from RS Manager and try again."
+msgstr "Μη έγκυρο αρχείο JSON. Εξαγάγετε τις ρυθμίσεις από το RS Manager και δοκιμάστε ξανά."
 
 #: includes/clone.php:67
 msgid "Invalid clone request."
-msgstr ""
-
-#: includes/settings.php:736
-msgid "Invalid JSON file. Please export data from RS Manager and try again."
-msgstr ""
-
-#: includes/settings.php:533
-msgid ""
-"Invalid JSON file. Please export settings from RS Manager and try again."
-msgstr ""
+msgstr "Μη έγκυρο αίτημα κλωνοποίησης."
 
 #: includes/clone.php:59
 msgid "Invalid post to clone."
-msgstr ""
+msgstr "Μη έγκυρο στοιχείο για κλωνοποίηση."
 
-#: templates/single-cmt_race.php:516
-msgid "ITRA"
-msgstr "ITRA"
-
-#: includes/meta-race.php:310
-msgid "ITRA link"
-msgstr ""
-
-#: includes/pdf-booklet.php:401 templates/single-cmt_race.php:225
+#: includes/pdf-booklet.php:543 templates/single-cmt_race.php:232
 msgid "KM"
 msgstr "Χλμ"
 
-#: includes/settings.php:212
+#: includes/settings.php:421
 msgid "Light"
-msgstr ""
+msgstr "Ανοιχτό"
 
-#: includes/meta-race.php:242
+#: includes/meta-race.php:278
 msgid "Link this race to an event (for schedule, access, logo, etc.)."
-msgstr ""
+msgstr "Συνδέστε τον αγώνα με εκδήλωση (για πρόγραμμα, πρόσβαση, λογότυπο κ.λπ.)."
 
 #: includes/meta-event.php:278
 msgid "Link to your live timing / tracking page."
-msgstr ""
+msgstr "Σύνδεσμος προς τη σελίδα live χρονομέτρησης / tracking."
 
 #: includes/meta-event.php:267
 msgid "Link to your participants list page."
-msgstr ""
+msgstr "Σύνδεσμος προς τη λίστα συμμετεχόντων."
 
 #: includes/meta-event.php:256
-msgid ""
-"Link to your registration page. The Registration button will open this URL "
-"in the same tab."
-msgstr ""
+msgid "Link to your registration page. The Registration button will open this URL in the same tab."
+msgstr "Σύνδεσμος προς τη σελίδα εγγραφών. Το κουμπί Εγγραφή θα ανοίγει αυτό το URL στην ίδια καρτέλα."
 
 #: includes/meta-results.php:82
 msgid "Linked event (optional)"
-msgstr ""
+msgstr "Συνδεδεμένη εκδήλωση (προαιρετικά)"
 
-#: includes/settings.php:14 includes/settings.php:129 includes/widgets.php:303
-#: templates/single-cmt_event.php:213 templates/single-cmt_race.php:507
+#: includes/settings.php:319 templates/single-cmt_event.php:229
+#: templates/single-cmt_race.php:518
 msgid "Live"
-msgstr ""
+msgstr "Live"
 
-#: includes/settings.php:123
+#: includes/settings.php:244 includes/settings.php:313
 msgid "Live button label"
-msgstr ""
+msgstr "Ετικέτα κουμπιού live"
 
-#: race-series-manager.php:126
+#: race-series-manager.php:160
 msgid "Live now"
-msgstr ""
-
-#: includes/meta-event.php:273
-msgid "Live tracking page"
-msgstr ""
+msgstr "Live τώρα"
 
 #: includes/meta-event.php:275
 msgid "Live tracking URL"
-msgstr ""
+msgstr "URL live tracking"
 
-#: includes/settings.php:364
+#: includes/meta-event.php:273
+msgid "Live tracking page"
+msgstr "Σελίδα live tracking"
+
+#: includes/results-table.php:170
+msgid "Load CSV file…"
+msgstr "Φόρτωση αρχείου CSV…"
+
+#: includes/settings.php:639
 msgid "Loaded"
-msgstr ""
+msgstr "Φορτωμένο"
 
-#: includes/settings.php:370
+#: includes/settings.php:645
 msgid "Loaded from bundled library"
-msgstr ""
+msgstr "Φορτώθηκε από την ενσωματωμένη βιβλιοθήκη"
 
 #: includes/admin-menu.php:333
 msgid "Loaded:"
-msgstr ""
-
-#. Author of the plugin
-msgid "lon3wolf"
-msgstr ""
+msgstr "Φορτωμένο:"
 
 #: includes/admin-menu.php:191
 msgid "Manage events"
-msgstr ""
+msgstr "Διαχείριση εκδηλώσεων"
 
 #: includes/admin-menu.php:143
 msgid "Manage events, races, results, shortcodes, and tools from one place."
-msgstr ""
+msgstr "Διαχειριστείτε εκδηλώσεις, αγώνες, αποτελέσματα, shortcodes και εργαλεία από ένα σημείο."
 
 #: includes/admin-menu.php:192
 msgid "Manage races"
-msgstr ""
+msgstr "Διαχείριση αγώνων"
 
 #: includes/admin-menu.php:193
 msgid "Manage results"
-msgstr ""
+msgstr "Διαχείριση αποτελεσμάτων"
 
-#. Description of the plugin
-msgid "Manage trail running events and races."
-msgstr ""
+#: includes/settings.php:477
+msgid "Map & video embeds"
+msgstr "Ενσωματώσεις χάρτη & βίντεο"
 
-#: race-series-manager.php:125 includes/widgets.php:354
+#: includes/gpx-map.php:79
+msgid "Max altitude"
+msgstr "Μέγιστο υψόμετρο"
+
+#: includes/widgets.php:354 race-series-manager.php:159
 msgid "Minutes"
 msgstr "Λεπτά"
 
-#: includes/admin-menu.php:326 includes/settings.php:353
+#: includes/admin-menu.php:326 includes/settings.php:628
 msgid "Missing"
-msgstr ""
+msgstr "Λείπει"
 
 #: includes/post-types.php:24
 msgid "New Event"
 msgstr "Νέα εκδήλωση"
 
-#: includes/post-types.php:65
+#: includes/post-types.php:66
 msgid "New Race"
 msgstr "Νέος αγώνας"
 
-#: includes/post-types.php:106
+#: includes/post-types.php:108
 msgid "New Result"
-msgstr ""
+msgstr "Νέο αποτέλεσμα"
 
-#: race-series-manager.php:155
+#: race-series-manager.php:189
 msgid "Next"
-msgstr ""
+msgstr "Επόμενο"
 
 #: includes/admin-menu.php:330 includes/admin-menu.php:334
-#: includes/settings.php:357
+#: includes/settings.php:632
 msgid "No"
-msgstr ""
+msgstr "Όχι"
 
-#: includes/shortcodes.php:85 includes/shortcodes.php:253
-#: includes/shortcodes.php:294
+#: includes/shortcodes.php:79 includes/shortcodes.php:248
+#: includes/shortcodes.php:289
 msgid "No event selected (invalid event attribute)."
-msgstr ""
+msgstr "Δεν επιλέχθηκε εκδήλωση (μη έγκυρη παράμετρος event)."
 
 #: includes/widgets.php:290
 msgid "No event selected."
-msgstr ""
+msgstr "Δεν επιλέχθηκε εκδήλωση."
 
 #: includes/post-types.php:29
-#, fuzzy
-#| msgid "No events found in Trash"
 msgid "No events found in Trash."
 msgstr "Δεν βρέθηκαν εκδηλώσεις στον Κάδο"
 
 #: includes/post-types.php:28
-#, fuzzy
-#| msgid "No events found"
 msgid "No events found."
 msgstr "Δεν βρέθηκαν εκδηλώσεις"
 
-#: includes/results-frontend.php:136
+#: includes/results-frontend.php:153
 msgid "No file or link set for this edition."
-msgstr ""
+msgstr "Δεν έχει οριστεί αρχείο ή σύνδεσμος για αυτή τη διοργάνωση."
 
-#: templates/single-cmt_event.php:259
+#: templates/single-cmt_event.php:276
 msgid "No races are linked to this event yet."
 msgstr "Δεν έχουν συνδεθεί ακόμη αγώνες με αυτή την εκδήλωση."
 
-#: includes/shortcodes.php:225
+#: includes/shortcodes.php:220
 msgid "No races defined for this event yet."
 msgstr "Δεν έχουν οριστεί ακόμη αγώνες για αυτή την εκδήλωση."
 
-#: includes/widgets.php:224
+#: includes/widgets.php:223
 msgid "No races found for this event yet."
-msgstr ""
+msgstr "Δεν βρέθηκαν ακόμη αγώνες για αυτή την εκδήλωση."
 
-#: includes/post-types.php:70
-#, fuzzy
-#| msgid "No races found in Trash"
+#: includes/post-types.php:71
 msgid "No races found in Trash."
 msgstr "Δεν βρέθηκαν αγώνες στον Κάδο"
 
-#: includes/post-types.php:69
-#, fuzzy
-#| msgid "No races found"
+#: includes/post-types.php:70
 msgid "No races found."
 msgstr "Δεν βρέθηκαν αγώνες"
 
-#: includes/results-frontend.php:148
+#: includes/results-frontend.php:165
 msgid "No results found for this event yet."
 msgstr "Δεν βρέθηκαν αποτελέσματα ακόμη."
 
-#: includes/post-types.php:111
-#, fuzzy
-#| msgid "No events found in Trash."
+#: includes/post-types.php:113
 msgid "No results found in Trash."
-msgstr "Δεν βρέθηκαν εκδηλώσεις στον Κάδο."
+msgstr "Δεν βρέθηκαν αποτελέσματα στον Κάδο."
 
-#: includes/post-types.php:110
-#, fuzzy
-#| msgid "No events found."
+#: includes/post-types.php:112
 msgid "No results found."
-msgstr "Δεν βρέθηκαν εκδηλώσεις."
+msgstr "Δεν βρέθηκαν αποτελέσματα."
 
-#: templates/single-cmt_race.php:292
+#: templates/single-cmt_race.php:303
 msgid "No route map embed has been set for this race yet."
-msgstr ""
+msgstr "Δεν έχει οριστεί ακόμη χάρτης διαδρομής για αυτόν τον αγώνα."
+
+#: includes/results-table.php:342 includes/results-table.php:392
+msgid "No runners match your search."
+msgstr "Κανένας δρομέας δεν ταιριάζει με την αναζήτηση."
 
 #: includes/admin-menu.php:343
 msgid "Note:"
-msgstr ""
+msgstr "Σημείωση:"
 
 #: includes/widgets.php:490
 msgid "Number of races to show:"
-msgstr ""
+msgstr "Πλήθος αγώνων:"
 
 #: includes/admin-menu.php:151
 msgid "One dashboard for events, races, and results."
-msgstr ""
+msgstr "Ένας πίνακας για εκδηλώσεις, αγώνες και αποτελέσματα."
 
-#: includes/meta-race.php:328
+#: includes/settings.php:86
+msgid "One hostname per line, e.g. www.komoot.com. Subdomains are allowed automatically. Only https iframes from these hosts or the built-in list are kept in race map and video embeds."
+msgstr "Ένα hostname ανά γραμμή, π.χ. www.komoot.com. Τα subdomains επιτρέπονται αυτόματα. Στις ενσωματώσεις χάρτη και βίντεο κρατούνται μόνο https iframes από αυτούς τους hosts ή από την ενσωματωμένη λίστα."
+
+#: includes/meta-race.php:366
 msgid "One station per line, use pipe-separated fields:"
-msgstr ""
+msgstr "Ένας σταθμός ανά γραμμή, με πεδία χωρισμένα με κάθετο (|):"
 
-#: includes/settings.php:159
+#: includes/settings.php:351
 msgid "Open action links in new tab"
-msgstr ""
+msgstr "Άνοιγμα συνδέσμων ενεργειών σε νέα καρτέλα"
 
-#: includes/settings.php:165
-msgid ""
-"Open event-level action buttons (registration, participants, live, results) "
-"in a new tab."
-msgstr ""
+#: includes/settings.php:357
+msgid "Open event-level action buttons (registration, participants, live, results) in a new tab."
+msgstr "Τα κουμπιά ενεργειών της εκδήλωσης (εγγραφή, συμμετέχοντες, live, αποτελέσματα) ανοίγουν σε νέα καρτέλα."
 
 #: includes/admin-menu.php:271
 msgid "Open full settings"
-msgstr ""
+msgstr "Όλες οι ρυθμίσεις"
 
 #: includes/admin-menu.php:207
 msgid "Open help"
-msgstr ""
+msgstr "Άνοιγμα βοήθειας"
 
-#: includes/results-frontend.php:106
-msgid "Open results page"
-msgstr ""
-
-#: includes/results-frontend.php:109
+#: includes/results-frontend.php:120 includes/results-frontend.php:264
 msgid "Open results PDF"
-msgstr ""
+msgstr "Άνοιγμα PDF αποτελεσμάτων"
+
+#: includes/results-frontend.php:117 includes/results-frontend.php:267
+msgid "Open results page"
+msgstr "Άνοιγμα σελίδας αποτελεσμάτων"
 
 #: includes/admin-menu.php:206
 msgid "Open settings"
-msgstr ""
+msgstr "Άνοιγμα ρυθμίσεων"
 
 #: includes/widgets.php:578
 msgid "Optional heading shown above the banner."
-msgstr ""
+msgstr "Προαιρετικός τίτλος πάνω από το banner."
 
-#: includes/meta-race.php:293
+#: includes/meta-race.php:331
 msgid "Optional: provide a label for the finish location."
-msgstr ""
+msgstr "Προαιρετικά: ετικέτα για τον τόπο τερματισμού."
 
-#: includes/meta-race.php:280
+#: includes/meta-race.php:318
 msgid "Optional: provide a label for the start location."
-msgstr ""
+msgstr "Προαιρετικά: ετικέτα για τον τόπο εκκίνησης."
 
 #: includes/meta-results.php:93
-msgid ""
-"Optionally link this result record to an existing Event post for easier "
-"grouping/filtering."
-msgstr ""
+msgid "Optionally link this result record to an existing Event post for easier grouping/filtering."
+msgstr "Προαιρετικά συνδέστε αυτά τα αποτελέσματα με υπάρχουσα Εκδήλωση για ευκολότερη ομαδοποίηση/φιλτράρισμα."
 
 #: includes/admin-columns.php:24
 msgid "Order"
-msgstr ""
+msgstr "Σειρά"
 
 #: includes/admin-menu.php:245
 msgid "Ordering & cloning"
-msgstr ""
+msgstr "Ταξινόμηση & κλωνοποίηση"
 
 #: includes/admin-menu.php:235
 msgid "Output a link to a specific event."
-msgstr ""
+msgstr "Εμφανίζει σύνδεσμο προς συγκεκριμένη εκδήλωση."
 
 #: includes/admin-menu.php:236
 msgid "Output a link to a specific race."
-msgstr ""
-
-#: includes/admin-help.php:35
-msgid "outputs a link to a specific event."
-msgstr ""
-
-#: includes/admin-help.php:36
-msgid "outputs a link to a specific race."
-msgstr ""
-
-#: includes/admin-help.php:38
-msgid ""
-"outputs the countdown banner with Registration, Participants, and Live "
-"buttons for the selected event."
-msgstr ""
+msgstr "Εμφανίζει σύνδεσμο προς συγκεκριμένο αγώνα."
 
 #: includes/admin-menu.php:162
 msgid "Overview"
-msgstr ""
-
-#: includes/meta-race.php:233
-msgid "Parent event"
-msgstr ""
-
-#: includes/settings.php:13 includes/settings.php:117 includes/widgets.php:302
-#: templates/single-cmt_event.php:206 templates/single-cmt_race.php:500
-msgid "Participants"
-msgstr "Συμμετέχοντες"
-
-#: includes/settings.php:111
-msgid "Participants button label"
-msgstr ""
-
-#: includes/meta-event.php:262
-msgid "Participants page"
-msgstr ""
-
-#: includes/meta-event.php:264
-msgid "Participants URL"
-msgstr ""
-
-#: includes/meta-race.php:297
-msgid "Paste a Google Maps URL to make the finish point clickable."
-msgstr ""
-
-#: includes/meta-race.php:284
-msgid "Paste a Google Maps URL to make the start point clickable."
-msgstr ""
-
-#: includes/meta-race.php:401
-#, fuzzy
-#| msgid ""
-#| "\"âPaste a YouTube iframe embed code. It will appear in the Race Video "
-#| "section.\"â"
-msgid ""
-"Paste a YouTube iframe embed code. It will appear in the Race Video section."
-msgstr ""
-"Επικολλήστε τον κώδικα ενσωμάτωσης iframe του YouTube. Θα εμφανιστεί στην "
-"ενότητα Βίντεο αγώνα."
-
-#: includes/meta-race.php:365
-#, fuzzy
-#| msgid ""
-#| "\"âPaste the iframe code from Plotaroute (or similar). It will be "
-#| "embedded on \"âthe race page.\"â"
-msgid ""
-"Paste the iframe code from Plotaroute (or similar). It will be embedded on "
-"the race page."
-msgstr ""
-"Επικολλήστε τον κώδικα iframe από το Plotaroute (ή παρόμοιο). Θα ενσωματωθεί "
-"στη σελίδα του αγώνα."
+msgstr "Επισκόπηση"
 
 #: includes/admin-help.php:79
 msgid "PDF Booklet"
-msgstr ""
+msgstr "Φυλλάδιο PDF"
+
+#: includes/settings.php:622
+msgid "PDF Generator Status"
+msgstr "Κατάσταση δημιουργίας PDF"
 
 #: includes/admin-menu.php:319
 msgid "PDF generator"
-msgstr ""
+msgstr "Δημιουργία PDF"
 
-#: includes/settings.php:347
-msgid "PDF Generator Status"
-msgstr ""
+#: includes/meta-race.php:269
+msgid "Parent event"
+msgstr "Εκδήλωση"
+
+#: includes/settings.php:306 templates/single-cmt_event.php:222
+#: templates/single-cmt_race.php:511
+msgid "Participants"
+msgstr "Συμμετέχοντες"
+
+#: includes/meta-event.php:264
+msgid "Participants URL"
+msgstr "URL συμμετεχόντων"
+
+#: includes/settings.php:240 includes/settings.php:300
+msgid "Participants button label"
+msgstr "Ετικέτα κουμπιού συμμετεχόντων"
+
+#: includes/meta-event.php:262
+msgid "Participants page"
+msgstr "Σελίδα συμμετεχόντων"
+
+#: includes/meta-race.php:335
+msgid "Paste a Google Maps URL to make the finish point clickable."
+msgstr "Επικολλήστε URL του Google Maps ώστε το σημείο τερματισμού να γίνει σύνδεσμος."
+
+#: includes/meta-race.php:322
+msgid "Paste a Google Maps URL to make the start point clickable."
+msgstr "Επικολλήστε URL του Google Maps ώστε το σημείο εκκίνησης να γίνει σύνδεσμος."
+
+#: includes/meta-race.php:455
+msgid "Paste a YouTube iframe embed code. It will appear in the Race Video section."
+msgstr "Επικολλήστε τον κώδικα ενσωμάτωσης iframe του YouTube. Θα εμφανιστεί στην ενότητα Βίντεο αγώνα."
+
+#: includes/meta-race.php:403
+msgid "Paste the iframe code from Plotaroute (or similar). It will be embedded on the race page."
+msgstr "Επικολλήστε τον κώδικα iframe από το Plotaroute (ή παρόμοιο). Θα ενσωματωθεί στη σελίδα του αγώνα."
+
+#: includes/results-table.php:166
+msgid "Paste the results exported from your timing system, or load a .csv file. The first row must contain the column names (e.g. Rank, Bib, Name, Category, Time). Commas, semicolons and tabs are all accepted."
+msgstr "Επικολλήστε τα αποτελέσματα από το σύστημα χρονομέτρησης ή φορτώστε ένα αρχείο .csv. Η πρώτη γραμμή πρέπει να έχει τα ονόματα των στηλών (π.χ. Θέση, Αριθμός, Ονοματεπώνυμο, Κατηγορία, Χρόνος). Γίνονται δεκτά κόμμα, ερωτηματικό και tab ως διαχωριστικά."
 
 #: includes/admin-menu.php:267
 msgid "Pick the light or dark theme for plugin styling."
-msgstr ""
+msgstr "Επιλέξτε ανοιχτό ή σκούρο θέμα για την εμφάνιση του plugin."
 
 #: includes/admin-help.php:47
 msgid "Pick the plugin theme (light or dark) to match your site."
-msgstr ""
+msgstr "Επιλέξτε το θέμα του plugin (ανοιχτό ή σκούρο) ώστε να ταιριάζει με το site σας."
 
-#: includes/meta-race.php:363
+#: includes/meta-race.php:401
 msgid "Plotaroute / route map embed code"
-msgstr ""
+msgstr "Κώδικας ενσωμάτωσης Plotaroute / χάρτη διαδρομής"
 
-#: includes/settings.php:205
+#: includes/settings.php:414
 msgid "Plugin theme"
-msgstr ""
+msgstr "Θέμα plugin"
 
-#: race-series-manager.php:154
+#: includes/race-status.php:21
+msgid "Postponed"
+msgstr "Αναβλήθηκε"
+
+#: race-series-manager.php:188
 msgid "Previous"
-msgstr ""
+msgstr "Προηγούμενο"
 
-#: templates/single-cmt_race.php:216 templates/single-cmt_race.php:281
+#: templates/single-cmt_race.php:223 templates/single-cmt_race.php:288
 msgid "Print"
 msgstr "Εκτύπωση"
 
-#: templates/single-cmt_race.php:211
+#: templates/single-cmt_race.php:218
 msgid "Print cut-off and aid stations table"
-msgstr ""
+msgstr "Εκτύπωση πίνακα χρονικών ορίων και σταθμών"
 
-#: templates/single-cmt_race.php:276
+#: templates/single-cmt_race.php:283
 msgid "Print the route map and elevation images"
-msgstr ""
+msgstr "Εκτύπωση χάρτη διαδρομής και υψομετρικού"
 
-#: templates/single-cmt_event.php:92
+#: templates/single-cmt_event.php:108
 msgid "Program"
 msgstr "Πρόγραμμα"
 
 #: includes/admin-help.php:64
-msgid ""
-"Provide an optional banner date label to override what shows next to the "
-"countdown (helpful for multi-day events)."
-msgstr ""
+msgid "Provide an optional banner date label to override what shows next to the countdown (helpful for multi-day events)."
+msgstr "Προαιρετικά ορίστε ετικέτα ημερομηνίας banner που αντικαθιστά το κείμενο δίπλα στην αντίστροφη μέτρηση (χρήσιμο για πολυήμερες εκδηλώσεις)."
 
 #: includes/admin-menu.php:364
 msgid "Provide start and finish Google Maps links so labels become clickable."
-msgstr ""
+msgstr "Δώστε συνδέσμους Google Maps για εκκίνηση και τερματισμό, ώστε οι ετικέτες να γίνονται σύνδεσμοι."
 
 #: includes/admin-menu.php:179
 msgid "Published events"
-msgstr ""
+msgstr "Δημοσιευμένες εκδηλώσεις"
 
 #: includes/admin-menu.php:183
 msgid "Published races"
-msgstr ""
+msgstr "Δημοσιευμένοι αγώνες"
 
 #: includes/admin-menu.php:187
 msgid "Published results"
-msgstr ""
+msgstr "Δημοσιευμένα αποτελέσματα"
 
 #: includes/admin-menu.php:149
-msgid ""
-"Quick setup, flexible shortcodes, and printable details for race directors."
-msgstr ""
+msgid "Quick setup, flexible shortcodes, and printable details for race directors."
+msgstr "Γρήγορη ρύθμιση, ευέλικτα shortcodes και εκτυπώσιμες πληροφορίες για τους διοργανωτές."
 
 #: includes/admin-menu.php:246
 msgid "Quick tips"
-msgstr ""
+msgstr "Γρήγορες συμβουλές"
 
-#: includes/post-types.php:59 includes/post-types.php:61
-#: includes/shortcodes.php:168
+#: includes/settings.php:432
+msgid "REST API"
+msgstr "REST API"
+
+#: includes/admin-menu.php:12 includes/admin-menu.php:13
+#: includes/admin-menu.php:30
+msgid "RS Manager"
+msgstr "RS Manager"
+
+#: includes/admin-menu.php:142
+msgid "RS Manager Dashboard"
+msgstr "Πίνακας ελέγχου RS Manager"
+
+#: includes/admin-help.php:13 includes/admin-help.php:90
+msgid "RS Manager Help"
+msgstr "Βοήθεια RS Manager"
+
+#: includes/settings.php:666 includes/settings.php:703
+msgid "RS Manager Settings"
+msgstr "Ρυθμίσεις RS Manager"
+
+#: includes/meta-shortcodes.php:10 includes/meta-shortcodes.php:19
+msgid "RS Manager Shortcodes"
+msgstr "Shortcodes RS Manager"
+
+#: includes/widgets.php:510
+msgid "RS Manager: Event Banner"
+msgstr "RS Manager: Banner εκδήλωσης"
+
+#: includes/widgets.php:409
+msgid "RS Manager: Race Showcase"
+msgstr "RS Manager: Παρουσίαση αγώνων"
+
+#: includes/post-types.php:60 includes/post-types.php:62
+#: includes/shortcodes.php:162
 msgid "Race"
 msgstr "Αγώνας"
 
 #: includes/admin-help.php:60
 msgid "Race & Event Pages"
-msgstr ""
-
-#: includes/meta-event.php:102 includes/pdf-booklet.php:429
-#: templates/single-cmt_event.php:163
-msgid "Race access"
-msgstr "Πρόσβαση στον αγώνα"
-
-#: includes/meta-event.php:60 templates/single-cmt_event.php:119
-msgid "Race announcement"
-msgstr "Ανακοίνωση αγώνα"
-
-#: includes/post-types.php:72
-msgid "Race archives"
-msgstr ""
-
-#: includes/post-types.php:73
-msgid "Race attributes"
-msgstr ""
-
-#: templates/single-cmt_race.php:534
-msgid "Race booklet"
-msgstr "Φυλλάδιο αγώνα"
-
-#: includes/admin-help.php:74
-msgid ""
-"Race cards reuse each race’s featured image (or the default race image) and "
-"show distance, elevation, and a details link."
-msgstr ""
-
-#: includes/meta-race.php:263
-msgid "Race date"
-msgstr "Ημερομηνία αγώνα"
-
-#: templates/single-cmt_race.php:189
-msgid "Race description"
-msgstr "Περιγραφή αγώνα"
-
-#: includes/meta-race.php:186 includes/widgets.php:257
-#, fuzzy
-#| msgid "Race Details"
-msgid "Race details"
-msgstr "Λεπτομέρειες αγώνα"
-
-#: includes/admin-menu.php:376
-msgid ""
-"Race galleries open in a keyboard-friendly lightbox with navigation arrows."
-msgstr ""
-
-#: includes/admin-help.php:62
-msgid ""
-"Race galleries open in a lightbox with previous/next navigation and keyboard "
-"support."
-msgstr ""
-
-#: includes/meta-race.php:412 templates/single-cmt_race.php:382
-msgid "Race gallery"
-msgstr "Γκαλερί αγώνα"
-
-#: includes/post-types.php:76
-msgid "Race image"
-msgstr ""
-
-#: includes/meta-shortcodes.php:57
-msgid "Race link"
-msgstr ""
-
-#: includes/admin-menu.php:379
-msgid "Race lists on events appear as prominent buttons for easy navigation."
-msgstr ""
-
-#: includes/meta-race.php:195
-msgid "Race media & map"
-msgstr ""
-
-#: includes/pdf-booklet.php:115
-msgid "Race not found for PDF generation."
-msgstr "Ο αγώνας δεν βρέθηκε για δημιουργία PDF."
-
-#: includes/pdf-booklet.php:422
-msgid "Race schedule"
-msgstr "Πρόγραμμα αγώνα"
+msgstr "Σελίδες αγώνων & εκδηλώσεων"
 
 #. Name of the plugin
 #: includes/admin-menu.php:148
@@ -1396,585 +1297,615 @@ msgstr "Race Series Manager"
 
 #: includes/admin-menu.php:146
 msgid "Race Series Manager logo"
-msgstr ""
+msgstr "Λογότυπο Race Series Manager"
 
-#: includes/meta-shortcodes.php:40 includes/settings.php:171
+#: includes/meta-event.php:102 includes/pdf-booklet.php:571
+#: templates/single-cmt_event.php:179
+msgid "Race access"
+msgstr "Πρόσβαση στον αγώνα"
+
+#: includes/meta-event.php:60 templates/single-cmt_event.php:135
+msgid "Race announcement"
+msgstr "Ανακοίνωση αγώνα"
+
+#: includes/post-types.php:73
+msgid "Race archives"
+msgstr "Αρχείο αγώνων"
+
+#: includes/post-types.php:74
+msgid "Race attributes"
+msgstr "Ιδιότητες αγώνα"
+
+#: templates/single-cmt_race.php:545
+msgid "Race booklet"
+msgstr "Φυλλάδιο αγώνα"
+
+#: includes/admin-help.php:74
+msgid "Race cards reuse each race’s featured image (or the default race image) and show distance, elevation, and a details link."
+msgstr "Οι κάρτες αγώνων χρησιμοποιούν την επιλεγμένη εικόνα κάθε αγώνα (ή την προεπιλεγμένη) και δείχνουν απόσταση, υψομετρικά και σύνδεσμο λεπτομερειών."
+
+#: includes/meta-race.php:301
+msgid "Race date"
+msgstr "Ημερομηνία αγώνα"
+
+#: templates/single-cmt_race.php:196
+msgid "Race description"
+msgstr "Περιγραφή αγώνα"
+
+#: includes/meta-race.php:222 includes/widgets.php:257
+msgid "Race details"
+msgstr "Λεπτομέρειες αγώνα"
+
+#: includes/admin-menu.php:376
+msgid "Race galleries open in a keyboard-friendly lightbox with navigation arrows."
+msgstr "Οι γκαλερί αγώνων ανοίγουν σε lightbox με βέλη πλοήγησης και υποστήριξη πληκτρολογίου."
+
+#: includes/admin-help.php:62
+msgid "Race galleries open in a lightbox with previous/next navigation and keyboard support."
+msgstr "Οι γκαλερί αγώνων ανοίγουν σε lightbox με πλοήγηση προηγούμενο/επόμενο και υποστήριξη πληκτρολογίου."
+
+#: includes/meta-race.php:475 templates/single-cmt_race.php:393
+msgid "Race gallery"
+msgstr "Γκαλερί αγώνα"
+
+#: includes/post-types.php:77
+msgid "Race image"
+msgstr "Εικόνα αγώνα"
+
+#: includes/meta-shortcodes.php:57
+msgid "Race link"
+msgstr "Σύνδεσμος αγώνα"
+
+#: includes/admin-menu.php:379
+msgid "Race lists on events appear as prominent buttons for easy navigation."
+msgstr "Οι αγώνες στις σελίδες εκδηλώσεων εμφανίζονται ως ευδιάκριτα κουμπιά για εύκολη πλοήγηση."
+
+#: includes/settings.php:479
+msgid "Race map and video embed codes may only load iframes from trusted hosts. Embeds from any other site are removed when the race is saved and when the page is shown."
+msgstr "Οι κώδικες ενσωμάτωσης χάρτη και βίντεο μπορούν να φορτώνουν iframes μόνο από αξιόπιστους hosts. Ενσωματώσεις από οποιοδήποτε άλλο site αφαιρούνται κατά την αποθήκευση του αγώνα και κατά την εμφάνιση της σελίδας."
+
+#: includes/meta-race.php:231
+msgid "Race media & map"
+msgstr "Πολυμέσα & χάρτης αγώνα"
+
+#: includes/pdf-booklet.php:101
+msgid "Race not found for PDF generation."
+msgstr "Ο αγώνας δεν βρέθηκε για δημιουργία PDF."
+
+#: includes/settings.php:363
+msgid "Race ordering for events"
+msgstr "Σειρά αγώνων στις εκδηλώσεις"
+
+#: includes/pdf-booklet.php:564
+msgid "Race schedule"
+msgstr "Πρόγραμμα αγώνα"
+
+#: includes/meta-shortcodes.php:40 includes/settings.php:380
 msgid "Race showcase"
-msgstr ""
+msgstr "Παρουσίαση αγώνων"
 
 #: includes/meta-shortcodes.php:68
 msgid "Race showcase for this race's event"
-msgstr ""
+msgstr "Παρουσίαση αγώνων της εκδήλωσης αυτού του αγώνα"
 
 #: includes/admin-menu.php:218
-msgid ""
-"Race showcase widget or [rsm_race_showcase] shortcode with event, count, and "
-"optional title."
-msgstr ""
+msgid "Race showcase widget or [rsm_race_showcase] shortcode with event, count, and optional title."
+msgstr "Widget παρουσίασης αγώνων ή shortcode [rsm_race_showcase] με event, count και προαιρετικά title."
 
-#: templates/single-cmt_race.php:413
+#: includes/race-status.php:113
+msgid "Race status"
+msgstr "Κατάσταση αγώνα"
+
+#: templates/single-cmt_race.php:424
 msgid "Race summary"
 msgstr "Σύνοψη αγώνα"
 
-#: templates/single-cmt_race.php:370
+#: templates/single-cmt_race.php:381
 msgid "Race video"
 msgstr "Βίντεο αγώνα"
 
-#: includes/meta-race.php:399
+#: includes/meta-race.php:453
 msgid "Race video embed code"
-msgstr ""
+msgstr "Κώδικας ενσωμάτωσης βίντεο αγώνα"
 
-#: includes/admin-menu.php:55 includes/post-types.php:58
-#: includes/post-types.php:60
+#: includes/admin-menu.php:55 includes/post-types.php:59
+#: includes/post-types.php:61
 msgid "Races"
 msgstr "Αγώνες"
 
-#: includes/settings.php:356
+#: includes/settings.php:631
 msgid "Readable"
-msgstr ""
+msgstr "Αναγνώσιμο"
 
 #: includes/admin-menu.php:329
 msgid "Readable:"
-msgstr ""
+msgstr "Αναγνώσιμο:"
 
-#: includes/settings.php:12 includes/settings.php:105 includes/widgets.php:301
-#: templates/single-cmt_event.php:199 templates/single-cmt_race.php:493
+#: includes/settings.php:293 templates/single-cmt_event.php:215
+#: templates/single-cmt_race.php:504
 msgid "Registration"
 msgstr "Εγγραφή"
-
-#: includes/settings.php:99
-msgid "Registration button label"
-msgstr "Registration button label"
-
-#: includes/meta-race.php:317
-#, fuzzy
-#| msgid "Registration URL"
-msgid "Registration link"
-msgstr "URL εγγραφής"
-
-#: includes/meta-event.php:251
-#, fuzzy
-#| msgid "Registration link"
-msgid "Registration page"
-msgstr "Σύνδεσμος εγγραφής"
 
 #: includes/meta-event.php:253
 msgid "Registration URL"
 msgstr "URL εγγραφής"
 
+#: includes/settings.php:236 includes/settings.php:287
+msgid "Registration button label"
+msgstr "Ετικέτα κουμπιού εγγραφής"
+
+#: includes/meta-race.php:355
+msgid "Registration link"
+msgstr "URL εγγραφής"
+
+#: includes/meta-event.php:251
+msgid "Registration page"
+msgstr "Σύνδεσμος εγγραφής"
+
 #: includes/meta-event.php:36
 msgid "Registration, participants & live"
-msgstr ""
+msgstr "Εγγραφή, συμμετέχοντες & live"
 
-#: includes/meta-event.php:150 includes/meta-race.php:382
-#: includes/meta-race.php:449 includes/meta-race.php:473
+#: includes/meta-event.php:150 includes/meta-race.php:429
+#: includes/meta-race.php:512 includes/meta-race.php:536
 #: includes/meta-results.php:106
 msgid "Remove"
 msgstr "Αφαίρεση"
 
 #: includes/post-types.php:37
 msgid "Remove event image"
-msgstr ""
+msgstr "Αφαίρεση εικόνας εκδήλωσης"
 
-#: includes/post-types.php:78
+#: includes/post-types.php:79
 msgid "Remove race image"
-msgstr ""
+msgstr "Αφαίρεση εικόνας αγώνα"
 
 #: includes/admin-menu.php:238
-msgid ""
-"Render the countdown banner with Registration / Participants / Live buttons."
-msgstr ""
+msgid "Render the countdown banner with Registration / Participants / Live buttons."
+msgstr "Εμφανίζει το banner αντίστροφης μέτρησης με τα κουμπιά Εγγραφή / Συμμετέχοντες / Live."
 
 #: includes/admin-menu.php:297
 msgid "Restore from a file"
-msgstr ""
+msgstr "Επαναφορά από αρχείο"
 
-#: includes/post-types.php:100 includes/post-types.php:102
+#: includes/post-types.php:102 includes/post-types.php:104
 msgid "Result"
-msgstr ""
+msgstr "Αποτέλεσμα"
 
-#: includes/post-types.php:113
+#: includes/post-types.php:115
 msgid "Result archives"
-msgstr ""
+msgstr "Αρχείο αποτελεσμάτων"
 
 #: includes/meta-results.php:21
 msgid "Result details"
-msgstr ""
+msgstr "Στοιχεία αποτελεσμάτων"
 
-#: includes/admin-menu.php:71 includes/post-types.php:99
-#: includes/post-types.php:101 includes/results-frontend.php:118
-#: includes/settings.php:15 includes/settings.php:141 includes/widgets.php:304
-#: templates/single-cmt_event.php:222 templates/single-cmt_race.php:543
+#: includes/admin-menu.php:71 includes/post-types.php:101
+#: includes/post-types.php:103 includes/results-frontend.php:129
+#: includes/settings.php:332 templates/single-cmt_event.php:238
+#: templates/single-cmt_race.php:568
 msgid "Results"
 msgstr "Αποτελέσματα"
 
-#: includes/settings.php:135
+#: includes/meta-results.php:99
+msgid "Results PDF (whole event)"
+msgstr "PDF αποτελεσμάτων (όλη η εκδήλωση)"
+
+#: includes/settings.php:248 includes/settings.php:326
 msgid "Results button label"
-msgstr ""
+msgstr "Ετικέτα κουμπιού αποτελεσμάτων"
+
+#: includes/results-frontend.php:253
+msgid "Results for %1$s %2$s"
+msgstr "Αποτελέσματα %1$s %2$s"
 
 #. %s: event title
-#: includes/results-frontend.php:70
-#, php-format
+#: includes/results-frontend.php:81
 msgid "Results for %s"
 msgstr "Αποτελέσματα για %s"
 
-#: includes/meta-results.php:99
-msgid "Results PDF (whole event)"
-msgstr ""
+#: includes/results-table.php:145
+msgid "Results table (CSV)"
+msgstr "Πίνακας αποτελεσμάτων (CSV)"
 
 #: includes/admin-help.php:50
-msgid ""
-"Review the “PDF Generator Status” panel to confirm the bundled Dompdf "
-"library is available."
-msgstr ""
+msgid "Review the “PDF Generator Status” panel to confirm the bundled Dompdf library is available."
+msgstr "Δείτε το πλαίσιο «Κατάσταση δημιουργίας PDF» για να επιβεβαιώσετε ότι η ενσωματωμένη βιβλιοθήκη Dompdf είναι διαθέσιμη."
 
-#: includes/pdf-booklet.php:375
+#: includes/pdf-booklet.php:517
 msgid "Route / GPX"
 msgstr "Διαδρομή / GPX"
 
-#: includes/pdf-booklet.php:382 templates/single-cmt_race.php:268
-#: templates/single-cmt_race.php:336
+#: includes/pdf-booklet.php:524 templates/single-cmt_race.php:275
+#: templates/single-cmt_race.php:347
 msgid "Route map"
 msgstr "Χάρτης διαδρομής"
 
-#: includes/admin-menu.php:12 includes/admin-menu.php:13
-#: includes/admin-menu.php:30
-msgid "RS Manager"
-msgstr ""
-
-#: includes/admin-menu.php:142
-msgid "RS Manager Dashboard"
-msgstr ""
-
-#: includes/admin-help.php:13 includes/admin-help.php:90
-msgid "RS Manager Help"
-msgstr ""
-
-#: includes/settings.php:391 includes/settings.php:428
-msgid "RS Manager Settings"
-msgstr ""
-
-#: includes/meta-shortcodes.php:10 includes/meta-shortcodes.php:19
-msgid "RS Manager Shortcodes"
-msgstr ""
-
-#: includes/widgets.php:510
-msgid "RS Manager: Event Banner"
-msgstr ""
-
-#: includes/widgets.php:409
-msgid "RS Manager: Race Showcase"
-msgstr ""
-
-#: templates/single-cmt_event.php:86
+#: templates/single-cmt_event.php:102
 msgid "Rules"
 msgstr "Κανονισμοί"
 
-#: includes/meta-event.php:73 templates/single-cmt_event.php:134
+#: includes/meta-event.php:73 templates/single-cmt_event.php:150
 msgid "Rules & regulations"
 msgstr "Κανονισμοί"
 
-#: includes/admin-shortcode-helper.php:77
-msgid "Save the event first to generate a shortcode."
-msgstr "Αποθηκεύστε πρώτα την εκδήλωση για να δημιουργηθεί το shortcode."
+#: includes/results-table.php:180
+msgid "Saved table: %1$d rows. Columns: %2$s"
+msgstr "Αποθηκευμένος πίνακας: %1$d γραμμές. Στήλες: %2$s"
 
-#: templates/single-cmt_event.php:148
+#: templates/single-cmt_event.php:164
 msgid "Schedule"
 msgstr "Πρόγραμμα"
 
 #: includes/meta-event.php:86
 msgid "Schedule / program"
-msgstr ""
+msgstr "Πρόγραμμα"
+
+#: includes/race-status.php:20
+msgid "Scheduled"
+msgstr "Προγραμματισμένος"
 
 #: includes/post-types.php:27
 msgid "Search Events"
 msgstr "Αναζήτηση εκδηλώσεων"
 
-#: includes/post-types.php:68
+#: includes/post-types.php:69
 msgid "Search Races"
 msgstr "Αναζήτηση αγώνων"
 
-#: includes/post-types.php:109
+#: includes/post-types.php:111
 msgid "Search Results"
-msgstr ""
+msgstr "Αναζήτηση αποτελεσμάτων"
 
-#: includes/results-frontend.php:82
-msgid ""
-"Select an edition/year to view the full results file or external results "
-"page."
-msgstr ""
+#: includes/results-table.php:356
+msgid "Search name, bib, club…"
+msgstr "Αναζήτηση ονόματος, αριθμού, συλλόγου…"
+
+#: includes/results-table.php:355
+msgid "Search runners"
+msgstr "Αναζήτηση δρομέων"
+
+#: includes/meta-race.php:426 includes/meta-race.php:676
+#: includes/meta-race.php:699
+msgid "Select GPX file"
+msgstr "Επιλογή αρχείου GPX"
+
+#: includes/meta-results.php:103 includes/meta-results.php:166
+msgid "Select PDF"
+msgstr "Επιλογή PDF"
+
+#: includes/results-frontend.php:93
+msgid "Select an edition/year to view the full results file or external results page."
+msgstr "Επιλέξτε διοργάνωση/έτος για να δείτε το πλήρες αρχείο αποτελεσμάτων ή την εξωτερική σελίδα αποτελεσμάτων."
 
 #: includes/widgets.php:481 includes/widgets.php:588
 msgid "Select an event"
-msgstr ""
+msgstr "Επιλέξτε εκδήλωση"
 
-#: includes/meta-race.php:578
+#: includes/meta-race.php:641
 msgid "Select elevation image"
-msgstr ""
+msgstr "Επιλογή εικόνας υψομετρικού"
 
 #: includes/meta-event.php:185
 msgid "Select event logo"
 msgstr "Επιλογή λογότυπου εκδήλωσης"
 
-#: includes/meta-race.php:501
+#: includes/meta-race.php:564
 msgid "Select gallery images"
 msgstr "Επιλογή εικόνων γκαλερί"
 
-#: includes/meta-race.php:379 includes/meta-race.php:613
-#: includes/meta-race.php:636
-msgid "Select GPX file"
-msgstr ""
-
-#: includes/meta-race.php:446 includes/meta-race.php:470
-#: includes/meta-race.php:566 includes/meta-race.php:601
+#: includes/meta-race.php:509 includes/meta-race.php:533
+#: includes/meta-race.php:629 includes/meta-race.php:664
 msgid "Select image"
 msgstr "Επιλογή εικόνας"
 
-#: includes/meta-race.php:417
+#: includes/meta-race.php:480
 msgid "Select images"
-msgstr ""
+msgstr "Επιλογή εικόνων"
 
 #: includes/meta-event.php:147 includes/meta-event.php:208
 msgid "Select logo"
 msgstr "Επιλογή λογότυπου"
 
-#: includes/meta-race.php:543
+#: includes/meta-race.php:606
 msgid "Select map image"
-msgstr ""
-
-#: includes/meta-results.php:103 includes/meta-results.php:166
-msgid "Select PDF"
-msgstr ""
+msgstr "Επιλογή εικόνας χάρτη"
 
 #: includes/meta-results.php:143
 msgid "Select results PDF"
-msgstr ""
+msgstr "Επιλογή PDF αποτελεσμάτων"
 
 #: includes/admin-menu.php:268
-msgid ""
-"Set event date, time, and optional banner date label on each event for "
-"countdowns."
-msgstr ""
+msgid "Set event date, time, and optional banner date label on each event for countdowns."
+msgstr "Ορίστε ημερομηνία, ώρα και προαιρετική ετικέτα ημερομηνίας banner σε κάθε εκδήλωση για την αντίστροφη μέτρηση."
 
 #: includes/post-types.php:36
 msgid "Set event image"
-msgstr ""
+msgstr "Ορισμός εικόνας εκδήλωσης"
 
 #: includes/admin-menu.php:363
 msgid "Set race hero images to show or hide the featured banner per race."
-msgstr ""
+msgstr "Ορίστε για κάθε αγώνα αν θα εμφανίζεται το banner της επιλεγμένης εικόνας (hero)."
 
-#: includes/post-types.php:77
+#: includes/post-types.php:78
 msgid "Set race image"
-msgstr ""
+msgstr "Ορισμός εικόνας αγώνα"
 
 #: includes/admin-help.php:63
-msgid ""
-"Set the Event date (and optional time) on the event edit screen; banners use "
-"it for the countdown and display."
-msgstr ""
+msgid "Set the Event date (and optional time) on the event edit screen; banners use it for the countdown and display."
+msgstr "Ορίστε την ημερομηνία της Εκδήλωσης (και προαιρετικά ώρα) στην οθόνη επεξεργασίας· τα banner τη χρησιμοποιούν για την αντίστροφη μέτρηση και την εμφάνιση."
 
 #: includes/admin-menu.php:250
 msgid "Set the Order value via Page Attributes to control manual ordering."
-msgstr ""
+msgstr "Ορίστε τη Σειρά από τις Ιδιότητες σελίδας για χειροκίνητη ταξινόμηση."
 
 #: includes/admin-help.php:56
-msgid ""
-"Set the Order value via Page Attributes when editing a post to control "
-"manual ordering."
-msgstr ""
+msgid "Set the Order value via Page Attributes when editing a post to control manual ordering."
+msgstr "Ορίστε τη Σειρά από τις Ιδιότητες σελίδας κατά την επεξεργασία, για χειροκίνητη ταξινόμηση."
 
-#: includes/admin-help.php:42 includes/settings.php:392
+#: includes/admin-help.php:42 includes/settings.php:667
 msgid "Settings"
-msgstr ""
+msgstr "Ρυθμίσεις"
 
 #: includes/admin-menu.php:164
 msgid "Settings & Tools"
-msgstr ""
+msgstr "Ρυθμίσεις & εργαλεία"
 
-#: includes/settings.php:541
+#: includes/settings.php:816
 msgid "Settings imported successfully."
-msgstr ""
+msgstr "Οι ρυθμίσεις εισήχθησαν επιτυχώς."
 
 #: includes/admin-menu.php:262
 msgid "Settings overview"
-msgstr ""
-
-#: includes/admin-shortcode-helper.php:14
-#: includes/admin-shortcode-helper.php:24
-msgid "Shortcode"
-msgstr "Shortcode"
+msgstr "Επισκόπηση ρυθμίσεων"
 
 #: includes/admin-menu.php:221
-msgid ""
-"Shortcode boxes on Event and Race edit screens include ready-to-copy embeds."
-msgstr ""
+msgid "Shortcode boxes on Event and Race edit screens include ready-to-copy embeds."
+msgstr "Τα πλαίσια shortcode στις οθόνες επεξεργασίας Εκδήλωσης και Αγώνα έχουν έτοιμους κώδικες για αντιγραφή."
 
 #: includes/admin-help.php:32 includes/admin-menu.php:163
 msgid "Shortcodes"
-msgstr ""
+msgstr "Shortcodes"
 
 #: includes/admin-menu.php:199
 msgid "Shortcuts"
-msgstr ""
+msgstr "Συντομεύσεις"
 
-#: includes/settings.php:147
+#: includes/meta-race.php:449
+msgid "Show an interactive map and elevation profile from this GPX file on the race page"
+msgstr "Εμφάνιση διαδραστικού χάρτη και υψομετρικού προφίλ από αυτό το αρχείο GPX στη σελίδα του αγώνα"
+
+#: includes/settings.php:339
 msgid "Show event excerpt above table"
-msgstr ""
+msgstr "Εμφάνιση αποσπάσματος εκδήλωσης πάνω από τον πίνακα"
 
 #: includes/admin-menu.php:234
-msgid ""
-"Show one event with its races, action buttons, and optional excerpts. Use "
-"event_id as an alternative."
-msgstr ""
+msgid "Show one event with its races, action buttons, and optional excerpts. Use event_id as an alternative."
+msgstr "Εμφανίζει μια εκδήλωση με τους αγώνες της, τα κουμπιά ενεργειών και προαιρετικά το απόσπασμα. Εναλλακτικά χρησιμοποιήστε event_id."
 
-#: includes/admin-help.php:34
-msgid ""
-"shows an event with its races, action buttons, race dates/times, and "
-"optional excerpts. Use event_id as an alternative parameter."
-msgstr ""
+#: includes/results-table.php:341 includes/results-table.php:370
+msgid "Showing %1$s of %2$s"
+msgstr "Εμφανίζονται %1$s από %2$s"
 
-#: templates/single-cmt_race.php:419
-#, fuzzy
-#| msgid "Start:"
+#: includes/race-status.php:119
+msgid "Shown as a badge on the site. Cancelled, postponed and sold out races hide the registration button and are skipped by countdowns."
+msgstr "Εμφανίζεται ως σήμα στο site. Στους αγώνες που ακυρώθηκαν, αναβλήθηκαν ή είναι sold out κρύβεται το κουμπί εγγραφής, και η αντίστροφη μέτρηση τους παραλείπει."
+
+#: includes/race-status.php:23
+msgid "Sold out"
+msgstr "Sold out"
+
+#: includes/gpx-map.php:75 templates/single-cmt_race.php:430
 msgid "Start"
 msgstr "Εκκίνηση:"
 
-#: includes/shortcodes.php:173
+#: includes/shortcodes.php:167
 msgid "Start location"
 msgstr "Τοποθεσία εκκίνησης"
 
-#: includes/meta-race.php:277 includes/pdf-booklet.php:364
-#: templates/single-cmt_race.php:438
+#: includes/meta-race.php:315 includes/pdf-booklet.php:506
+#: templates/single-cmt_race.php:449
 msgid "Start point"
 msgstr "Σημείο εκκίνησης"
 
-#: includes/meta-race.php:282
+#: includes/meta-race.php:320
 msgid "Start point map link (Google Maps)"
-msgstr ""
+msgstr "Σύνδεσμος χάρτη εκκίνησης (Google Maps)"
 
-#: includes/meta-race.php:270 includes/shortcodes.php:172
+#: includes/meta-race.php:308 includes/shortcodes.php:166
 msgid "Start time"
 msgstr "Ώρα εκκίνησης"
 
-#: includes/meta-race.php:440
-#, fuzzy
-#| msgid "Static images for PDF only"
+#: includes/meta-race.php:503
 msgid "Static map image (for PDF only)"
 msgstr "Στατικές εικόνες μόνο για PDF"
 
-#: includes/pdf-booklet.php:400 templates/single-cmt_race.php:224
+#: includes/pdf-booklet.php:542 templates/single-cmt_race.php:231
 msgid "Station"
 msgstr "Σταθμός"
 
-#: includes/meta-race.php:329
+#: includes/meta-race.php:367
 msgid "Station name | KM | D+ | D- | Cut-off"
-msgstr ""
+msgstr "Όνομα σταθμού | Χλμ | D+ | D- | Χρονικό όριο"
+
+#: includes/race-status.php:136 includes/race-status.php:141
+msgid "Status"
+msgstr "Κατάσταση"
 
 #: includes/admin-menu.php:348
 msgid "Status data is unavailable right now."
-msgstr ""
+msgstr "Τα στοιχεία κατάστασης δεν είναι διαθέσιμα αυτή τη στιγμή."
 
-#: includes/admin-shortcode-helper.php:100
-msgid "The linked event could not be found."
-msgstr "Η συνδεδεμένη εκδήλωση δεν βρέθηκε."
+#: includes/settings.php:425
+msgid "Summer"
+msgstr "Καλοκαιρινό"
 
 #: includes/admin-help.php:80
-msgid ""
-"The PDF generator relies on the bundled Dompdf library. If generation fails, "
-"check the status panel in settings and reinstall the /lib/dompdf directory "
-"if needed."
-msgstr ""
+msgid "The PDF generator relies on the bundled Dompdf library. If generation fails, check the status panel in settings and reinstall the /lib/dompdf directory if needed."
+msgstr "Η δημιουργία PDF βασίζεται στην ενσωματωμένη βιβλιοθήκη Dompdf. Αν αποτύχει, ελέγξτε το πλαίσιο κατάστασης στις ρυθμίσεις και, αν χρειάζεται, εγκαταστήστε ξανά τον φάκελο /lib/dompdf."
+
+#: includes/gpx-map.php:80
+msgid "The route map could not be loaded."
+msgstr "Δεν ήταν δυνατή η φόρτωση του χάρτη διαδρομής."
 
 #: includes/meta-event.php:169
 msgid "These contact details appear at the bottom of the race booklet PDF."
-msgstr ""
+msgstr "Αυτά τα στοιχεία επικοινωνίας εμφανίζονται στο κάτω μέρος του PDF φυλλαδίου."
 
-#: includes/pdf-booklet.php:443
-msgid ""
-"This booklet is automatically generated from the race information on the "
-"website. Always consult the official briefing for last-minute changes."
-msgstr ""
-"Το φυλλάδιο δημιουργείται αυτόματα από τις πληροφορίες του αγώνα στην "
-"ιστοσελίδα. Να συμβουλεύεστε πάντα το επίσημο briefing για αλλαγές "
-"τελευταίας στιγμής."
+#: includes/pdf-booklet.php:585
+msgid "This booklet is automatically generated from the race information on the website. Always consult the official briefing for last-minute changes."
+msgstr "Το φυλλάδιο δημιουργείται αυτόματα από τις πληροφορίες του αγώνα στην ιστοσελίδα. Να συμβουλεύεστε πάντα το επίσημο briefing για αλλαγές τελευταίας στιγμής."
 
 #: includes/meta-event.php:237
-msgid ""
-"This date powers the event banner countdown. If empty, the next race date is "
-"used instead."
-msgstr ""
+msgid "This date powers the event banner countdown. If empty, the next race date is used instead."
+msgstr "Αυτή η ημερομηνία χρησιμοποιείται για την αντίστροφη μέτρηση του banner. Αν είναι κενή, χρησιμοποιείται η ημερομηνία του επόμενου αγώνα."
 
-#. %s: event title
-#: includes/admin-shortcode-helper.php:122
-#, php-format
-msgid "This race belongs to event: %s"
-msgstr ""
+#: includes/structured-data.php:451
+msgid "This race has no date yet."
+msgstr "Ο αγώνας δεν έχει ακόμη ημερομηνία."
 
-#: includes/admin-shortcode-helper.php:92
-msgid ""
-"This race is not linked to an event yet. Select an event in the Race Details "
-"box, save, and the shortcode will appear here."
-msgstr ""
-"Ο αγώνας δεν έχει ακόμη συνδεθεί με εκδήλωση. Επιλέξτε εκδήλωση στο πλαίσιο "
-"‘Λεπτομέρειες αγώνα’, αποθηκεύστε, και θα εμφανιστεί εδώ το shortcode."
+#: includes/pdf-booklet.php:105 includes/structured-data.php:445
+msgid "This race is password protected."
+msgstr "Αυτός ο αγώνας προστατεύεται με κωδικό."
 
 #: includes/meta-event.php:99
 msgid "This schedule is also used in the PDF race booklet."
-msgstr ""
+msgstr "Το πρόγραμμα χρησιμοποιείται και στο PDF φυλλάδιο του αγώνα."
 
-#: includes/settings.php:180
+#: includes/settings.php:389
 msgid "Thumbnail aspect ratio"
-msgstr ""
+msgstr "Αναλογία μικρογραφιών"
 
 #: includes/meta-event.php:234
 msgid "Time (optional)"
-msgstr ""
+msgstr "Ώρα (προαιρετικά)"
 
 #: includes/widgets.php:475
 msgid "Title:"
-msgstr ""
+msgstr "Τίτλος:"
 
 #: includes/admin-menu.php:266
 msgid "Toggle event overview excerpts on or off."
-msgstr ""
+msgstr "Ενεργοποιήστε ή απενεργοποιήστε τα αποσπάσματα στην επισκόπηση εκδήλωσης."
 
 #: includes/admin-help.php:45
 msgid "Toggle showing event excerpts in the overview table."
-msgstr ""
+msgstr "Ενεργοποιήστε ή απενεργοποιήστε το απόσπασμα της εκδήλωσης στον πίνακα επισκόπησης."
 
-#: includes/meta-race.php:255 includes/pdf-booklet.php:360
-#: templates/single-cmt_race.php:170 templates/single-cmt_race.php:482
+#: includes/meta-race.php:293 includes/pdf-booklet.php:502
+#: templates/single-cmt_race.php:177 templates/single-cmt_race.php:493
 msgid "Total ascent"
 msgstr "Συνολική ανάβαση"
 
-#: includes/meta-event.php:118 templates/single-cmt_event.php:178
+#: includes/meta-event.php:118 templates/single-cmt_event.php:194
 msgid "Travel & accommodation"
 msgstr "Μετακίνηση & διαμονή"
 
-#: templates/single-cmt_event.php:104
+#: templates/single-cmt_event.php:120
 msgid "Travel & stay"
 msgstr "Ταξίδι & διαμονή"
 
 #: includes/admin-help.php:82 includes/admin-menu.php:385
 msgid "Troubleshooting"
-msgstr ""
+msgstr "Αντιμετώπιση προβλημάτων"
 
-#: includes/settings.php:629
+#: includes/settings.php:904
 msgid "Unable to export data."
-msgstr ""
+msgstr "Η εξαγωγή δεδομένων απέτυχε."
 
-#: includes/settings.php:502
+#: includes/settings.php:777
 msgid "Unable to export settings."
-msgstr ""
+msgstr "Η εξαγωγή ρυθμίσεων απέτυχε."
 
-#: includes/settings.php:373
+#: includes/settings.php:1098
+msgid "Unable to import %1$s \"%2$s\": %3$s"
+msgstr "Δεν ήταν δυνατή η εισαγωγή: %1$s «%2$s»: %3$s"
+
+#: includes/settings.php:648
 msgid "Unavailable"
-msgstr ""
+msgstr "Μη διαθέσιμο"
 
-#: includes/meta-race.php:410
+#: includes/meta-race.php:473
 msgid "Uncheck to hide the featured image on the race frontend."
-msgstr ""
+msgstr "Αποεπιλέξτε για να κρύψετε την επιλεγμένη εικόνα στη σελίδα του αγώνα."
+
+#: includes/results-table.php:193
+msgid "Up to %d rows. Visitors can search by name or bib and filter columns such as race, category or gender."
+msgstr "Έως %d γραμμές. Οι επισκέπτες μπορούν να αναζητήσουν με όνομα ή αριθμό και να φιλτράρουν στήλες όπως αγώνας, κατηγορία ή φύλο."
 
 #: includes/widgets.php:326
 msgid "Upcoming event"
 msgstr "Επόμενη εκδήλωση"
 
-#: includes/meta-race.php:466
-#, fuzzy
-#| msgid ""
-#| "\"âUpload a static elevation chart image for the race booklet PDF. It "
-#| "will not \"âappear on the race page.\"â"
-msgid ""
-"Upload a static elevation chart image for the race booklet PDF. It will not "
-"appear on the race page."
-msgstr ""
-"Μεταφορτώστε μια στατική εικόνα υψομετρικού διαγράμματος για το PDF του "
-"φυλλαδίου αγώνα. Δεν θα εμφανιστεί στη σελίδα του αγώνα."
+#: includes/meta-race.php:529
+msgid "Upload a static elevation chart image for the race booklet PDF. It will not appear on the race page."
+msgstr "Μεταφορτώστε μια στατική εικόνα υψομετρικού διαγράμματος για το PDF του φυλλαδίου αγώνα. Δεν θα εμφανιστεί στη σελίδα του αγώνα."
 
-#: includes/meta-race.php:442
-#, fuzzy
-#| msgid ""
-#| "\"âUpload a static map image to be used in the race booklet PDF. It will "
-#| "not \"âappear on the race page.\"â"
-msgid ""
-"Upload a static map image to be used in the race booklet PDF. It will not "
-"appear on the race page."
-msgstr ""
-"Μεταφορτώστε μια στατική εικόνα χάρτη για χρήση στο PDF του φυλλαδίου αγώνα. "
-"Δεν θα εμφανιστεί στη σελίδα του αγώνα."
+#: includes/meta-race.php:505
+msgid "Upload a static map image to be used in the race booklet PDF. It will not appear on the race page."
+msgstr "Μεταφορτώστε μια στατική εικόνα χάρτη για χρήση στο PDF του φυλλαδίου αγώνα. Δεν θα εμφανιστεί στη σελίδα του αγώνα."
 
-#: includes/settings.php:526 includes/settings.php:729
+#: includes/settings.php:801 includes/settings.php:1167
 msgid "Upload failed. Please choose a JSON file to import."
-msgstr ""
+msgstr "Η μεταφόρτωση απέτυχε. Επιλέξτε αρχείο JSON για εισαγωγή."
 
 #: includes/meta-results.php:114
 msgid "Upload one PDF containing all race results for this event/edition."
-msgstr ""
+msgstr "Ανεβάστε ένα PDF με όλα τα αποτελέσματα των αγώνων αυτής της εκδήλωσης/διοργάνωσης."
 
 #: includes/admin-menu.php:366
 msgid "Upload route map and elevation images for printable route details."
-msgstr ""
+msgstr "Ανεβάστε εικόνες χάρτη διαδρομής και υψομετρικού για εκτυπώσιμες πληροφορίες διαδρομής."
 
-#: includes/meta-race.php:375
+#: includes/meta-race.php:422
 msgid "Upload the official GPX file that will be used by the Android app API."
-msgstr ""
+msgstr "Ανεβάστε το επίσημο αρχείο GPX που θα χρησιμοποιεί το API της εφαρμογής Android."
 
 #: includes/post-types.php:34
 msgid "Uploaded to this event"
-msgstr ""
+msgstr "Ανέβηκε σε αυτή την εκδήλωση"
 
-#: includes/post-types.php:75
+#: includes/post-types.php:76
 msgid "Uploaded to this race"
-msgstr ""
+msgstr "Ανέβηκε σε αυτόν τον αγώνα"
 
 #: includes/post-types.php:38
 msgid "Use as event image"
-msgstr ""
+msgstr "Χρήση ως εικόνα εκδήλωσης"
 
-#: includes/post-types.php:79
+#: includes/post-types.php:80
 msgid "Use as race image"
-msgstr ""
-
-#: includes/admin-help.php:75
-msgid ""
-"Use the [rsm_race_showcase] shortcode with the same attributes (event, "
-"count, optional title) anywhere a widget is not available."
-msgstr ""
+msgstr "Χρήση ως εικόνα αγώνα"
 
 #: includes/admin-help.php:66
-msgid ""
-"Use the Hero image toggle on races to show or hide the featured image banner."
-msgstr ""
+msgid "Use the Hero image toggle on races to show or hide the featured image banner."
+msgstr "Με την επιλογή Εικόνα hero στους αγώνες εμφανίζετε ή κρύβετε το banner της επιλεγμένης εικόνας."
 
 #: includes/admin-menu.php:249
-msgid ""
-"Use the ID and Order columns on Events, Races, and Results lists to sort "
-"items."
-msgstr ""
-
-#: includes/admin-menu.php:216
-msgid ""
-"Use the race showcase and event banner widgets to highlight your schedule "
-"anywhere on the site."
-msgstr ""
+msgid "Use the ID and Order columns on Events, Races, and Results lists to sort items."
+msgstr "Χρησιμοποιήστε τις στήλες ID και Σειρά στις λίστες Εκδηλώσεων, Αγώνων και Αποτελεσμάτων για ταξινόμηση."
 
 #: includes/admin-help.php:30
-msgid ""
-"Use the RS Manager menu to create Events and Races, attach races to their "
-"parent event, and publish when ready. Page Attributes let you set a numeric "
-"“Order” that controls manual ordering in admin lists."
-msgstr ""
+msgid "Use the RS Manager menu to create Events and Races, attach races to their parent event, and publish when ready. Page Attributes let you set a numeric “Order” that controls manual ordering in admin lists."
+msgstr "Από το μενού RS Manager δημιουργήστε Εκδηλώσεις και Αγώνες, συνδέστε κάθε αγώνα με την εκδήλωσή του και δημοσιεύστε όταν είναι έτοιμοι. Στις Ιδιότητες σελίδας ορίζετε αριθμητική «Σειρά» για τη χειροκίνητη ταξινόμηση στις λίστες διαχείρισης."
 
-#: includes/meta-race.php:502
+#: includes/admin-help.php:75
+msgid "Use the [rsm_race_showcase] shortcode with the same attributes (event, count, optional title) anywhere a widget is not available."
+msgstr "Χρησιμοποιήστε το shortcode [rsm_race_showcase] με τις ίδιες παραμέτρους (event, count, προαιρετικά title) όπου δεν υπάρχουν widgets."
+
+#: includes/admin-menu.php:216
+msgid "Use the race showcase and event banner widgets to highlight your schedule anywhere on the site."
+msgstr "Χρησιμοποιήστε τα widgets παρουσίασης αγώνων και banner εκδήλωσης για να προβάλετε το πρόγραμμά σας οπουδήποτε στο site."
+
+#: includes/meta-race.php:565
 msgid "Use these images"
 msgstr "Χρήση αυτών των εικόνων"
 
-#: includes/meta-race.php:614 includes/meta-results.php:144
+#: includes/meta-race.php:677 includes/meta-results.php:144
 msgid "Use this file"
-msgstr ""
+msgstr "Χρήση αυτού του αρχείου"
 
-#: includes/meta-race.php:544 includes/meta-race.php:579
+#: includes/meta-race.php:607 includes/meta-race.php:642
 msgid "Use this image"
 msgstr "Χρήση αυτής της εικόνας"
 
@@ -1982,35 +1913,21 @@ msgstr "Χρήση αυτής της εικόνας"
 msgid "Use this logo"
 msgstr "Χρήση αυτού του λογότυπου"
 
-#: includes/settings.php:348
-msgid ""
-"Use this quick check to confirm the bundled Dompdf library is installed and "
-"readable for race booklets."
-msgstr ""
-
-#: includes/admin-shortcode-helper.php:128
-msgid "Use this shortcode to show all races of that event on a page."
-msgstr ""
-"Χρησιμοποιήστε αυτό το shortcode για να εμφανίσετε όλους τους αγώνες της "
-"εκδήλωσης σε μία σελίδα."
+#: includes/settings.php:623
+msgid "Use this quick check to confirm the bundled Dompdf library is installed and readable for race booklets."
+msgstr "Γρήγορος έλεγχος ότι η ενσωματωμένη βιβλιοθήκη Dompdf είναι εγκατεστημένη και διαθέσιμη για τα φυλλάδια αγώνων."
 
 #: includes/meta-event.php:245
-msgid ""
-"Use this to override the date text shown beside the countdown (helpful for "
-"multi-day events)."
-msgstr ""
+msgid "Use this to override the date text shown beside the countdown (helpful for multi-day events)."
+msgstr "Αντικαθιστά το κείμενο ημερομηνίας δίπλα στην αντίστροφη μέτρηση (χρήσιμο για πολυήμερες εκδηλώσεις)."
 
-#: includes/meta-race.php:371
+#: includes/meta-race.php:418
 msgid "Used for the “Download GPX / Route” button."
-msgstr ""
+msgstr "Χρησιμοποιείται για το κουμπί «Κατεβάστε το GPX / Διαδρομή»."
 
 #: includes/admin-menu.php:338
 msgid "Version:"
-msgstr ""
-
-#: includes/admin-menu.php:156
-msgid "View docs & help"
-msgstr ""
+msgstr "Έκδοση:"
 
 #: includes/post-types.php:25
 msgid "View Event"
@@ -2018,65 +1935,118 @@ msgstr "Προβολή εκδήλωσης"
 
 #: includes/post-types.php:26
 msgid "View Events"
-msgstr ""
+msgstr "Προβολή εκδηλώσεων"
 
-#: includes/post-types.php:66
+#: includes/post-types.php:67
 msgid "View Race"
 msgstr "Προβολή αγώνα"
 
-#: includes/post-types.php:67
+#: includes/post-types.php:68
 msgid "View Races"
-msgstr ""
+msgstr "Προβολή αγώνων"
 
-#: includes/post-types.php:107
+#: includes/post-types.php:109
 msgid "View Result"
-msgstr ""
+msgstr "Προβολή αποτελέσματος"
 
-#: includes/post-types.php:108
+#: includes/post-types.php:110
 msgid "View Results"
-msgstr ""
+msgstr "Προβολή αποτελεσμάτων"
+
+#: includes/admin-menu.php:156
+msgid "View docs & help"
+msgstr "Τεκμηρίωση & βοήθεια"
+
+#: includes/results-frontend.php:141
+msgid "View results table"
+msgstr "Πίνακας αποτελεσμάτων"
 
 #: includes/admin-menu.php:373
 msgid "What visitors see"
-msgstr ""
+msgstr "Τι βλέπουν οι επισκέπτες"
 
 #: includes/widgets.php:576
 msgid "Widget title:"
-msgstr ""
+msgstr "Τίτλος widget:"
 
 #: includes/admin-menu.php:213
 msgid "Widgets & banners"
-msgstr ""
+msgstr "Widgets & banner"
 
 #: includes/admin-menu.php:152
 msgid "Widgets and banners that highlight the next start line."
-msgstr ""
+msgstr "Widgets και banner που αναδεικνύουν την επόμενη εκκίνηση."
 
 #: includes/admin-menu.php:330 includes/admin-menu.php:334
-#: includes/settings.php:357
+#: includes/settings.php:632
 msgid "Yes"
-msgstr ""
+msgstr "Ναι"
 
 #: includes/clone.php:63
 msgid "You are not allowed to clone this item."
-msgstr ""
+msgstr "Δεν έχετε δικαίωμα να κλωνοποιήσετε αυτό το στοιχείο."
 
-#: includes/settings.php:619
+#: includes/settings.php:894
 msgid "You do not have permission to export data."
-msgstr ""
+msgstr "Δεν έχετε δικαίωμα εξαγωγής δεδομένων."
 
-#: includes/settings.php:492
+#: includes/settings.php:767
 msgid "You do not have permission to export settings."
-msgstr ""
+msgstr "Δεν έχετε δικαίωμα εξαγωγής ρυθμίσεων."
 
-#: includes/settings.php:720
+#: includes/settings.php:1157
 msgid "You do not have permission to import data."
-msgstr ""
+msgstr "Δεν έχετε δικαίωμα εισαγωγής δεδομένων."
 
-#: includes/settings.php:518
+#: includes/settings.php:793
 msgid "You do not have permission to import settings."
-msgstr ""
+msgstr "Δεν έχετε δικαίωμα εισαγωγής ρυθμίσεων."
 
-#: includes/meta-race.php:235 includes/meta-results.php:85
+#: includes/meta-race.php:296
+msgid "e.g. 2000m"
+msgstr "π.χ. 2000m"
+
+#: includes/meta-results.php:76
+msgid "e.g. 2025, 14th edition, etc."
+msgstr "π.χ. 2025, 14η διοργάνωση κ.λπ."
+
+#: includes/meta-race.php:288
+msgid "e.g. 44km"
+msgstr "π.χ. 44km"
+
+#: includes/meta-event.php:243
+msgid "e.g. 5-7 July 2025"
+msgstr "π.χ. 5-7 Ιουλίου 2025"
+
+#: includes/meta-results.php:66
+msgid "e.g. Corfu Mountain Trail. Used even if the actual event does not exist on the site."
+msgstr "π.χ. Corfu Mountain Trail. Χρησιμοποιείται ακόμη κι αν η εκδήλωση δεν υπάρχει στο site."
+
+#: includes/admin-help.php:37
+msgid "embeds the race showcase grid used by the widget so you can drop it onto any page."
+msgstr "ενσωματώνει το πλέγμα παρουσίασης αγώνων του widget, ώστε να το βάλετε σε οποιαδήποτε σελίδα."
+
+#: includes/pdf-booklet.php:513 templates/single-cmt_race.php:188
+#: templates/single-cmt_race.php:480
+msgid "hours"
+msgstr "ώρες"
+
+#: includes/admin-help.php:35
+msgid "outputs a link to a specific event."
+msgstr "εμφανίζει σύνδεσμο προς συγκεκριμένη εκδήλωση."
+
+#: includes/admin-help.php:36
+msgid "outputs a link to a specific race."
+msgstr "εμφανίζει σύνδεσμο προς συγκεκριμένο αγώνα."
+
+#: includes/admin-help.php:38
+msgid "outputs the countdown banner with Registration, Participants, and Live buttons for the selected event."
+msgstr "εμφανίζει το banner αντίστροφης μέτρησης με τα κουμπιά Εγγραφή, Συμμετέχοντες και Live για την επιλεγμένη εκδήλωση."
+
+#: includes/admin-help.php:34
+msgid "shows an event with its races, action buttons, race dates/times, and optional excerpts. Use event_id as an alternative parameter."
+msgstr "εμφανίζει μια εκδήλωση με τους αγώνες της, τα κουμπιά ενεργειών, ημερομηνίες/ώρες αγώνων και προαιρετικά το απόσπασμα. Εναλλακτικά χρησιμοποιήστε την παράμετρο event_id."
+
+#: includes/meta-race.php:271 includes/meta-results.php:85
 msgid "— None —"
-msgstr ""
+msgstr "— Καμία —"

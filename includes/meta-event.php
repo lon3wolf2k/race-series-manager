@@ -319,7 +319,7 @@ function rsm_save_event_meta( $post_id ) {
     if ( isset( $_POST['rsm_event_logo_contact_nonce'] ) &&
          wp_verify_nonce( $_POST['rsm_event_logo_contact_nonce'], 'rsm_save_event_logo_contact' ) ) {
 
-        $logo_id = isset( $_POST['rsm_event_logo_id'] ) ? intval( $_POST['rsm_event_logo_id'] ) : 0;
+        $logo_id = isset( $_POST['rsm_event_logo_id'] ) ? rsm_sanitize_attachment_id( wp_unslash( $_POST['rsm_event_logo_id'] ), 'image' ) : 0;
         $contact = isset( $_POST['rsm_event_contact'] ) ? wp_kses_post( $_POST['rsm_event_contact'] ) : '';
 
         update_post_meta( $post_id, '_rsm_event_logo_id', $logo_id );

@@ -21,7 +21,80 @@ function rsm_get_settings_defaults() {
         'rest_api_events'             => 1,
         'rest_api_races'              => 1,
         'rest_api_results'            => 0,
+        'embed_extra_hosts'           => '',
     );
+}
+
+/**
+ * Normalize a newline/comma separated list of hostnames.
+ *
+ * Accepts bare hosts or full URLs, drops schemes, paths, ports and a leading
+ * "*." wildcard (subdomains of every allowed host are permitted anyway), and
+ * discards anything that is not a plausible hostname.
+ *
+ * @param string|array $raw Raw input.
+ * @return string[] Unique, lower-case hostnames.
+ */
+function rsm_parse_embed_host_list( $raw ) {
+    if ( is_array( $raw ) ) {
+        $raw = implode( "\n", $raw );
+    }
+
+    $items = preg_split( '/[\s,]+/', strtolower( (string) $raw ) );
+    $hosts = array();
+
+    foreach ( $items as $item ) {
+        $item = trim( $item );
+        if ( '' === $item ) {
+            continue;
+        }
+
+        if ( false !== strpos( $item, '//' ) ) {
+            $parsed = wp_parse_url( 0 === strpos( $item, '//' ) ? 'https:' . $item : $item );
+            $item   = isset( $parsed['host'] ) ? $parsed['host'] : '';
+        } else {
+            $item = preg_replace( '#[/:?].*$#', '', $item );
+        }
+
+        $item = preg_replace( '/^\*\./', '', $item );
+        $item = trim( $item, '.' );
+
+        // Require at least one dot so a bare TLD such as "com" cannot be added.
+        if ( ! preg_match( '/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}$/', $item ) ) {
+            continue;
+        }
+
+        $hosts[ $item ] = true;
+    }
+
+    return array_keys( $hosts );
+}
+
+/**
+ * Render a textarea listing extra embed hosts (one per line).
+ */
+function rsm_render_embed_hosts_setting_field() {
+    $settings = rsm_get_settings();
+    $value    = implode( "\n", rsm_parse_embed_host_list( $settings['embed_extra_hosts'] ) );
+    ?>
+    <textarea name="rsm_settings[embed_extra_hosts]"
+              id="rsm_settings_embed_extra_hosts"
+              rows="5"
+              class="large-text code"
+              placeholder="maps.example.com"><?php echo esc_textarea( $value ); ?></textarea>
+    <p class="description">
+        <?php esc_html_e( 'One hostname per line, e.g. www.komoot.com. Subdomains are allowed automatically. Only https iframes from these hosts or the built-in list are kept in race map and video embeds.', 'race-series-manager' ); ?>
+    </p>
+    <p class="description">
+        <?php
+        printf(
+            /* translators: %s: comma separated list of hostnames */
+            esc_html__( 'Always allowed: %s', 'race-series-manager' ),
+            '<code>' . esc_html( implode( ', ', rsm_race_get_default_embed_hosts() ) ) . '</code>'
+        );
+        ?>
+    </p>
+    <?php
 }
 
 /**
@@ -103,6 +176,10 @@ function rsm_sanitize_settings( $input ) {
     $output['rest_api_events']  = empty( $input['rest_api_events'] ) ? 0 : 1;
     $output['rest_api_races']   = empty( $input['rest_api_races'] ) ? 0 : 1;
     $output['rest_api_results'] = empty( $input['rest_api_results'] ) ? 0 : 1;
+
+    $output['embed_extra_hosts'] = isset( $input['embed_extra_hosts'] )
+        ? implode( "\n", rsm_parse_embed_host_list( $input['embed_extra_hosts'] ) )
+        : $defaults['embed_extra_hosts'];
 
     return $output;
 }
@@ -393,6 +470,23 @@ function rsm_register_settings() {
             'name'        => 'rest_api_results',
             'description' => esc_html__( 'Allow Results custom post type to appear in the REST API.', 'race-series-manager' ),
         )
+    );
+
+    add_settings_section(
+        'rsm_embed_settings',
+        esc_html__( 'Map & video embeds', 'race-series-manager' ),
+        function() {
+            echo '<p>' . esc_html__( 'Race map and video embed codes may only load iframes from trusted hosts. Embeds from any other site are removed when the race is saved and when the page is shown.', 'race-series-manager' ) . '</p>';
+        },
+        'rsm-settings'
+    );
+
+    add_settings_field(
+        'embed_extra_hosts',
+        esc_html__( 'Additional allowed hosts', 'race-series-manager' ),
+        'rsm_render_embed_hosts_setting_field',
+        'rsm-settings',
+        'rsm_embed_settings'
     );
 }
 add_action( 'admin_init', 'rsm_register_settings' );
@@ -819,52 +913,177 @@ function rsm_handle_data_export() {
 add_action( 'admin_post_rsm_export_data', 'rsm_handle_data_export' );
 
 /**
+ * Sanitize one imported meta value according to its key.
+ *
+ * Imported files come from outside the site, so every value goes through the
+ * same kind of cleaning as the edit screens apply. Values are never
+ * unserialized (that would allow PHP object injection).
+ *
+ * @param string $meta_key Meta key.
+ * @param mixed  $value    Value decoded from JSON.
+ *
+ * @return mixed|null Clean value, or null to skip it.
+ */
+function rsm_sanitize_imported_meta_value( $meta_key, $value ) {
+    if ( is_object( $value ) ) {
+        return null;
+    }
+
+    if ( '_rsm_race_gallery_ids' === $meta_key ) {
+        return rsm_sanitize_gallery_ids( (array) $value );
+    }
+
+    if ( is_array( $value ) || '_rsm_res_table' === $meta_key ) {
+        // The results table is rebuilt from _rsm_res_csv after import.
+        return null;
+    }
+
+    if ( '_rsm_res_csv' === $meta_key ) {
+        return sanitize_textarea_field( (string) $value );
+    }
+
+    $value = (string) $value;
+
+    // Attachment references: keep only if an attachment of the right kind
+    // exists on this site.
+    $attachment_kinds = rsm_get_attachment_meta_kinds();
+    if ( isset( $attachment_kinds[ $meta_key ] ) ) {
+        $id = rsm_sanitize_attachment_id( $value, $attachment_kinds[ $meta_key ] );
+        return $id ? $id : null;
+    }
+
+    if ( in_array( $meta_key, array( '_rsm_race_event_id', '_rsm_res_event_id' ), true ) ) {
+        $id = absint( $value );
+        return ( $id && 'cmt_event' === get_post_type( $id ) ) ? $id : 0;
+    }
+
+    if ( in_array( $meta_key, array( '_rsm_race_plotaroute_embed', '_rsm_race_video_embed' ), true ) ) {
+        return function_exists( 'rsm_race_sanitize_embed_html' ) ? rsm_race_sanitize_embed_html( $value ) : '';
+    }
+
+    if ( '_rsm_race_status' === $meta_key ) {
+        return rsm_sanitize_race_status( $value );
+    }
+
+    if ( in_array( $meta_key, array( '_rsm_race_show_hero', '_rsm_race_show_gpx_map' ), true ) ) {
+        return '1' === $value ? '1' : '0';
+    }
+
+    if ( preg_match( '/_(url|link)$/', $meta_key ) ) {
+        return esc_url_raw( $value );
+    }
+
+    $rich_keys = array(
+        '_rsm_event_announcement',
+        '_rsm_event_rules',
+        '_rsm_event_schedule',
+        '_rsm_event_access',
+        '_rsm_event_travel',
+        '_rsm_event_contact',
+        '_rsm_race_aid_stations',
+    );
+    if ( in_array( $meta_key, $rich_keys, true ) ) {
+        return wp_kses_post( $value );
+    }
+
+    return sanitize_text_field( $value );
+}
+
+/**
+ * Find a post of the same type and slug that already exists, so that
+ * importing the same file twice does not create duplicates.
+ *
+ * @param string $post_type Post type.
+ * @param string $post_name Slug.
+ *
+ * @return int Existing post ID or 0.
+ */
+function rsm_find_existing_import_post( $post_type, $post_name ) {
+    if ( '' === $post_name ) {
+        return 0;
+    }
+
+    $existing = get_posts(
+        array(
+            'post_type'      => $post_type,
+            'name'           => $post_name,
+            'post_status'    => 'any',
+            'posts_per_page' => 1,
+            'fields'         => 'ids',
+            'no_found_rows'  => true,
+        )
+    );
+
+    return $existing ? (int) $existing[0] : 0;
+}
+
+/**
  * Import posts and meta, returning map of old to new IDs.
+ *
+ * Posts whose slug already exists for the same post type are skipped (not
+ * overwritten) and mapped to the existing post, so relations still resolve.
  *
  * @param array  $items     Exported items for a post type.
  * @param string $post_type Target post type.
  * @param array  $event_map Map of old event IDs to new ones for relationship remapping.
+ * @param array  $errors    Collected error messages.
+ * @param int    $skipped   Number of items skipped because they already exist.
  *
  * @return array
  */
-function rsm_import_posts_from_payload( $items, $post_type, $event_map = array(), &$errors = array() ) {
+function rsm_import_posts_from_payload( $items, $post_type, $event_map = array(), &$errors = array(), &$skipped = 0 ) {
     $id_map = array();
 
     if ( empty( $items ) || ! is_array( $items ) ) {
         return $id_map;
     }
 
+    $allowed_statuses = array( 'publish', 'draft', 'pending', 'private', 'future' );
+
     foreach ( $items as $item ) {
         if ( empty( $item['post'] ) || ! is_array( $item['post'] ) ) {
             continue;
         }
 
-        $post_data = wp_parse_args(
-            $item['post'],
-            array(
-                'post_title'     => '',
-                'post_content'   => '',
-                'post_excerpt'   => '',
-                'post_status'    => 'draft',
-                'post_name'      => '',
-                'menu_order'     => 0,
-                'post_date'      => '',
-                'post_date_gmt'  => '',
-                'post_author'    => get_current_user_id(),
-                'comment_status' => 'closed',
-            )
-        );
+        $raw    = $item['post'];
+        $old_id = isset( $raw['ID'] ) ? absint( $raw['ID'] ) : 0;
 
-        $old_id = isset( $post_data['ID'] ) ? absint( $post_data['ID'] ) : 0;
+        $post_name = isset( $raw['post_name'] ) ? sanitize_title( $raw['post_name'] ) : '';
 
-        // Always create new posts on import to avoid collisions with existing IDs.
-        unset( $post_data['ID'] );
-
-        if ( $old_id ) {
-            $post_data['import_id'] = $old_id;
+        $existing_id = rsm_find_existing_import_post( $post_type, $post_name );
+        if ( $existing_id ) {
+            if ( $old_id ) {
+                $id_map[ $old_id ] = $existing_id;
+            }
+            $skipped++;
+            continue;
         }
 
-        $post_data['post_type'] = $post_type;
+        $status = isset( $raw['post_status'] ) ? sanitize_key( $raw['post_status'] ) : 'draft';
+        if ( ! in_array( $status, $allowed_statuses, true ) ) {
+            $status = 'draft';
+        }
+
+        $author = isset( $raw['post_author'] ) ? absint( $raw['post_author'] ) : 0;
+        if ( ! $author || ! get_userdata( $author ) ) {
+            $author = get_current_user_id();
+        }
+
+        // post_content / post_excerpt go through WordPress's own kses filters
+        // in wp_insert_post() for users without the unfiltered_html capability.
+        $post_data = array(
+            'post_type'      => $post_type,
+            'post_title'     => isset( $raw['post_title'] ) ? sanitize_text_field( $raw['post_title'] ) : '',
+            'post_content'   => isset( $raw['post_content'] ) ? (string) $raw['post_content'] : '',
+            'post_excerpt'   => isset( $raw['post_excerpt'] ) ? (string) $raw['post_excerpt'] : '',
+            'post_status'    => $status,
+            'post_name'      => $post_name,
+            'menu_order'     => isset( $raw['menu_order'] ) ? (int) $raw['menu_order'] : 0,
+            'post_date'      => isset( $raw['post_date'] ) ? sanitize_text_field( $raw['post_date'] ) : '',
+            'post_date_gmt'  => isset( $raw['post_date_gmt'] ) ? sanitize_text_field( $raw['post_date_gmt'] ) : '',
+            'post_author'    => $author,
+            'comment_status' => ( isset( $raw['comment_status'] ) && 'open' === $raw['comment_status'] ) ? 'open' : 'closed',
+        );
 
         $new_id = wp_insert_post( wp_slash( $post_data ), true );
 
@@ -877,9 +1096,9 @@ function rsm_import_posts_from_payload( $items, $post_type, $event_map = array()
             $errors[] = sprintf(
                 /* translators: 1: post type label, 2: post title, 3: error message */
                 esc_html__( 'Unable to import %1$s "%2$s": %3$s', 'race-series-manager' ),
-                $label,
-                isset( $post_data['post_title'] ) ? $post_data['post_title'] : '',
-                $new_id->get_error_message()
+                esc_html( $label ),
+                esc_html( $post_data['post_title'] ),
+                esc_html( $new_id->get_error_message() )
             );
             continue;
         }
@@ -888,23 +1107,41 @@ function rsm_import_posts_from_payload( $items, $post_type, $event_map = array()
             $id_map[ $old_id ] = $new_id;
         }
 
-        if ( ! empty( $item['meta'] ) && is_array( $item['meta'] ) ) {
-            foreach ( $item['meta'] as $meta_key => $values ) {
-                delete_post_meta( $new_id, $meta_key );
+        if ( empty( $item['meta'] ) || ! is_array( $item['meta'] ) ) {
+            continue;
+        }
 
-                $values = (array) $values;
+        foreach ( $item['meta'] as $meta_key => $values ) {
+            $meta_key = (string) $meta_key;
 
-                foreach ( $values as $value ) {
-                    // Remap related event IDs for races and results.
-                    if ( in_array( $meta_key, array( '_rsm_race_event_id', '_rsm_res_event_id' ), true ) ) {
-                        $old_event_id = absint( $value );
-                        if ( $old_event_id && isset( $event_map[ $old_event_id ] ) ) {
-                            $value = $event_map[ $old_event_id ];
-                        }
-                    }
+            // Only this plugin's fields and the featured image are imported.
+            if ( 0 !== strpos( $meta_key, '_rsm_' ) && '_thumbnail_id' !== $meta_key ) {
+                continue;
+            }
 
-                    add_post_meta( $new_id, $meta_key, maybe_unserialize( $value ) );
+            // Exports store each key as a list of values; the gallery is a
+            // single value that is itself a list.
+            $values = is_array( $values ) && array_keys( $values ) === range( 0, count( $values ) - 1 ) ? $values : array( $values );
+
+            foreach ( $values as $value ) {
+                if ( in_array( $meta_key, array( '_rsm_race_event_id', '_rsm_res_event_id' ), true ) ) {
+                    $old_event_id = absint( $value );
+                    $value        = ( $old_event_id && isset( $event_map[ $old_event_id ] ) ) ? $event_map[ $old_event_id ] : 0;
                 }
+
+                $clean = rsm_sanitize_imported_meta_value( $meta_key, $value );
+                if ( null === $clean ) {
+                    continue;
+                }
+
+                add_post_meta( $new_id, $meta_key, wp_slash( $clean ) );
+            }
+        }
+
+        if ( 'cmt_result' === $post_type && function_exists( 'rsm_parse_results_csv' ) ) {
+            $table = rsm_parse_results_csv( get_post_meta( $new_id, '_rsm_res_csv', true ) );
+            if ( ! empty( $table['rows'] ) ) {
+                update_post_meta( $new_id, '_rsm_res_table', wp_slash( $table ) );
             }
         }
     }
@@ -944,13 +1181,36 @@ function rsm_handle_data_import() {
             update_option( 'rsm_settings', $sanitized );
         }
 
-        $event_map = rsm_import_posts_from_payload( isset( $data['events'] ) ? $data['events'] : array(), 'cmt_event', array(), $import_errors );
-        rsm_import_posts_from_payload( isset( $data['races'] ) ? $data['races'] : array(), 'cmt_race', $event_map, $import_errors );
-        rsm_import_posts_from_payload( isset( $data['results'] ) ? $data['results'] : array(), 'cmt_result', $event_map, $import_errors );
+        $skipped   = 0;
+        $event_map = rsm_import_posts_from_payload( isset( $data['events'] ) ? $data['events'] : array(), 'cmt_event', array(), $import_errors, $skipped );
+        rsm_import_posts_from_payload( isset( $data['races'] ) ? $data['races'] : array(), 'cmt_race', $event_map, $import_errors, $skipped );
+        rsm_import_posts_from_payload( isset( $data['results'] ) ? $data['results'] : array(), 'cmt_result', $event_map, $import_errors, $skipped );
 
         if ( empty( $import_errors ) ) {
             add_settings_error( 'rsm_settings', 'rsm_data_imported', esc_html__( 'Data imported successfully.', 'race-series-manager' ), 'updated' );
-        } else {
+        }
+
+        if ( $skipped ) {
+            add_settings_error(
+                'rsm_settings',
+                'rsm_data_import_skipped',
+                esc_html(
+                    sprintf(
+                        /* translators: %d: number of skipped items */
+                        _n(
+                            '%d item was skipped because an item with the same slug already exists.',
+                            '%d items were skipped because items with the same slug already exist.',
+                            $skipped,
+                            'race-series-manager'
+                        ),
+                        $skipped
+                    )
+                ),
+                'warning'
+            );
+        }
+
+        if ( ! empty( $import_errors ) ) {
             foreach ( $import_errors as $error ) {
                 add_settings_error( 'rsm_settings', 'rsm_data_import_error', $error, 'error' );
             }
