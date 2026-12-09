@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.02
+- **Version:** 1.04
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -22,6 +22,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - Searchable per-runner results tables imported from CSV, with race/category/gender filters.
 - schema.org `SportsEvent` structured data and "Add to calendar" (.ics and Google Calendar) buttons.
 - Custom admin dashboard, help tabs, and settings pages.
+- Export/import of all Events, Races, Results and settings to another site, as JSON (files fetched from their address) or as a ZIP that carries the images, PDFs and GPX files. Import can update existing items (matched by slug) instead of skipping them.
 - REST API integration for external consumption of race data.
 - Translation-ready with `.po`/`.mo` files in `/languages`.
 - Theme-friendly frontend styles with selectable light/dark/green/autumn/summer themes.

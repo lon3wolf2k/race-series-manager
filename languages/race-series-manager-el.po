@@ -2084,3 +2084,67 @@ msgstr "Μετακίνηση κάτω"
 #: includes/meta-race.php
 msgid "Remove station"
 msgstr "Αφαίρεση σταθμού"
+
+#: includes/data-transfer.php
+msgid "This server cannot create ZIP files (the PHP zip extension is missing). Use the JSON export instead."
+msgstr "Αυτός ο διακομιστής δεν μπορεί να δημιουργήσει αρχεία ZIP (λείπει η επέκταση zip της PHP). Χρησιμοποιήστε την εξαγωγή JSON."
+
+#: includes/data-transfer.php
+msgid "This server cannot read ZIP files (the PHP zip extension is missing). Import the JSON export instead."
+msgstr "Αυτός ο διακομιστής δεν μπορεί να διαβάσει αρχεία ZIP (λείπει η επέκταση zip της PHP). Εισαγάγετε την εξαγωγή JSON."
+
+#: includes/data-transfer.php
+msgid "The ZIP file could not be opened."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου ZIP."
+
+#: includes/data-transfer.php
+msgid "The ZIP file is not an RS Manager export."
+msgstr "Το αρχείο ZIP δεν είναι εξαγωγή του RS Manager."
+
+#: includes/data-transfer.php
+msgid "this file type is not allowed here"
+msgstr "αυτός ο τύπος αρχείου δεν επιτρέπεται εδώ"
+
+#: includes/data-transfer.php
+msgid "not a valid GPX file"
+msgstr "δεν είναι έγκυρο αρχείο GPX"
+
+#: includes/data-transfer.php
+msgid "the file is too large"
+msgstr "το αρχείο είναι πολύ μεγάλο"
+
+#: includes/data-transfer.php
+msgid "the file is not in the export"
+msgstr "το αρχείο δεν περιλαμβάνεται στην εξαγωγή"
+
+#: includes/data-transfer.php
+msgid "File \"%1$s\" was not imported: %2$s"
+msgstr "Το αρχείο «%1$s» δεν εισήχθη: %2$s"
+
+#: includes/settings.php
+msgid "Upload failed. Please choose a JSON or ZIP file to import."
+msgstr "Η μεταφόρτωση απέτυχε. Επιλέξτε ένα αρχείο JSON ή ZIP για εισαγωγή."
+
+#: includes/settings.php
+msgid "Created: %1$d. Updated: %2$d. Skipped: %3$d."
+msgstr "Δημιουργήθηκαν: %1$d. Ενημερώθηκαν: %2$d. Παραλείφθηκαν: %3$d."
+
+#: includes/settings.php
+msgid "Files: %1$d added to the Media Library, %2$d already there, %3$d failed."
+msgstr "Αρχεία: %1$d προστέθηκαν στη Βιβλιοθήκη πολυμέσων, %2$d υπήρχαν ήδη, %3$d απέτυχαν."
+
+#: includes/settings.php
+msgid "Tick \"Update existing items\" to overwrite them."
+msgstr "Επιλέξτε «Ενημέρωση υπαρχόντων στοιχείων» για να αντικατασταθούν."
+
+#: includes/settings.php
+msgid "Images, PDFs and GPX files are listed by their address and downloaded into the Media Library on import. Choose the ZIP export to carry the files inside the export, for example when the old site will not be reachable."
+msgstr "Οι εικόνες, τα PDF και τα αρχεία GPX καταγράφονται με τη διεύθυνσή τους και κατεβαίνουν στη Βιβλιοθήκη πολυμέσων κατά την εισαγωγή. Επιλέξτε την εξαγωγή ZIP για να περιέχει η εξαγωγή τα ίδια τα αρχεία, π.χ. όταν το παλιό site δεν θα είναι διαθέσιμο."
+
+#: includes/settings.php, includes/admin-menu.php
+msgid "Export with files (ZIP)"
+msgstr "Εξαγωγή με αρχεία (ZIP)"
+
+#: includes/settings.php, includes/admin-menu.php
+msgid "Update existing items (matched by slug) instead of skipping them"
+msgstr "Ενημέρωση υπαρχόντων στοιχείων (με βάση το slug) αντί για παράλειψη"
