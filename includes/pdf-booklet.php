@@ -311,7 +311,6 @@ function rsm_build_race_booklet_html( $race_id ) {
     // Event-level data.
     $event_logo_src   = '';
     $event_schedule   = '';
-    $event_access     = '';
     $event_contact    = '';
 
     if ( $event_id ) {
@@ -321,7 +320,6 @@ function rsm_build_race_booklet_html( $race_id ) {
         }
 
         $event_schedule = get_post_meta( $event_id, '_rsm_event_schedule', true );
-        $event_access   = get_post_meta( $event_id, '_rsm_event_access', true );
         $event_contact  = get_post_meta( $event_id, '_rsm_event_contact', true );
     }
 
@@ -588,13 +586,6 @@ function rsm_build_race_booklet_html( $race_id ) {
         <h2><?php esc_html_e( 'Race schedule', 'race-series-manager' ); ?></h2>
         <div class="rsm-section-text">
             <?php echo wp_kses_post( wpautop( $event_schedule ) ); ?>
-        </div>
-    <?php endif; ?>
-
-    <?php if ( ! empty( $event_access ) ) : ?>
-        <h2><?php esc_html_e( 'Race access', 'race-series-manager' ); ?></h2>
-        <div class="rsm-section-text">
-            <?php echo wp_kses_post( wpautop( $event_access ) ); ?>
         </div>
     <?php endif; ?>
 
