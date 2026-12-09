@@ -290,6 +290,11 @@ function rsm_race_gpx_profile_static( $race_id ) {
     $total  = $total > 0 ? $total : 1;
     $eles   = array_column( $with_ele, 'ele' );
     $min    = min( $eles );
+    // GPS heights a few metres below sea level on coastal routes are noise:
+    // start the axis at 0 m instead of showing e.g. "-1 m".
+    if ( $min < 0 && $min > -10 ) {
+        $min = 0;
+    }
     $max    = max( $eles );
     if ( $max - $min < 10 ) {
         $max = $min + 10;
@@ -299,7 +304,7 @@ function rsm_race_gpx_profile_static( $race_id ) {
         return $pad_l + ( $d / $total ) * ( $w - $pad_l - $pad_r );
     };
     $y = function ( $e ) use ( $pad_t, $pad_b, $h, $min, $max ) {
-        return $pad_t + ( 1 - ( $e - $min ) / ( $max - $min ) ) * ( $h - $pad_t - $pad_b );
+        return $pad_t + ( 1 - ( max( $e, $min ) - $min ) / ( $max - $min ) ) * ( $h - $pad_t - $pad_b );
     };
 
     $step    = max( 1, (int) floor( count( $with_ele ) / 600 ) );
