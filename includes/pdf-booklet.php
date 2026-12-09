@@ -329,10 +329,11 @@ function rsm_build_race_booklet_html( $race_id ) {
     $static_map_src = rsm_race_get_pdf_image_src_from_attachment( $static_map_id );
     $elev_chart_src = rsm_race_get_pdf_image_src_from_attachment( $elev_chart_id );
 
-    // When the race shows the elevation profile drawn from its GPX file, the
-    // booklet uses that profile instead of the uploaded image.
+    // When the race has a GPX file with elevation data, the booklet always
+    // uses the profile drawn from it instead of the uploaded image, whatever
+    // the race page checkbox says.
     $gpx_profile = array();
-    if ( function_exists( 'rsm_race_gpx_profile_static' ) && rsm_get_race_gpx_attachment_url( $race_id ) && rsm_race_gpx_profile_enabled( $race_id ) ) {
+    if ( function_exists( 'rsm_race_gpx_profile_static' ) ) {
         $gpx_profile = rsm_race_gpx_profile_static( $race_id );
     }
     if ( $gpx_profile ) {
