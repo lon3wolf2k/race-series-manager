@@ -574,11 +574,16 @@ function rsm_get_dompdf_status_data() {
 
     if ( $autoload_exists && $autoload_readable && ! $dompdf_loaded ) {
         require_once $autoload_path;
-        $dompdf_loaded      = class_exists( '\\Dompdf\\Dompdf', false );
+        // The bundled autoloader loads classes on demand, so let it autoload here.
+        $dompdf_loaded      = class_exists( '\\Dompdf\\Dompdf' );
         $loaded_from_bundle = $dompdf_loaded;
     }
 
     $version = defined( 'DOMPDF_VERSION' ) ? DOMPDF_VERSION : '';
+    $version_file = RSM_PLUGIN_DIR . 'lib/dompdf/vendor/dompdf/dompdf/VERSION';
+    if ( ! $version && $dompdf_loaded && is_readable( $version_file ) ) {
+        $version = trim( (string) file_get_contents( $version_file ) );
+    }
 
     if ( ! $autoload_exists ) {
         $message = sprintf(
@@ -613,46 +618,61 @@ function rsm_get_dompdf_status_data() {
 }
 
 /**
+ * Small coloured status label used on the admin screens.
+ *
+ * @param bool   $ok       Whether the check passed.
+ * @param string $yes_text Label when it passed.
+ * @param string $no_text  Label when it failed.
+ * @return string Escaped HTML.
+ */
+function rsm_admin_status_pill( $ok, $yes_text, $no_text ) {
+    return sprintf(
+        '<span class="rsm-pill %1$s"><span class="dashicons %2$s" aria-hidden="true"></span>%3$s</span>',
+        $ok ? 'rsm-pill--ok' : 'rsm-pill--error',
+        $ok ? 'dashicons-yes-alt' : 'dashicons-warning',
+        esc_html( $ok ? $yes_text : $no_text )
+    );
+}
+
+/**
  * Render a diagnostics panel highlighting Dompdf availability.
  */
 function rsm_render_dompdf_status_panel() {
     $status = rsm_get_dompdf_status_data();
+
+    $loaded_text = __( 'Loaded', 'race-series-manager' );
+    if ( $status['version'] ) {
+        $loaded_text .= ' (' . $status['version'] . ')';
+    }
     ?>
     <div class="rsm-diagnostics">
-        <h2><?php esc_html_e( 'PDF Generator Status', 'race-series-manager' ); ?></h2>
-        <p><?php esc_html_e( 'Use this quick check to confirm the bundled Dompdf library is installed and readable for race booklets.', 'race-series-manager' ); ?></p>
-        <table class="widefat striped">
-            <tbody>
-                <tr>
-                    <th scope="row"><?php esc_html_e( 'Autoload file', 'race-series-manager' ); ?></th>
-                    <td><?php echo $status['autoload_exists'] ? esc_html__( 'Found', 'race-series-manager' ) : esc_html__( 'Missing', 'race-series-manager' ); ?> (<?php echo esc_html( $status['autoload_relative'] ); ?>)</td>
-                </tr>
-                <tr>
-                    <th scope="row"><?php esc_html_e( 'Readable', 'race-series-manager' ); ?></th>
-                    <td><?php echo $status['autoload_readable'] ? esc_html__( 'Yes', 'race-series-manager' ) : esc_html__( 'No', 'race-series-manager' ); ?></td>
-                </tr>
-                <tr>
-                    <th scope="row"><?php esc_html_e( 'Dompdf classes loaded', 'race-series-manager' ); ?></th>
-                    <td>
-                        <?php
-                        if ( $status['dompdf_loaded'] ) {
-                            echo esc_html__( 'Loaded', 'race-series-manager' );
-                            if ( $status['version'] ) {
-                                echo ' (' . esc_html( $status['version'] ) . ')';
-                            }
-
-                            if ( $status['loaded_from_bundle'] ) {
-                                echo ' — ' . esc_html__( 'Loaded from bundled library', 'race-series-manager' );
-                            }
-                        } else {
-                            esc_html_e( 'Unavailable', 'race-series-manager' );
-                        }
-                        ?>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <p><?php echo esc_html( $status['message'] ); ?></p>
+        <div class="rsm-card__header">
+            <span class="rsm-card__kicker"><?php esc_html_e( 'PDF generator', 'race-series-manager' ); ?></span>
+            <h2><?php esc_html_e( 'PDF Generator Status', 'race-series-manager' ); ?></h2>
+        </div>
+        <p class="rsm-card__desc"><?php esc_html_e( 'Use this quick check to confirm the bundled Dompdf library is installed and readable for race booklets.', 'race-series-manager' ); ?></p>
+        <ul class="rsm-status-list">
+            <li>
+                <span><?php esc_html_e( 'Autoload file', 'race-series-manager' ); ?> <code><?php echo esc_html( $status['autoload_relative'] ); ?></code></span>
+                <?php echo rsm_admin_status_pill( $status['autoload_exists'], __( 'Found', 'race-series-manager' ), __( 'Missing', 'race-series-manager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+            </li>
+            <li>
+                <span><?php esc_html_e( 'Readable', 'race-series-manager' ); ?></span>
+                <?php echo rsm_admin_status_pill( $status['autoload_readable'], __( 'Yes', 'race-series-manager' ), __( 'No', 'race-series-manager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            </li>
+            <li>
+                <span><?php esc_html_e( 'Dompdf classes loaded', 'race-series-manager' ); ?></span>
+                <?php echo rsm_admin_status_pill( $status['dompdf_loaded'], $loaded_text, __( 'Unavailable', 'race-series-manager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            </li>
+        </ul>
+        <p class="rsm-note">
+            <?php
+            echo esc_html( $status['message'] );
+            if ( $status['dompdf_loaded'] && $status['loaded_from_bundle'] ) {
+                echo ' ' . esc_html__( 'Loaded from bundled library', 'race-series-manager' );
+            }
+            ?>
+        </p>
     </div>
     <?php
 }
@@ -673,23 +693,58 @@ function rsm_register_settings_submenu() {
 add_action( 'admin_menu', 'rsm_register_settings_submenu', 30 );
 
 /**
- * Enqueue admin-only styles for the settings screen layout.
+ * Enqueue admin-only styles and scripts for the settings screen.
  *
  * @param string $hook Current admin page hook suffix.
  */
 function rsm_enqueue_settings_admin_assets( $hook ) {
-    if ( 'rs_manager_page_rsm-settings' !== $hook ) {
+    // The hook suffix is built from the (translatable) menu title, so compare
+    // against WordPress' own page hook name instead of a hard-coded string.
+    if ( get_plugin_page_hookname( 'rsm-settings', 'rsm-manager' ) !== $hook && 'rs_manager_page_rsm-settings' !== $hook ) {
         return;
     }
 
     wp_enqueue_style(
         'rsm-admin-settings',
         RSM_PLUGIN_URL . 'assets/css/rsm-admin-settings.css',
-        array(),
+        array( 'dashicons' ),
         RSM_PLUGIN_VERSION
+    );
+
+    wp_enqueue_script(
+        'rsm-admin-dashboard',
+        RSM_PLUGIN_URL . 'assets/js/rsm-admin-dashboard.js',
+        array(),
+        RSM_PLUGIN_VERSION,
+        true
     );
 }
 add_action( 'admin_enqueue_scripts', 'rsm_enqueue_settings_admin_assets' );
+
+/**
+ * Tabs of the settings screen and the settings sections each one holds.
+ *
+ * @return array
+ */
+function rsm_get_settings_tabs() {
+    return array(
+        'display'      => array(
+            'label'    => __( 'Display', 'race-series-manager' ),
+            'icon'     => 'admin-appearance',
+            'sections' => array( 'rsm_overview_settings', 'rsm_showcase_settings', 'rsm_display_settings' ),
+        ),
+        'integrations' => array(
+            'label'    => __( 'REST API & embeds', 'race-series-manager' ),
+            'icon'     => 'rest-api',
+            'sections' => array( 'rsm_rest_api_settings', 'rsm_embed_settings' ),
+        ),
+        'tools'        => array(
+            'label'    => __( 'Backup & tools', 'race-series-manager' ),
+            'icon'     => 'admin-tools',
+            'sections' => array(),
+        ),
+    );
+}
 
 /**
  * Render the settings page.
@@ -698,46 +753,121 @@ function rsm_render_settings_page() {
     if ( ! current_user_can( 'manage_options' ) ) {
         return;
     }
+
+    global $wp_settings_sections;
+
+    $tabs     = rsm_get_settings_tabs();
+    $sections = isset( $wp_settings_sections['rsm-settings'] ) ? (array) $wp_settings_sections['rsm-settings'] : array();
+
+    // Sections added later (or by other code) that no tab claims go to the first tab.
+    $claimed = array();
+    foreach ( $tabs as $tab ) {
+        $claimed = array_merge( $claimed, $tab['sections'] );
+    }
+    $first_tab = key( $tabs );
+    foreach ( array_keys( $sections ) as $section_id ) {
+        if ( ! in_array( $section_id, $claimed, true ) ) {
+            $tabs[ $first_tab ]['sections'][] = $section_id;
+        }
+    }
     ?>
-    <div class="wrap rsm-settings-wrap">
-        <h1><?php esc_html_e( 'RS Manager Settings', 'race-series-manager' ); ?></h1>
-        <?php settings_errors( 'rsm_settings' ); ?>
-        <div class="rsm-settings-grid">
-            <div class="rsm-settings-main">
-                <form action="options.php" method="post" class="rsm-settings-card">
-                    <h2 class="title"><?php esc_html_e( 'General options', 'race-series-manager' ); ?></h2>
-                    <?php
-                    settings_fields( 'rsm_settings' );
-                    do_settings_sections( 'rsm-settings' );
-                    submit_button();
-                    ?>
-                </form>
+    <div class="wrap rsm-admin rsm-settings-wrap" data-rsm-tabs="settings">
+        <header class="rsm-page-header">
+            <div class="rsm-page-header__brand">
+                <span class="rsm-page-header__icon dashicons dashicons-admin-generic" aria-hidden="true"></span>
+                <div class="rsm-page-header__text">
+                    <h1>
+                        <?php esc_html_e( 'RS Manager Settings', 'race-series-manager' ); ?>
+                        <span class="rsm-version-badge"><?php
+                            /* translators: %s: plugin version number */
+                            echo esc_html( sprintf( __( 'Version %s', 'race-series-manager' ), RSM_PLUGIN_VERSION ) );
+                        ?></span>
+                    </h1>
+                    <p class="rsm-page-header__desc"><?php esc_html_e( 'Choose how events and races look on the site, what the REST API shares, and back up your data.', 'race-series-manager' ); ?></p>
+                </div>
             </div>
-            <div class="rsm-settings-actions">
-                <div class="rsm-settings-card">
-                    <h2 class="title"><?php esc_html_e( 'Export / Import settings', 'race-series-manager' ); ?></h2>
-                    <p><?php esc_html_e( 'Back up your RS Manager settings or import them from another site.', 'race-series-manager' ); ?></p>
-                    <div class="rsm-export-import">
-                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+            <div class="rsm-page-header__actions">
+                <a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=rsm-manager' ) ); ?>"><span class="dashicons dashicons-arrow-left-alt" aria-hidden="true"></span><?php esc_html_e( 'Dashboard', 'race-series-manager' ); ?></a>
+            </div>
+        </header>
+        <hr class="wp-header-end" />
+        <?php settings_errors( 'rsm_settings' ); ?>
+
+        <div class="rsm-tabs" role="tablist" aria-label="<?php esc_attr_e( 'RS Manager Settings', 'race-series-manager' ); ?>">
+            <?php foreach ( $tabs as $tab_id => $tab ) : ?>
+                <button type="button" class="rsm-tab" role="tab" id="rsm-tab-btn-<?php echo esc_attr( $tab_id ); ?>" aria-controls="rsm-tab-<?php echo esc_attr( $tab_id ); ?>" data-rsm-tab="<?php echo esc_attr( $tab_id ); ?>"><span class="dashicons dashicons-<?php echo esc_attr( $tab['icon'] ); ?>" aria-hidden="true"></span><?php echo esc_html( $tab['label'] ); ?></button>
+            <?php endforeach; ?>
+        </div>
+
+        <form action="options.php" method="post" class="rsm-settings-form">
+            <?php settings_fields( 'rsm_settings' ); ?>
+
+            <?php foreach ( $tabs as $tab_id => $tab ) : ?>
+                <?php if ( empty( $tab['sections'] ) ) { continue; } ?>
+                <section id="rsm-tab-<?php echo esc_attr( $tab_id ); ?>" class="rsm-tab-panel" role="tabpanel" aria-labelledby="rsm-tab-btn-<?php echo esc_attr( $tab_id ); ?>">
+                    <?php foreach ( $tab['sections'] as $section_id ) : ?>
+                        <?php
+                        if ( ! isset( $sections[ $section_id ] ) ) {
+                            continue;
+                        }
+                        $section = $sections[ $section_id ];
+                        ?>
+                        <div class="rsm-card rsm-settings-section" id="<?php echo esc_attr( $section_id ); ?>">
+                            <div class="rsm-card__header">
+                                <?php if ( ! empty( $section['title'] ) ) : ?>
+                                    <h2><?php echo wp_kses_post( $section['title'] ); // Titles are escaped when registered, as in do_settings_sections(). ?></h2>
+                                <?php endif; ?>
+                                <?php if ( ! empty( $section['callback'] ) && is_callable( $section['callback'] ) ) : ?>
+                                    <div class="rsm-card__desc"><?php call_user_func( $section['callback'], $section ); ?></div>
+                                <?php endif; ?>
+                            </div>
+                            <table class="form-table" role="presentation">
+                                <?php do_settings_fields( 'rsm-settings', $section_id ); ?>
+                            </table>
+                        </div>
+                    <?php endforeach; ?>
+                </section>
+            <?php endforeach; ?>
+
+            <div class="rsm-savebar">
+                <?php submit_button( null, 'primary', 'submit', false ); ?>
+                <span class="rsm-savebar__hint"><?php esc_html_e( 'Saves the options on every tab.', 'race-series-manager' ); ?></span>
+            </div>
+        </form>
+
+        <section id="rsm-tab-tools" class="rsm-tab-panel" role="tabpanel" aria-labelledby="rsm-tab-btn-tools">
+            <div class="rsm-grid">
+                <div class="rsm-card">
+                    <div class="rsm-card__header">
+                        <span class="rsm-card__kicker"><?php esc_html_e( 'Configuration', 'race-series-manager' ); ?></span>
+                        <h2><?php esc_html_e( 'Export / Import settings', 'race-series-manager' ); ?></h2>
+                    </div>
+                    <p class="rsm-card__desc"><?php esc_html_e( 'Back up your RS Manager settings or import them from another site.', 'race-series-manager' ); ?></p>
+                    <div class="rsm-tool">
+                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="rsm-tool__actions">
                             <?php wp_nonce_field( 'rsm_export_settings' ); ?>
                             <input type="hidden" name="action" value="rsm_export_settings" />
                             <?php submit_button( esc_html__( 'Export settings', 'race-series-manager' ), 'secondary', 'submit', false ); ?>
                         </form>
-                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
+                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" class="rsm-tool__form">
                             <?php wp_nonce_field( 'rsm_import_settings' ); ?>
                             <input type="hidden" name="action" value="rsm_import_settings" />
-                            <label for="rsm_settings_import" class="screen-reader-text"><?php esc_html_e( 'Import settings file', 'race-series-manager' ); ?></label>
-                            <input type="file" name="rsm_settings_import" id="rsm_settings_import" accept="application/json" />
+                            <label for="rsm_settings_import" class="rsm-tool__label"><?php esc_html_e( 'Import settings file', 'race-series-manager' ); ?></label>
+                            <input type="file" name="rsm_settings_import" id="rsm_settings_import" class="rsm-file" accept="application/json" />
                             <?php submit_button( esc_html__( 'Import settings', 'race-series-manager' ), 'secondary', 'submit', false ); ?>
                         </form>
                     </div>
                 </div>
-                <div class="rsm-settings-card">
-                    <h2 class="title"><?php esc_html_e( 'Export / Import content', 'race-series-manager' ); ?></h2>
-                    <p><?php esc_html_e( 'Download all Events, Races, Results, and settings as a single JSON file or import them from another site.', 'race-series-manager' ); ?></p>
+
+                <div class="rsm-card">
+                    <div class="rsm-card__header">
+                        <span class="rsm-card__kicker"><?php esc_html_e( 'Content', 'race-series-manager' ); ?></span>
+                        <h2><?php esc_html_e( 'Export / Import content', 'race-series-manager' ); ?></h2>
+                    </div>
+                    <p class="rsm-card__desc"><?php esc_html_e( 'Download all Events, Races, Results, and settings as a single JSON file or import them from another site.', 'race-series-manager' ); ?></p>
                     <p class="description"><?php esc_html_e( 'Images, PDFs and GPX files are listed by their address and downloaded into the Media Library on import. Choose the ZIP export to carry the files inside the export, for example when the old site will not be reachable.', 'race-series-manager' ); ?></p>
-                    <div class="rsm-export-import">
-                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+                    <div class="rsm-tool">
+                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="rsm-tool__actions">
                             <?php wp_nonce_field( 'rsm_export_data' ); ?>
                             <input type="hidden" name="action" value="rsm_export_data" />
                             <?php submit_button( esc_html__( 'Export all data', 'race-series-manager' ), 'primary', 'submit', false ); ?>
@@ -745,12 +875,12 @@ function rsm_render_settings_page() {
                                 <?php submit_button( esc_html__( 'Export with files (ZIP)', 'race-series-manager' ), 'secondary', 'rsm_export_zip', false ); ?>
                             <?php endif; ?>
                         </form>
-                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
+                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" class="rsm-tool__form">
                             <?php wp_nonce_field( 'rsm_import_data' ); ?>
                             <input type="hidden" name="action" value="rsm_import_data" />
-                            <label for="rsm_data_import" class="screen-reader-text"><?php esc_html_e( 'Import RS Manager export', 'race-series-manager' ); ?></label>
-                            <input type="file" name="rsm_data_import" id="rsm_data_import" accept=".json,.zip,application/json,application/zip" />
-                            <label for="rsm_data_import_update" style="display:block;margin:6px 0;">
+                            <label for="rsm_data_import" class="rsm-tool__label"><?php esc_html_e( 'Import RS Manager export', 'race-series-manager' ); ?></label>
+                            <input type="file" name="rsm_data_import" id="rsm_data_import" class="rsm-file" accept=".json,.zip,application/json,application/zip" />
+                            <label for="rsm_data_import_update" class="rsm-checkbox">
                                 <input type="checkbox" name="rsm_import_update" id="rsm_data_import_update" value="1" />
                                 <?php esc_html_e( 'Update existing items (matched by slug) instead of skipping them', 'race-series-manager' ); ?>
                             </label>
@@ -758,11 +888,12 @@ function rsm_render_settings_page() {
                         </form>
                     </div>
                 </div>
-                <div class="rsm-settings-card">
+
+                <div class="rsm-card">
                     <?php rsm_render_dompdf_status_panel(); ?>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
     <?php
 }

@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: race-series-manager\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-05 04:48+0000\n"
-"PO-Revision-Date: 2026-12-08 23:56+0000\n"
+"PO-Revision-Date: 2026-12-09 02:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: Greek\n"
 "Language: el\n"
@@ -2164,3 +2164,30 @@ msgstr "Ενημέρωση υπαρχόντων στοιχείων (με βάσ�
 #: includes/meta-race.php
 msgid "Show this image on the race page"
 msgstr "Εμφάνιση αυτής της εικόνας στη σελίδα του αγώνα"
+
+msgid "Ready"
+msgstr "Έτοιμο"
+
+msgid "Needs attention"
+msgstr "Θέλει έλεγχο"
+
+msgid "Display"
+msgstr "Εμφάνιση"
+
+msgid "REST API & embeds"
+msgstr "REST API & ενσωματώσεις"
+
+msgid "Backup & tools"
+msgstr "Αντίγραφα & εργαλεία"
+
+msgid "Choose how events and races look on the site, what the REST API shares, and back up your data."
+msgstr "Επιλέξτε πώς εμφανίζονται οι εκδηλώσεις και οι αγώνες στον ιστότοπο, τι δίνει το REST API, και κρατήστε αντίγραφα των δεδομένων σας."
+
+msgid "Saves the options on every tab."
+msgstr "Αποθηκεύει τις επιλογές όλων των καρτελών."
+
+#. translators: %s: number of draft or pending posts
+msgid "%s draft"
+msgid_plural "%s drafts"
+msgstr[0] "%s πρόχειρο"
+msgstr[1] "%s πρόχειρα"
