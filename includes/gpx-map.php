@@ -100,12 +100,27 @@ function rsm_render_race_gpx_map( $race_id ) {
             'maxAltitude' => __( 'Max altitude', 'race-series-manager' ),
             'error'       => __( 'The route map could not be loaded.', 'race-series-manager' ),
             'profile'     => __( 'Elevation profile', 'race-series-manager' ),
+            'station'     => __( 'Station', 'race-series-manager' ),
         )
     );
 
+    // Aid stations with a KM, for markers on the map and the profile.
+    $stations = array();
+    if ( function_exists( 'rsm_parse_aid_stations' ) ) {
+        foreach ( rsm_parse_aid_stations( (string) get_post_meta( $race_id, '_rsm_race_aid_stations', true ) ) as $row ) {
+            $km = rsm_gpx_parse_km( $row['km'] );
+            if ( null !== $km && $km > 0 ) {
+                $stations[] = array(
+                    'name' => $row['station'],
+                    'km'   => $km,
+                );
+            }
+        }
+    }
+
     ob_start();
     ?>
-    <div class="rsm-gpx<?php echo $show_map ? '' : ' rsm-gpx--no-map'; ?>" data-gpx-url="<?php echo esc_url( $gpx_url ); ?>">
+    <div class="rsm-gpx<?php echo $show_map ? '' : ' rsm-gpx--no-map'; ?>" data-gpx-url="<?php echo esc_url( $gpx_url ); ?>" data-stations="<?php echo esc_attr( wp_json_encode( $stations ) ); ?>">
         <?php if ( $show_map ) : ?>
             <div class="rsm-gpx__map" role="region" aria-label="<?php esc_attr_e( 'Interactive route map', 'race-series-manager' ); ?>"></div>
         <?php endif; ?>
@@ -424,7 +439,7 @@ function rsm_gpx_parse_km( $value ) {
  */
 function rsm_gpx_station_marker_svg( $x, $y ) {
     return sprintf(
-        '<path d="M%1$.1f %2$.1f L%3$.1f %4$.1f L%5$.1f %4$.1f Z" fill="#f05a24"/>',
+        '<path d="M%1$.1f %2$.1f L%3$.1f %4$.1f L%5$.1f %4$.1f Z" fill="#1f2937"/>',
         $x,
         $y,
         $x - 7,

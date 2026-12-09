@@ -86,13 +86,37 @@
         return el;
     }
 
-    function drawProfile(container, points, onHover) {
+    // Aid stations ({name, km}) placed on the track: adds the matching point.
+    function placeStations(stations, points) {
+        var total = points[points.length - 1].dist;
+        var placed = [];
+        (stations || []).forEach(function (s) {
+            var d = s.km * 1000;
+            if (!(d > 0) || d > total * 1.02) {
+                return;
+            }
+            d = Math.min(d, total);
+            var lo = 0, hi = points.length - 1;
+            while (lo < hi) {
+                var mid = (lo + hi) >> 1;
+                if (points[mid].dist < d) { lo = mid + 1; } else { hi = mid; }
+            }
+            placed.push({ name: s.name, km: s.km, dist: d, point: points[lo] });
+        });
+        return placed;
+    }
+
+    function stationLabel(s) {
+        return (s.name ? s.name + ' · ' : '') + formatKm(s.km * 1000);
+    }
+
+    function drawProfile(container, points, stations, onHover) {
         var withEle = points.filter(function (p) { return p.ele !== null; });
         if (withEle.length < 2) {
             return;
         }
 
-        var W = 800, H = 180, padL = 44, padB = 22, padT = 10, padR = 10;
+        var W = 800, H = 190, padL = 44, padB = 22, padT = 22, padR = 10;
         var total = withEle[withEle.length - 1].dist || 1;
         var min = Infinity, max = -Infinity;
         withEle.forEach(function (p) {
@@ -128,6 +152,28 @@
         });
         svg.appendChild(svgEl('path', { d: area, class: 'rsm-gpx__profile-area' }));
         svg.appendChild(svgEl('path', { d: line, class: 'rsm-gpx__profile-line', fill: 'none' }));
+
+        (stations || []).forEach(function (s) {
+            var e = s.point.ele;
+            if (e === null) {
+                // Use the nearest point that has a height.
+                var near = withEle[0];
+                withEle.forEach(function (p) {
+                    if (Math.abs(p.dist - s.dist) < Math.abs(near.dist - s.dist)) { near = p; }
+                });
+                e = near.ele;
+            }
+            var sx = x(s.dist), sy = y(e);
+            var mark = svgEl('path', {
+                d: 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' L' + (sx - 7).toFixed(1) + ' ' + (sy - 14).toFixed(1) +
+                    ' L' + (sx + 7).toFixed(1) + ' ' + (sy - 14).toFixed(1) + ' Z',
+                class: 'rsm-gpx__station-mark'
+            });
+            var title = svgEl('title', {});
+            title.textContent = stationLabel(s);
+            mark.appendChild(title);
+            svg.appendChild(mark);
+        });
 
         [min, max].forEach(function (e) {
             var t = svgEl('text', { x: padL - 6, y: y(e) + 4, 'text-anchor': 'end', class: 'rsm-gpx__profile-label' });
@@ -213,6 +259,24 @@
                     return;
                 }
 
+                var stations = [];
+                try {
+                    stations = placeStations(JSON.parse(wrapper.getAttribute('data-stations') || '[]'), points);
+                } catch (e) {
+                    stations = [];
+                }
+
+                if (stations.length) {
+                    var legend = document.createElement('p');
+                    legend.className = 'rsm-gpx__legend';
+                    var icon = document.createElement('span');
+                    icon.className = 'rsm-gpx__legend-icon';
+                    icon.setAttribute('aria-hidden', 'true');
+                    legend.appendChild(icon);
+                    legend.appendChild(document.createTextNode(i18n.station || 'Station'));
+                    wrapper.appendChild(legend);
+                }
+
                 var map = null;
                 var hoverMarker = null;
 
@@ -230,6 +294,13 @@
                         .bindTooltip(i18n.finish || 'Finish').addTo(map);
 
                     hoverMarker = L.circleMarker(latlngs[0], { radius: 6, className: 'rsm-gpx__hover' });
+
+                    stations.forEach(function (s) {
+                        L.marker([s.point.lat, s.point.lon], {
+                            icon: L.divIcon({ className: 'rsm-gpx__station', iconSize: [16, 14], iconAnchor: [8, 14] }),
+                            keyboard: false
+                        }).bindTooltip(stationLabel(s), { direction: 'top', offset: [0, -14] }).addTo(map);
+                    });
                 }
 
                 var maxEle = null;
@@ -248,7 +319,7 @@
                     return;
                 }
 
-                drawProfile(profileEl, points, function (p) {
+                drawProfile(profileEl, points, stations, function (p) {
                     if (!map) {
                         return;
                     }
