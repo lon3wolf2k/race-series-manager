@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.01
+- **Version:** 1.02
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -43,6 +43,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - **Results:** Add results (`cmt_result`) and display them via shortcodes or the built-in results layout.
 - **Shortcodes & Widgets:** Use the provided shortcodes and widgets to place showcases, banners, and countdowns anywhere on your site.
 - **Results tables:** On a result record, paste or load the CSV from your timing system (first row = column names). Visitors open it from the event results page, or place it anywhere with `[rsm_results_table id="123"]`.
+- **Aid stations & cut-offs:** In the race details, add one row per station (Station, KM, D+, D-, Cut-off), all typed by hand; add, remove and reorder rows. They show as a printable table on the race page and in the PDF booklet. Nothing is taken from the GPX file.
 - **Route map:** Upload the race GPX file under *Race media* and tick "Show an interactive map…".
 - **PDF Booklet:** Generate printable race booklets from the admin area; bundled Dompdf is used if no system version is available.
 - **Themes:** Choose a frontend theme (light, dark, green, autumn, summer) under **RS Manager > Settings** to match your site style.
