@@ -1,46 +1,478 @@
-.rsm-settings-wrap .rsm-settings-grid {
+/*
+ * RS Manager admin: shared look for the Dashboard and Settings screens.
+ * Stays close to wp-admin (system font, admin colour scheme, native buttons)
+ * with cards, clear headings and tabs.
+ */
+
+.rsm-admin {
+    --rsm-accent: var(--wp-admin-theme-color, #2271b1);
+    --rsm-accent-dark: var(--wp-admin-theme-color-darker-10, #135e96);
+    --rsm-accent-soft: #f0f6fc;
+    --rsm-text: #1d2327;
+    --rsm-muted: #646970;
+    --rsm-border: #dcdcde;
+    --rsm-border-soft: #f0f0f1;
+    --rsm-surface: #fff;
+    --rsm-radius: 8px;
+    --rsm-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.04);
+    --rsm-ok: #00a32a;
+    --rsm-ok-soft: #edfaef;
+    --rsm-error: #d63638;
+    --rsm-error-soft: #fcf0f1;
+    --rsm-warning: #dba617;
+    --rsm-warning-soft: #fcf9e8;
+    max-width: 1200px;
+    color: var(--rsm-text);
+}
+
+.rsm-admin .button .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    margin: 0 4px 0 -2px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+}
+
+/* ---------- Page header ---------- */
+
+.rsm-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 12px 0 20px;
+}
+
+.rsm-page-header__brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.rsm-page-header__icon.dashicons {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+    line-height: 48px;
+    text-align: center;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--rsm-accent) 0%, #1d2327 140%);
+    box-shadow: var(--rsm-shadow);
+}
+
+.rsm-admin .rsm-page-header h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.rsm-page-header__desc {
+    margin: 4px 0 0;
+    color: var(--rsm-muted);
+    font-size: 14px;
+}
+
+.rsm-page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rsm-version-badge {
+    display: inline-block;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--rsm-accent-soft);
+    border: 1px solid #c5d9ed;
+    color: var(--rsm-accent-dark);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 22px;
+    white-space: nowrap;
+}
+
+/* ---------- Tabs ---------- */
+
+.rsm-tabs {
+    display: none;
+    gap: 4px;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--rsm-border);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.rsm-tabs-ready .rsm-tabs {
+    display: flex;
+}
+
+.rsm-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 -1px;
+    padding: 10px 14px 11px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--rsm-muted);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.rsm-tab .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.rsm-tab:hover {
+    color: var(--rsm-text);
+}
+
+.rsm-tab:focus {
+    outline: none;
+}
+
+.rsm-tab:focus-visible {
+    outline: 2px solid var(--rsm-accent);
+    outline-offset: -2px;
+    border-radius: 4px 4px 0 0;
+}
+
+.rsm-tab.is-active {
+    color: var(--rsm-accent);
+    border-bottom-color: var(--rsm-accent);
+    font-weight: 600;
+}
+
+/* Without JavaScript every panel stays visible. */
+.rsm-tabs-ready .rsm-tab-panel {
+    display: none;
+}
+
+.rsm-tabs-ready .rsm-tab-panel.is-active {
+    display: block;
+    animation: rsm-fade-in 0.15s ease-out;
+}
+
+@keyframes rsm-fade-in {
+    from { opacity: 0; transform: translateY(2px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ---------- Cards & grid ---------- */
+
+.rsm-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 24px;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     align-items: start;
 }
 
-@media (max-width: 1024px) {
-    .rsm-settings-wrap .rsm-settings-grid {
-        grid-template-columns: 1fr;
-    }
+.rsm-card {
+    background: var(--rsm-surface);
+    border: 1px solid var(--rsm-border);
+    border-radius: var(--rsm-radius);
+    box-shadow: var(--rsm-shadow);
+    padding: 20px 24px;
+    min-width: 0;
 }
 
-.rsm-settings-card {
-    background: #fff;
-    border: 1px solid #dcdcde;
+.rsm-card--wide {
+    grid-column: 1 / -1;
+}
+
+.rsm-card--accent {
+    border-top: 3px solid var(--rsm-accent);
+}
+
+.rsm-card__header {
+    margin-bottom: 12px;
+}
+
+.rsm-admin .rsm-card h2 {
+    margin: 2px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.rsm-card__kicker {
+    display: block;
+    color: var(--rsm-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.rsm-card__desc,
+.rsm-card__desc p {
+    margin: 6px 0 0;
+    color: var(--rsm-muted);
+}
+
+.rsm-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rsm-border-soft);
+}
+
+.rsm-list {
+    margin: 0;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+.rsm-list li {
+    margin-bottom: 6px;
+}
+
+.rsm-note {
+    margin: 12px 0 0;
+    color: var(--rsm-muted);
+    font-size: 13px;
+}
+
+/* ---------- Status pills ---------- */
+
+.rsm-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px 2px 6px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.rsm-pill .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.rsm-pill--ok {
+    background: var(--rsm-ok-soft);
+    color: #007017;
+}
+
+.rsm-pill--error {
+    background: var(--rsm-error-soft);
+    color: #b32d2e;
+}
+
+.rsm-status-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rsm-status-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rsm-border-soft);
+}
+
+.rsm-status-list li:last-child {
+    border-bottom: 0;
+}
+
+.rsm-status-list code {
+    font-size: 11px;
+    background: #f6f7f7;
+}
+
+/* ---------- Export / import tools ---------- */
+
+.rsm-tool {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.rsm-tool form {
+    margin: 0;
+}
+
+.rsm-tool__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rsm-tool__form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px 16px;
+    border: 1px dashed #c3c4c7;
     border-radius: 6px;
-    padding: 20px;
-    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+    background: #f6f7f7;
 }
 
-.rsm-settings-card .title {
+.rsm-tool__label {
+    font-weight: 600;
+}
+
+.rsm-file {
+    max-width: 100%;
+}
+
+.rsm-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    color: var(--rsm-text);
+}
+
+.rsm-checkbox input[type="checkbox"] {
+    margin-top: 2px;
+}
+
+/* ---------- Settings screen ---------- */
+
+.rsm-settings-form .rsm-tab-panel {
+    max-width: 960px;
+}
+
+.rsm-settings-section + .rsm-settings-section {
+    margin-top: 20px;
+}
+
+.rsm-settings-section .rsm-card__header {
+    margin-bottom: 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rsm-border-soft);
+}
+
+.rsm-settings-section .form-table {
     margin-top: 0;
 }
 
-.rsm-settings-actions .rsm-export-import {
-    display: grid;
+.rsm-settings-section .form-table th {
+    width: 220px;
+    padding: 18px 20px 18px 0;
+    font-weight: 600;
+}
+
+.rsm-settings-section .form-table td {
+    padding: 14px 0;
+}
+
+.rsm-settings-section .form-table tr + tr th,
+.rsm-settings-section .form-table tr + tr td {
+    border-top: 1px solid var(--rsm-border-soft);
+}
+
+.rsm-settings-section .form-table td label {
+    color: var(--rsm-text);
+}
+
+.rsm-savebar {
+    box-sizing: border-box;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
+    max-width: 960px;
+    margin: 20px 0 0;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--rsm-border);
+    border-radius: var(--rsm-radius);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.rsm-settings-actions form {
-    margin: 0;
+.rsm-savebar__hint {
+    color: var(--rsm-muted);
+    font-size: 13px;
 }
 
-.rsm-settings-actions input[type="file"] {
-    display: block;
-    margin: 8px 0;
+.rsm-tabs-ready[data-rsm-active="tools"] .rsm-settings-form {
+    display: none;
 }
 
-.rsm-settings-card .rsm-diagnostics {
-    margin: 0;
-}
+/* ---------- Small screens ---------- */
 
-.rsm-settings-card .widefat {
-    margin-top: 8px;
+@media (max-width: 782px) {
+    .rsm-page-header {
+        margin-top: 8px;
+    }
+
+    .rsm-page-header__brand {
+        align-items: flex-start;
+    }
+
+    .rsm-page-header__icon.dashicons {
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        font-size: 22px;
+    }
+
+    .rsm-admin .rsm-page-header h1 {
+        font-size: 20px;
+    }
+
+    .rsm-page-header__actions {
+        width: 100%;
+    }
+
+    .rsm-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .rsm-card {
+        padding: 16px;
+    }
+
+    .rsm-tab {
+        padding: 10px 10px 11px;
+    }
+
+    .rsm-settings-section .form-table th,
+    .rsm-settings-section .form-table td {
+        width: auto;
+        padding: 10px 0;
+    }
+
+    .rsm-settings-section .form-table tr + tr td {
+        border-top: 0;
+    }
+
+    .rsm-savebar {
+        padding: 10px 16px;
+    }
 }
