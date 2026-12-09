@@ -111,9 +111,6 @@ function rsm_event_content_meta_box_callback( $post ) {
         )
     );
     ?>
-    <p class="description">
-        <?php esc_html_e( 'Access info is also used in the PDF race booklet.', 'race-series-manager' ); ?>
-    </p>
 
     <p style="margin-top:1.5em;"><strong><?php esc_html_e( 'Travel & accommodation', 'race-series-manager' ); ?></strong></p>
     <?php
