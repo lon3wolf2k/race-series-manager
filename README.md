@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.06
+- **Version:** 1.07
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features

@@ -340,12 +340,24 @@ function rsm_race_gpx_profile_static( $race_id ) {
     $svg .= $label( $pad_l - 6, $y( $min ) + 5, 'end', round( $min ) . ' m' );
     $svg .= $label( $pad_l, $h - 6, 'start', '0 km' );
     $svg .= $label( $w - $pad_r, $h - 6, 'end', rsm_gpx_format_km( $total ) );
+
+    // Distance markers every 5 km (every 10 km past 80 km, every 1 km under
+    // 6 km), with a light vertical line. A marker too close to the total
+    // distance label at the end is left out.
+    $total_km = $total / 1000;
+    $tick_km  = $total_km > 80 ? 10 : ( $total_km < 6 ? 1 : 5 );
+    for ( $km = $tick_km; $km * 1000 < $total; $km += $tick_km ) {
+        $tx   = $x( $km * 1000 );
+        $svg .= sprintf( '<line x1="%1$.1f" y1="%2$d" x2="%1$.1f" y2="%3$d" stroke="#c9cdd8" stroke-width="1" stroke-dasharray="3 3"/>', $tx, $pad_t, $base + 4 );
+        if ( $w - $pad_r - $tx > 70 ) {
+            $svg .= $label( $tx, $h - 6, 'middle', $km . ' km' );
+        }
+    }
     $svg .= '</svg>';
 
     $stats = implode(
         ' · ',
         array(
-            __( 'Distance', 'race-series-manager' ) . ': ' . rsm_gpx_format_km( $points[ count( $points ) - 1 ]['dist'] ),
             __( 'Ascent', 'race-series-manager' ) . ': ' . rsm_gpx_ascent( $points ) . ' m',
             __( 'Max altitude', 'race-series-manager' ) . ': ' . round( max( $eles ) ) . ' m',
         )
