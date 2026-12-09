@@ -260,12 +260,14 @@ function rsm_gpx_format_km( $m ) {
  * interactive profile on the race page. Used where no JavaScript runs,
  * such as the PDF booklet.
  *
- * @param int $race_id Race post ID.
+ * @param int     $race_id  Race post ID.
+ * @param array[] $aid_rows Aid stations (station, km, ...); those with a KM
+ *                          inside the route get a marker on the profile.
  *
- * @return array { svg: string, stats: string } or an empty array when the
+ * @return array { svg: string, stats: string, stations: int } or an empty array when the
  *               GPX file is missing or has fewer than two elevation points.
  */
-function rsm_race_gpx_profile_static( $race_id ) {
+function rsm_race_gpx_profile_static( $race_id, $aid_rows = array() ) {
     $points   = rsm_race_gpx_points( $race_id );
     $with_ele = array_values(
         array_filter(
@@ -284,7 +286,7 @@ function rsm_race_gpx_profile_static( $race_id ) {
     $h      = 220;
     $pad_l  = 56;
     $pad_b  = 26;
-    $pad_t  = 12;
+    $pad_t  = 26;
     $pad_r  = 14;
     $total  = $with_ele[ count( $with_ele ) - 1 ]['dist'];
     $total  = $total > 0 ? $total : 1;
@@ -357,6 +359,28 @@ function rsm_race_gpx_profile_static( $race_id ) {
             $svg .= $label( $tx, $h - 6, 'middle', $km . ' km' );
         }
     }
+
+    // Aid stations whose KM falls on the route: an orange marker pointing at
+    // the profile line. The KM may be typed with text, e.g. "12ΧΛΜ" or "12,5".
+    $stations = 0;
+    foreach ( (array) $aid_rows as $row ) {
+        $km = rsm_gpx_parse_km( isset( $row['km'] ) ? $row['km'] : '' );
+        if ( null === $km || $km <= 0 || $km * 1000 > $total * 1.02 ) {
+            continue;
+        }
+        $d     = min( $km * 1000, $total );
+        $found = $with_ele[ count( $with_ele ) - 1 ];
+        foreach ( $with_ele as $p ) {
+            if ( $p['dist'] >= $d ) {
+                $found = $p;
+                break;
+            }
+        }
+        $sx   = $x( $d );
+        $sy   = $y( $found['ele'] );
+        $svg .= rsm_gpx_station_marker_svg( $sx, $sy );
+        ++$stations;
+    }
     $svg .= '</svg>';
 
     $stats = implode(
@@ -368,7 +392,43 @@ function rsm_race_gpx_profile_static( $race_id ) {
     );
 
     return array(
-        'svg'   => $svg,
-        'stats' => $stats,
+        'svg'      => $svg,
+        'stats'    => $stats,
+        'stations' => $stations,
+    );
+}
+
+/**
+ * Read a kilometre value typed in the aid-station table, such as "12",
+ * "12,5", "12.5 km" or "12ΧΛΜ".
+ *
+ * @param string $value Typed value.
+ *
+ * @return float|null Null when it holds no number.
+ */
+function rsm_gpx_parse_km( $value ) {
+    if ( ! preg_match( '/\d+(?:[.,]\d+)?/', (string) $value, $m ) ) {
+        return null;
+    }
+
+    return (float) str_replace( ',', '.', $m[0] );
+}
+
+/**
+ * SVG of the aid-station marker: a triangle whose tip sits on ($x, $y).
+ *
+ * @param float $x Tip x.
+ * @param float $y Tip y.
+ *
+ * @return string
+ */
+function rsm_gpx_station_marker_svg( $x, $y ) {
+    return sprintf(
+        '<path d="M%1$.1f %2$.1f L%3$.1f %4$.1f L%5$.1f %4$.1f Z" fill="#f05a24"/>',
+        $x,
+        $y,
+        $x - 7,
+        $y - 14,
+        $x + 7
     );
 }

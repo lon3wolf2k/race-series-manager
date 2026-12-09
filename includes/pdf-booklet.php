@@ -327,16 +327,6 @@ function rsm_build_race_booklet_html( $race_id ) {
     $static_map_src = rsm_race_get_pdf_image_src_from_attachment( $static_map_id );
     $elev_chart_src = rsm_race_get_pdf_image_src_from_attachment( $elev_chart_id );
 
-    // When the race has a GPX file with elevation data, the booklet always
-    // uses the profile drawn from it instead of the uploaded image, whatever
-    // the race page checkbox says.
-    $gpx_profile = array();
-    if ( function_exists( 'rsm_race_gpx_profile_static' ) ) {
-        $gpx_profile = rsm_race_gpx_profile_static( $race_id );
-    }
-    if ( $gpx_profile ) {
-        $elev_chart_src = '';
-    }
 
     // Date / time formatted.
     $race_date_formatted = '';
@@ -383,6 +373,17 @@ function rsm_build_race_booklet_html( $race_id ) {
                 'cutoff'  => $cutoff,
             );
         }
+    }
+
+    // When the race has a GPX file with elevation data, the booklet always
+    // uses the profile drawn from it instead of the uploaded image, whatever
+    // the race page checkbox says. Aid stations are marked on it by KM.
+    $gpx_profile = array();
+    if ( function_exists( 'rsm_race_gpx_profile_static' ) ) {
+        $gpx_profile = rsm_race_gpx_profile_static( $race_id, $aid_rows );
+    }
+    if ( $gpx_profile ) {
+        $elev_chart_src = '';
     }
 
     ob_start();
@@ -546,7 +547,12 @@ function rsm_build_race_booklet_html( $race_id ) {
         <h2><?php esc_html_e( 'Elevation profile', 'race-series-manager' ); ?></h2>
         <div class="rsm-booklet-image-block">
             <img src="data:image/svg+xml;base64,<?php echo esc_attr( base64_encode( $gpx_profile['svg'] ) ); ?>" alt="" style="width:100%;">
-            <p class="rsm-booklet-gpx-stats"><?php echo esc_html( $gpx_profile['stats'] ); ?></p>
+            <?php if ( ! empty( $gpx_profile['stations'] ) ) : ?>
+                <p class="rsm-booklet-gpx-stats">
+                    <img src="data:image/svg+xml;base64,<?php echo esc_attr( base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">' . rsm_gpx_station_marker_svg( 9, 16 ) . '</svg>' ) ); ?>" alt="" style="width:10px;height:10px;">
+                    <?php esc_html_e( 'Station', 'race-series-manager' ); ?>
+                </p>
+            <?php endif; ?>
         </div>
     <?php endif; ?>
 
