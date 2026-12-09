@@ -143,6 +143,23 @@ add_action( 'wp_enqueue_scripts', 'rsm_enqueue_gpx_map_head_assets', 20 );
  * @return array[] Each point: lat, lon, ele (float|null), dist.
  */
 function rsm_race_gpx_points( $race_id ) {
+    static $cache = array();
+    if ( isset( $cache[ $race_id ] ) ) {
+        return $cache[ $race_id ];
+    }
+    $cache[ $race_id ] = rsm_race_gpx_read_points( $race_id );
+
+    return $cache[ $race_id ];
+}
+
+/**
+ * Read and parse the GPX file of a race. Use rsm_race_gpx_points() instead.
+ *
+ * @param int $race_id Race post ID.
+ *
+ * @return array[]
+ */
+function rsm_race_gpx_read_points( $race_id ) {
     $gpx_id = absint( get_post_meta( $race_id, '_rsm_race_gpx_file_id', true ) );
     $file   = $gpx_id ? get_attached_file( $gpx_id ) : '';
 
@@ -354,5 +371,120 @@ function rsm_race_gpx_profile_static( $race_id ) {
     return array(
         'svg'   => $svg,
         'stats' => $stats,
+    );
+}
+
+/**
+ * Black-and-white route map of the race GPX file as a static SVG: the track,
+ * start and finish, numbered aid stations placed by their KM, a scale bar and
+ * a north arrow. No map tiles, so nothing is fetched from other servers.
+ * Used where no JavaScript runs, such as the PDF booklet.
+ *
+ * @param int     $race_id  Race post ID.
+ * @param array[] $aid_rows Aid stations (station, km, ...), optional.
+ *
+ * @return array { svg: string, width: int, legend: string[] } or an empty
+ *               array when the GPX file is missing or has under two points.
+ */
+function rsm_race_gpx_route_map_static( $race_id, $aid_rows = array() ) {
+    $points = rsm_race_gpx_points( $race_id );
+    if ( count( $points ) < 2 ) {
+        return array();
+    }
+
+    // Equirectangular projection around the mean latitude, in metres.
+    $lats    = array_column( $points, 'lat' );
+    $lons    = array_column( $points, 'lon' );
+    $mid_lat = deg2rad( ( min( $lats ) + max( $lats ) ) / 2 );
+    $k       = 6371000 * M_PI / 180;
+    $min_x   = min( $lons ) * $k * cos( $mid_lat );
+    $max_y   = max( $lats ) * $k;
+    $span_x  = max( 1, ( max( $lons ) - min( $lons ) ) * $k * cos( $mid_lat ) );
+    $span_y  = max( 1, ( max( $lats ) - min( $lats ) ) * $k );
+
+    // Fit into at most 800 x 640, keeping the route's shape.
+    $pad   = 30;
+    $scale = min( ( 800 - 2 * $pad ) / $span_x, ( 640 - 2 * $pad ) / $span_y );
+    $w     = (int) ceil( $span_x * $scale + 2 * $pad );
+    $h     = (int) ceil( $span_y * $scale + 2 * $pad ) + 30;
+    $w     = max( $w, 360 );
+
+    $off_x = ( $w - $span_x * $scale ) / 2;
+    $proj  = function ( $p ) use ( $k, $mid_lat, $min_x, $max_y, $scale, $off_x, $pad ) {
+        return array(
+            $off_x + ( $p['lon'] * $k * cos( $mid_lat ) - $min_x ) * $scale,
+            $pad + ( $max_y - $p['lat'] * $k ) * $scale,
+        );
+    };
+
+    $step = max( 1, (int) floor( count( $points ) / 1500 ) );
+    $line = '';
+    $n    = count( $points );
+    for ( $i = 0; $i < $n; $i += $step ) {
+        list( $px, $py ) = $proj( $points[ $i ] );
+        $line           .= ( $i ? ' L' : 'M' ) . sprintf( '%.1f %.1f', $px, $py );
+    }
+    list( $px, $py ) = $proj( $points[ $n - 1 ] );
+    $line           .= sprintf( ' L%.1f %.1f', $px, $py );
+
+    $font = 'font-family="DejaVu Sans, sans-serif"';
+    $svg  = sprintf( '<svg xmlns="http://www.w3.org/2000/svg" width="%1$d" height="%2$d" viewBox="0 0 %1$d %2$d">', $w, $h );
+    $svg .= sprintf( '<rect x="0.5" y="0.5" width="%d" height="%d" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>', $w - 1, $h - 1 );
+    $svg .= sprintf( '<path d="%s" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>', $line );
+    $svg .= sprintf( '<path d="%s" fill="none" stroke="#111111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>', $line );
+
+    // Aid stations, numbered in the order of the table.
+    $legend = array();
+    $num    = 0;
+    foreach ( (array) $aid_rows as $row ) {
+        $km = isset( $row['km'] ) ? str_replace( ',', '.', trim( (string) $row['km'] ) ) : '';
+        if ( ! is_numeric( $km ) ) {
+            continue;
+        }
+        $target = (float) $km * 1000;
+        $found  = $points[ $n - 1 ];
+        foreach ( $points as $p ) {
+            if ( $p['dist'] >= $target ) {
+                $found = $p;
+                break;
+            }
+        }
+        ++$num;
+        list( $ax, $ay ) = $proj( $found );
+        $svg            .= sprintf( '<circle cx="%.1f" cy="%.1f" r="10" fill="#ffffff" stroke="#111111" stroke-width="2"/>', $ax, $ay );
+        $svg            .= sprintf( '<text x="%.1f" y="%.1f" text-anchor="middle" %s font-size="11" font-weight="bold" fill="#111111">%d</text>', $ax, $ay + 4, $font, $num );
+        $legend[]        = $num . ' ' . trim( (string) ( isset( $row['station'] ) ? $row['station'] : '' ) ) . ' (' . str_replace( '.', ',', $km ) . ' km)';
+    }
+
+    // Start (filled circle) and finish (square), drawn last so they stay on top.
+    list( $sx, $sy ) = $proj( $points[0] );
+    list( $fx, $fy ) = $proj( $points[ $n - 1 ] );
+    $svg            .= sprintf( '<rect x="%.1f" y="%.1f" width="14" height="14" fill="#ffffff" stroke="#111111" stroke-width="3"/>', $fx - 7, $fy - 7 );
+    $svg            .= sprintf( '<circle cx="%.1f" cy="%.1f" r="7" fill="#111111" stroke="#ffffff" stroke-width="2"/>', $sx, $sy );
+
+    // Scale bar: a round length close to a fifth of the width.
+    $target_m = ( $w / 5 ) / $scale;
+    $nice     = 10 ** floor( log10( $target_m ) );
+    foreach ( array( 5, 2, 1 ) as $mult ) {
+        if ( $mult * $nice <= $target_m ) {
+            $nice *= $mult;
+            break;
+        }
+    }
+    $bar_px = $nice * $scale;
+    $bar_y  = $h - 16;
+    $svg   .= sprintf( '<path d="M%1$d %2$d L%1$d %3$d L%4$.1f %3$d L%4$.1f %2$d" fill="none" stroke="#111111" stroke-width="2"/>', 16, $bar_y - 5, $bar_y, 16 + $bar_px );
+    $svg   .= sprintf( '<text x="%.1f" y="%d" %s font-size="12" fill="#111111">%s</text>', 22 + $bar_px, $bar_y, $font, $nice >= 1000 ? ( $nice / 1000 ) . ' km' : $nice . ' m' );
+
+    // North arrow.
+    $nx   = $w - 22;
+    $svg .= sprintf( '<path d="M%1$d 14 L%2$d 34 L%1$d 29 L%3$d 34 Z" fill="#111111"/>', $nx, $nx - 7, $nx + 7 );
+    $svg .= sprintf( '<text x="%d" y="48" text-anchor="middle" %s font-size="12" font-weight="bold" fill="#111111">N</text>', $nx, $font );
+    $svg .= '</svg>';
+
+    return array(
+        'svg'    => $svg,
+        'width'  => $w,
+        'legend' => $legend,
     );
 }

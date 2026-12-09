@@ -387,6 +387,17 @@ function rsm_build_race_booklet_html( $race_id ) {
         }
     }
 
+    // When the race has a GPX file, the booklet draws the route map from it
+    // (black and white, with numbered aid stations) instead of the uploaded
+    // static map image.
+    $gpx_route_map = array();
+    if ( function_exists( 'rsm_race_gpx_route_map_static' ) ) {
+        $gpx_route_map = rsm_race_gpx_route_map_static( $race_id, $aid_rows );
+    }
+    if ( $gpx_route_map ) {
+        $static_map_src = '';
+    }
+
     ob_start();
     ?>
 <!DOCTYPE html>
@@ -461,6 +472,11 @@ function rsm_build_race_booklet_html( $race_id ) {
         .rsm-booklet-image-block {
             margin: 12px 0 16px;
             text-align: center;
+        }
+        .rsm-booklet-map-legend {
+            margin: 6px 0 0;
+            font-size: 10px;
+            text-align: left;
         }
         .rsm-booklet-gpx-stats {
             margin: 6px 0 0;
@@ -540,6 +556,16 @@ function rsm_build_race_booklet_html( $race_id ) {
         <h2><?php esc_html_e( 'Route map', 'race-series-manager' ); ?></h2>
         <div class="rsm-booklet-image-block">
             <img src="<?php echo esc_attr( $static_map_src ); ?>" alt="">
+        </div>
+    <?php endif; ?>
+
+    <?php if ( $gpx_route_map ) : ?>
+        <h2><?php esc_html_e( 'Route map', 'race-series-manager' ); ?></h2>
+        <div class="rsm-booklet-image-block">
+            <img src="data:image/svg+xml;base64,<?php echo esc_attr( base64_encode( $gpx_route_map['svg'] ) ); ?>" alt="" style="width:<?php echo esc_attr( round( min( 100, $gpx_route_map['width'] / 8 ) ) ); ?>%;">
+            <?php if ( ! empty( $gpx_route_map['legend'] ) ) : ?>
+                <p class="rsm-booklet-map-legend"><?php echo esc_html( implode( '   ·   ', $gpx_route_map['legend'] ) ); ?></p>
+            <?php endif; ?>
         </div>
     <?php endif; ?>
 
