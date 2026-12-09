@@ -409,6 +409,7 @@ function rsm_build_race_booklet_html( $race_id ) {
             margin: 20px 0 6px;
             text-transform: uppercase;
             letter-spacing: 0.12em;
+            page-break-after: avoid;
         }
         p {
             margin: 0 0 8px;
