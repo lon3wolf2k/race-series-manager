@@ -329,6 +329,16 @@ function rsm_build_race_booklet_html( $race_id ) {
     $static_map_src = rsm_race_get_pdf_image_src_from_attachment( $static_map_id );
     $elev_chart_src = rsm_race_get_pdf_image_src_from_attachment( $elev_chart_id );
 
+    // When the race shows the elevation profile drawn from its GPX file, the
+    // booklet uses that profile instead of the uploaded image.
+    $gpx_profile = array();
+    if ( function_exists( 'rsm_race_gpx_profile_static' ) && rsm_get_race_gpx_attachment_url( $race_id ) && rsm_race_gpx_profile_enabled( $race_id ) ) {
+        $gpx_profile = rsm_race_gpx_profile_static( $race_id );
+    }
+    if ( $gpx_profile ) {
+        $elev_chart_src = '';
+    }
+
     // Date / time formatted.
     $race_date_formatted = '';
     if ( $race_date ) {
@@ -451,6 +461,11 @@ function rsm_build_race_booklet_html( $race_id ) {
             margin: 12px 0 16px;
             text-align: center;
         }
+        .rsm-booklet-gpx-stats {
+            margin: 6px 0 0;
+            font-size: 11px;
+            font-weight: bold;
+        }
         .rsm-booklet-image-block img {
             max-width: 100%;
             height: auto;
@@ -524,6 +539,14 @@ function rsm_build_race_booklet_html( $race_id ) {
         <h2><?php esc_html_e( 'Route map', 'race-series-manager' ); ?></h2>
         <div class="rsm-booklet-image-block">
             <img src="<?php echo esc_attr( $static_map_src ); ?>" alt="">
+        </div>
+    <?php endif; ?>
+
+    <?php if ( $gpx_profile ) : ?>
+        <h2><?php esc_html_e( 'Elevation profile', 'race-series-manager' ); ?></h2>
+        <div class="rsm-booklet-image-block">
+            <img src="data:image/svg+xml;base64,<?php echo esc_attr( base64_encode( $gpx_profile['svg'] ) ); ?>" alt="" style="width:100%;">
+            <p class="rsm-booklet-gpx-stats"><?php echo esc_html( $gpx_profile['stats'] ); ?></p>
         </div>
     <?php endif; ?>
 
