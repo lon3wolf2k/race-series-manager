@@ -2,7 +2,7 @@
 /*
 Plugin Name: Race Series Manager
 Description: Manage trail running events and races.
-Version: 1.11
+Version: 1.12
 Author: lon3wolf (lon3wolf2k@gmail.com)
 Text Domain: race-series-manager
 Domain Path: /languages
@@ -22,7 +22,7 @@ if ( ! defined( 'RSM_PLUGIN_URL' ) ) {
     define( 'RSM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 }
 if ( ! defined( 'RSM_PLUGIN_VERSION' ) ) {
-    define( 'RSM_PLUGIN_VERSION', '1.11' );
+    define( 'RSM_PLUGIN_VERSION', '1.12' );
 }
 
 // -----------------------------------------------------------------------------
@@ -69,6 +69,7 @@ require_once RSM_PLUGIN_DIR . 'includes/results-frontend.php';  // αποτελ�
 require_once RSM_PLUGIN_DIR . 'includes/shortcodes.php';
 require_once RSM_PLUGIN_DIR . 'includes/widgets.php';
 require_once RSM_PLUGIN_DIR . 'includes/pdf-booklet.php';
+require_once RSM_PLUGIN_DIR . 'includes/polylang.php';
 
 // -----------------------------------------------------------------------------
 // Activation / deactivation: register rewrite rules so /events/ and /races/

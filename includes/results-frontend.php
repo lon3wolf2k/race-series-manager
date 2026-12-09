@@ -44,15 +44,24 @@ function rsm_build_event_results_block( $event_id ) {
         'post_type'      => 'cmt_result',
         'post_status'    => 'publish',
         'posts_per_page' => -1,
+        // Polylang: also results attached to a translation of this event;
+        // the language version is picked below, not by Polylang's filter.
+        'lang'           => '',
         'meta_query'     => array(
             array(
-                'key'   => '_rsm_res_event_id',
-                'value' => $event_id,
+                'key'     => '_rsm_res_event_id',
+                'value'   => function_exists( 'rsm_get_event_translation_ids' ) ? rsm_get_event_translation_ids( $event_id ) : array( $event_id ),
+                'compare' => 'IN',
             ),
         ),
     );
 
     $q = new WP_Query( $args );
+
+    if ( function_exists( 'rsm_polylang_pick_result_translations' ) ) {
+        $q->posts = rsm_polylang_pick_result_translations( $q->posts );
+        $q->post_count = count( $q->posts );
+    }
 
     // Newest edition first, comparing numbers naturally ("14th" before "9th",
     // "2025" before "2024"). Sorting by the meta value in SQL compared text
@@ -221,7 +230,11 @@ add_action( 'template_redirect', 'rsm_maybe_render_event_results_page' );
 function rsm_is_event_result( $result_id, $event_id ) {
     return 'cmt_result' === get_post_type( $result_id )
         && 'publish' === get_post_status( $result_id )
-        && absint( get_post_meta( $result_id, '_rsm_res_event_id', true ) ) === absint( $event_id );
+        && in_array(
+            absint( get_post_meta( $result_id, '_rsm_res_event_id', true ) ),
+            function_exists( 'rsm_get_event_translation_ids' ) ? rsm_get_event_translation_ids( $event_id ) : array( absint( $event_id ) ),
+            true
+        );
 }
 
 /**
