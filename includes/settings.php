@@ -735,17 +735,25 @@ function rsm_render_settings_page() {
                 <div class="rsm-settings-card">
                     <h2 class="title"><?php esc_html_e( 'Export / Import content', 'race-series-manager' ); ?></h2>
                     <p><?php esc_html_e( 'Download all Events, Races, Results, and settings as a single JSON file or import them from another site.', 'race-series-manager' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Images, PDFs and GPX files are listed by their address and downloaded into the Media Library on import. Choose the ZIP export to carry the files inside the export, for example when the old site will not be reachable.', 'race-series-manager' ); ?></p>
                     <div class="rsm-export-import">
                         <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
                             <?php wp_nonce_field( 'rsm_export_data' ); ?>
                             <input type="hidden" name="action" value="rsm_export_data" />
                             <?php submit_button( esc_html__( 'Export all data', 'race-series-manager' ), 'primary', 'submit', false ); ?>
+                            <?php if ( class_exists( 'ZipArchive' ) ) : ?>
+                                <?php submit_button( esc_html__( 'Export with files (ZIP)', 'race-series-manager' ), 'secondary', 'rsm_export_zip', false ); ?>
+                            <?php endif; ?>
                         </form>
                         <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
                             <?php wp_nonce_field( 'rsm_import_data' ); ?>
                             <input type="hidden" name="action" value="rsm_import_data" />
                             <label for="rsm_data_import" class="screen-reader-text"><?php esc_html_e( 'Import RS Manager export', 'race-series-manager' ); ?></label>
-                            <input type="file" name="rsm_data_import" id="rsm_data_import" accept="application/json" />
+                            <input type="file" name="rsm_data_import" id="rsm_data_import" accept=".json,.zip,application/json,application/zip" />
+                            <label for="rsm_data_import_update" style="display:block;margin:6px 0;">
+                                <input type="checkbox" name="rsm_import_update" id="rsm_data_import_update" value="1" />
+                                <?php esc_html_e( 'Update existing items (matched by slug) instead of skipping them', 'race-series-manager' ); ?>
+                            </label>
                             <?php submit_button( esc_html__( 'Import all data', 'race-series-manager' ), 'primary', 'submit', false ); ?>
                         </form>
                     </div>
@@ -838,10 +846,14 @@ function rsm_build_full_export_payload() {
     );
     $export = array(
         'type'      => 'rsm_export',
-        'version'   => 1,
+        'version'   => 2,
         'generated' => gmdate( 'c' ),
+        'source'    => home_url( '/' ),
         'settings'  => rsm_get_settings(),
     );
+
+    // Attachments (images, PDFs, GPX) the exported items point to.
+    $media_ids = array();
 
     foreach ( $types as $key => $post_type ) {
         $posts = get_posts(
@@ -880,6 +892,18 @@ function rsm_build_full_export_payload() {
                 ),
                 'meta' => $meta,
             );
+
+            foreach ( rsm_transfer_post_attachment_ids( $post->ID ) as $attachment_id ) {
+                $media_ids[ $attachment_id ] = $attachment_id;
+            }
+        }
+    }
+
+    $export['media'] = array();
+    foreach ( $media_ids as $attachment_id ) {
+        $described = rsm_transfer_describe_attachment( $attachment_id );
+        if ( $described ) {
+            $export['media'][] = $described;
         }
     }
 
@@ -896,7 +920,12 @@ function rsm_handle_data_export() {
 
     check_admin_referer( 'rsm_export_data' );
 
-    $payload  = rsm_build_full_export_payload();
+    $payload = rsm_build_full_export_payload();
+
+    if ( isset( $_POST['rsm_export_zip'] ) ) {
+        rsm_transfer_send_zip( $payload );
+    }
+
     $filename = 'rsm-data-' . gmdate( 'Y-m-d' ) . '.json';
     $json     = wp_json_encode( $payload, JSON_PRETTY_PRINT );
 
@@ -1020,19 +1049,35 @@ function rsm_find_existing_import_post( $post_type, $post_name ) {
 /**
  * Import posts and meta, returning map of old to new IDs.
  *
- * Posts whose slug already exists for the same post type are skipped (not
- * overwritten) and mapped to the existing post, so relations still resolve.
+ * A post whose slug already exists for the same post type is mapped to the
+ * existing post, so relations still resolve. It is skipped, or, with the
+ * 'update' option, overwritten with the imported fields.
  *
  * @param array  $items     Exported items for a post type.
  * @param string $post_type Target post type.
  * @param array  $event_map Map of old event IDs to new ones for relationship remapping.
  * @param array  $errors    Collected error messages.
- * @param int    $skipped   Number of items skipped because they already exist.
+ * @param array  $stats     Counters: created, updated, skipped.
+ * @param array  $args      {
+ *     @type bool                  $update Overwrite items that already exist.
+ *     @type RSM_Import_Media|null $media  Adds the export's files to the Media Library.
+ * }
  *
  * @return array
  */
-function rsm_import_posts_from_payload( $items, $post_type, $event_map = array(), &$errors = array(), &$skipped = 0 ) {
+function rsm_import_posts_from_payload( $items, $post_type, $event_map = array(), &$errors = array(), &$stats = array(), $args = array() ) {
     $id_map = array();
+    $stats  = wp_parse_args(
+        $stats,
+        array(
+            'created' => 0,
+            'updated' => 0,
+            'skipped' => 0,
+        )
+    );
+    $update = ! empty( $args['update'] );
+    $media  = ( isset( $args['media'] ) && $args['media'] instanceof RSM_Import_Media ) ? $args['media'] : null;
+    $kinds  = rsm_transfer_attachment_keys();
 
     if ( empty( $items ) || ! is_array( $items ) ) {
         return $id_map;
@@ -1051,11 +1096,11 @@ function rsm_import_posts_from_payload( $items, $post_type, $event_map = array()
         $post_name = isset( $raw['post_name'] ) ? sanitize_title( $raw['post_name'] ) : '';
 
         $existing_id = rsm_find_existing_import_post( $post_type, $post_name );
-        if ( $existing_id ) {
+        if ( $existing_id && ! $update ) {
             if ( $old_id ) {
                 $id_map[ $old_id ] = $existing_id;
             }
-            $skipped++;
+            $stats['skipped']++;
             continue;
         }
 
@@ -1085,7 +1130,20 @@ function rsm_import_posts_from_payload( $items, $post_type, $event_map = array()
             'comment_status' => ( isset( $raw['comment_status'] ) && 'open' === $raw['comment_status'] ) ? 'open' : 'closed',
         );
 
-        $new_id = wp_insert_post( wp_slash( $post_data ), true );
+        if ( $existing_id ) {
+            // Keep the existing author and slug; replace the rest.
+            unset( $post_data['post_author'], $post_data['post_name'], $post_data['post_type'] );
+            foreach ( array( 'post_date', 'post_date_gmt' ) as $date_field ) {
+                if ( '' === $post_data[ $date_field ] ) {
+                    unset( $post_data[ $date_field ] );
+                }
+            }
+            $post_data['ID'] = $existing_id;
+
+            $new_id = wp_update_post( wp_slash( $post_data ), true );
+        } else {
+            $new_id = wp_insert_post( wp_slash( $post_data ), true );
+        }
 
         if ( is_wp_error( $new_id ) ) {
             $post_type_obj = get_post_type_object( $post_type );
@@ -1107,6 +1165,12 @@ function rsm_import_posts_from_payload( $items, $post_type, $event_map = array()
             $id_map[ $old_id ] = $new_id;
         }
 
+        if ( $existing_id ) {
+            $stats['updated']++;
+        } else {
+            $stats['created']++;
+        }
+
         if ( empty( $item['meta'] ) || ! is_array( $item['meta'] ) ) {
             continue;
         }
@@ -1123,10 +1187,33 @@ function rsm_import_posts_from_payload( $items, $post_type, $event_map = array()
             // single value that is itself a list.
             $values = is_array( $values ) && array_keys( $values ) === range( 0, count( $values ) - 1 ) ? $values : array( $values );
 
+            $clean_values = array();
+
             foreach ( $values as $value ) {
                 if ( in_array( $meta_key, array( '_rsm_race_event_id', '_rsm_res_event_id' ), true ) ) {
                     $old_event_id = absint( $value );
                     $value        = ( $old_event_id && isset( $event_map[ $old_event_id ] ) ) ? $event_map[ $old_event_id ] : 0;
+                }
+
+                // Files: add them to this site's Media Library and use the
+                // new attachment IDs.
+                if ( $media && isset( $kinds[ $meta_key ] ) ) {
+                    if ( '_rsm_race_gallery_ids' === $meta_key ) {
+                        $list  = is_array( $value ) ? $value : explode( ',', (string) $value );
+                        $value = array();
+                        foreach ( $list as $gallery_id ) {
+                            $resolved = $media->resolve( $gallery_id, 'image', $new_id );
+                            if ( $resolved ) {
+                                $value[] = $resolved;
+                            }
+                        }
+                        if ( empty( $value ) && ! empty( array_filter( $list ) ) ) {
+                            // None of the gallery images could be added.
+                            continue;
+                        }
+                    } else {
+                        $value = $media->resolve( $value, $kinds[ $meta_key ], $new_id );
+                    }
                 }
 
                 $clean = rsm_sanitize_imported_meta_value( $meta_key, $value );
@@ -1134,6 +1221,21 @@ function rsm_import_posts_from_payload( $items, $post_type, $event_map = array()
                     continue;
                 }
 
+                $clean_values[] = $clean;
+            }
+
+            // When updating, a field is replaced only if the file has a usable
+            // value for it, so a file that could not be fetched does not wipe
+            // the one already there.
+            if ( empty( $clean_values ) ) {
+                continue;
+            }
+
+            if ( $existing_id ) {
+                delete_post_meta( $new_id, $meta_key );
+            }
+
+            foreach ( $clean_values as $clean ) {
                 add_post_meta( $new_id, $meta_key, wp_slash( $clean ) );
             }
         }
@@ -1142,6 +1244,8 @@ function rsm_import_posts_from_payload( $items, $post_type, $event_map = array()
             $table = rsm_parse_results_csv( get_post_meta( $new_id, '_rsm_res_csv', true ) );
             if ( ! empty( $table['rows'] ) ) {
                 update_post_meta( $new_id, '_rsm_res_table', wp_slash( $table ) );
+            } else {
+                delete_post_meta( $new_id, '_rsm_res_table' );
             }
         }
     }
@@ -1161,17 +1265,20 @@ function rsm_handle_data_import() {
 
     $errors        = array();
     $data          = array();
+    $zip           = null;
     $import_errors = array();
+    $update        = ! empty( $_POST['rsm_import_update'] );
 
     if ( empty( $_FILES['rsm_data_import'] ) || UPLOAD_ERR_OK !== $_FILES['rsm_data_import']['error'] ) {
-        $errors[] = esc_html__( 'Upload failed. Please choose a JSON file to import.', 'race-series-manager' );
+        $errors[] = esc_html__( 'Upload failed. Please choose a JSON or ZIP file to import.', 'race-series-manager' );
     } else {
-        $tmp_name = $_FILES['rsm_data_import']['tmp_name'];
-        $content  = file_get_contents( $tmp_name );
-        $data     = json_decode( $content, true );
+        $read = rsm_transfer_read_upload( $_FILES['rsm_data_import']['tmp_name'] );
 
-        if ( null === $data || ! is_array( $data ) || empty( $data['type'] ) || 'rsm_export' !== $data['type'] ) {
-            $errors[] = esc_html__( 'Invalid JSON file. Please export data from RS Manager and try again.', 'race-series-manager' );
+        if ( is_wp_error( $read ) ) {
+            $errors[] = $read->get_error_message();
+        } else {
+            $data = $read['data'];
+            $zip  = $read['zip'];
         }
     }
 
@@ -1181,15 +1288,65 @@ function rsm_handle_data_import() {
             update_option( 'rsm_settings', $sanitized );
         }
 
-        $skipped   = 0;
-        $event_map = rsm_import_posts_from_payload( isset( $data['events'] ) ? $data['events'] : array(), 'cmt_event', array(), $import_errors, $skipped );
-        rsm_import_posts_from_payload( isset( $data['races'] ) ? $data['races'] : array(), 'cmt_race', $event_map, $import_errors, $skipped );
-        rsm_import_posts_from_payload( isset( $data['results'] ) ? $data['results'] : array(), 'cmt_result', $event_map, $import_errors, $skipped );
+        $media = new RSM_Import_Media( $data, $zip );
+        if ( $media->has_media() && function_exists( 'set_time_limit' ) ) {
+            // Downloading files can take a while.
+            @set_time_limit( 0 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+        }
+
+        $stats = array();
+        $args  = array(
+            'update' => $update,
+            'media'  => $media,
+        );
+
+        $event_map = rsm_import_posts_from_payload( isset( $data['events'] ) ? $data['events'] : array(), 'cmt_event', array(), $import_errors, $stats, $args );
+        rsm_import_posts_from_payload( isset( $data['races'] ) ? $data['races'] : array(), 'cmt_race', $event_map, $import_errors, $stats, $args );
+        rsm_import_posts_from_payload( isset( $data['results'] ) ? $data['results'] : array(), 'cmt_result', $event_map, $import_errors, $stats, $args );
+
+        $media->close();
 
         if ( empty( $import_errors ) ) {
             add_settings_error( 'rsm_settings', 'rsm_data_imported', esc_html__( 'Data imported successfully.', 'race-series-manager' ), 'updated' );
         }
 
+        add_settings_error(
+            'rsm_settings',
+            'rsm_data_import_summary',
+            esc_html(
+                sprintf(
+                    /* translators: 1: created items, 2: updated items, 3: skipped items */
+                    __( 'Created: %1$d. Updated: %2$d. Skipped: %3$d.', 'race-series-manager' ),
+                    $stats['created'],
+                    $stats['updated'],
+                    $stats['skipped']
+                )
+            ),
+            'info'
+        );
+
+        if ( array_sum( $media->stats ) ) {
+            add_settings_error(
+                'rsm_settings',
+                'rsm_data_import_media',
+                esc_html(
+                    sprintf(
+                        /* translators: 1: files added, 2: files already present, 3: files that failed */
+                        __( 'Files: %1$d added to the Media Library, %2$d already there, %3$d failed.', 'race-series-manager' ),
+                        $media->stats['imported'],
+                        $media->stats['reused'],
+                        $media->stats['failed']
+                    )
+                ),
+                $media->stats['failed'] ? 'warning' : 'info'
+            );
+        }
+
+        foreach ( array_slice( $media->errors, 0, 20 ) as $media_error ) {
+            add_settings_error( 'rsm_settings', 'rsm_data_import_media_error', $media_error, 'warning' );
+        }
+
+        $skipped = $stats['skipped'];
         if ( $skipped ) {
             add_settings_error(
                 'rsm_settings',
@@ -1204,7 +1361,7 @@ function rsm_handle_data_import() {
                             'race-series-manager'
                         ),
                         $skipped
-                    )
+                    ) . ' ' . __( 'Tick "Update existing items" to overwrite them.', 'race-series-manager' )
                 ),
                 'warning'
             );

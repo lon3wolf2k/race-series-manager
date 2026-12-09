@@ -293,6 +293,9 @@ function rsm_render_admin_home() {
                                 <?php wp_nonce_field( 'rsm_export_data' ); ?>
                                 <input type="hidden" name="action" value="rsm_export_data" />
                                 <?php submit_button( esc_html__( 'Export all data', 'race-series-manager' ), 'primary', 'submit', false ); ?>
+                                <?php if ( class_exists( 'ZipArchive' ) ) : ?>
+                                    <?php submit_button( esc_html__( 'Export with files (ZIP)', 'race-series-manager' ), 'secondary', 'rsm_export_zip', false ); ?>
+                                <?php endif; ?>
                             </form>
                         </div>
                     </div>
@@ -314,7 +317,11 @@ function rsm_render_admin_home() {
                                 <?php wp_nonce_field( 'rsm_import_data' ); ?>
                                 <input type="hidden" name="action" value="rsm_import_data" />
                                 <label for="rsm_data_import_dashboard" class="screen-reader-text"><?php esc_html_e( 'Import full data file', 'race-series-manager' ); ?></label>
-                                <input type="file" name="rsm_data_import" id="rsm_data_import_dashboard" accept="application/json" />
+                                <input type="file" name="rsm_data_import" id="rsm_data_import_dashboard" accept=".json,.zip,application/json,application/zip" />
+                                <label for="rsm_data_import_dashboard_update" style="display:block;margin:6px 0;">
+                                    <input type="checkbox" name="rsm_import_update" id="rsm_data_import_dashboard_update" value="1" />
+                                    <?php esc_html_e( 'Update existing items (matched by slug) instead of skipping them', 'race-series-manager' ); ?>
+                                </label>
                                 <?php submit_button( esc_html__( 'Import all data', 'race-series-manager' ), 'primary', 'submit', false ); ?>
                             </form>
                         </div>
