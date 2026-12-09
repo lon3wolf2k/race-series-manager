@@ -26,6 +26,19 @@
     color: #1d2327;
 }
 
+.rsm-version-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #2271b1;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.8;
+    vertical-align: middle;
+}
+
 .rsm-branding-title {
     margin: 0 0 4px;
     font-size: 18px;

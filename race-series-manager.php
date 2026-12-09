@@ -2,7 +2,7 @@
 /*
 Plugin Name: Race Series Manager
 Description: Manage trail running events and races.
-Version: 1.0
+Version: 1.01
 Author: lon3wolf (lon3wolf2k@gmail.com)
 Text Domain: race-series-manager
 Domain Path: /languages
@@ -22,7 +22,7 @@ if ( ! defined( 'RSM_PLUGIN_URL' ) ) {
     define( 'RSM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 }
 if ( ! defined( 'RSM_PLUGIN_VERSION' ) ) {
-    define( 'RSM_PLUGIN_VERSION', '1.0' );
+    define( 'RSM_PLUGIN_VERSION', '1.01' );
 }
 
 // -----------------------------------------------------------------------------
@@ -34,6 +34,13 @@ function rsm_load_textdomain() {
         false,
         dirname( plugin_basename( __FILE__ ) ) . '/languages'
     );
+
+    // Also load the translation bundled with the plugin. An older copy in
+    // wp-content/languages/plugins/ (for example from Loco Translate) takes
+    // precedence and may be missing newer strings, which then showed in English.
+    // Strings missing there are now filled in from the bundled file.
+    $locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+    load_textdomain( 'race-series-manager', RSM_PLUGIN_DIR . 'languages/race-series-manager-' . $locale . '.mo', $locale );
 }
 add_action( 'plugins_loaded', 'rsm_load_textdomain' );
 
