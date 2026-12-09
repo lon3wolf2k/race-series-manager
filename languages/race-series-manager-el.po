@@ -511,8 +511,8 @@ msgid "Elevation profile"
 msgstr "Υψομετρικό προφίλ"
 
 #: includes/meta-race.php:527
-msgid "Elevation profile image (for PDF only)"
-msgstr "Εικόνα υψομετρικού προφίλ (για PDF)"
+msgid "Elevation profile image"
+msgstr "Εικόνα υψομετρικού προφίλ"
 
 #: includes/admin-menu.php:231
 msgid "Embed shortcodes"
@@ -1842,8 +1842,8 @@ msgid "Upcoming event"
 msgstr "Επόμενη εκδήλωση"
 
 #: includes/meta-race.php:529
-msgid "Upload a static elevation chart image for the race booklet PDF. It will not appear on the race page."
-msgstr "Μεταφορτώστε μια στατική εικόνα υψομετρικού διαγράμματος για το PDF του φυλλαδίου αγώνα. Δεν θα εμφανιστεί στη σελίδα του αγώνα."
+msgid "Upload a static elevation chart image for the race booklet PDF."
+msgstr "Μεταφορτώστε μια στατική εικόνα υψομετρικού διαγράμματος για το PDF του φυλλαδίου αγώνα."
 
 #: includes/meta-race.php:505
 msgid "Upload a static map image to be used in the race booklet PDF. It will not appear on the race page."
@@ -2160,3 +2160,7 @@ msgstr "Εξαγωγή με αρχεία (ZIP)"
 #: includes/settings.php, includes/admin-menu.php
 msgid "Update existing items (matched by slug) instead of skipping them"
 msgstr "Ενημέρωση υπαρχόντων στοιχείων (με βάση το slug) αντί για παράλειψη"
+
+#: includes/meta-race.php
+msgid "Show this image on the race page"
+msgstr "Εμφάνιση αυτής της εικόνας στη σελίδα του αγώνα"

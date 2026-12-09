@@ -514,6 +514,7 @@ function rsm_race_media_meta_box_callback( $post ) {
     $static_map_id    = get_post_meta( $post->ID, '_rsm_race_static_map_id', true );
     $elev_chart_id    = get_post_meta( $post->ID, '_rsm_race_elev_chart_id', true );
     $show_hero        = get_post_meta( $post->ID, '_rsm_race_show_hero', true );
+    $show_elev_chart  = '0' !== (string) get_post_meta( $post->ID, '_rsm_race_show_elev_chart', true );
 
     if ( '' === $show_hero ) {
         $show_hero = '1';
@@ -658,9 +659,16 @@ function rsm_race_media_meta_box_callback( $post ) {
         ?>
     </div>
 
-    <h4 style="margin-top:1.5em;"><?php esc_html_e( 'Elevation profile image (for PDF only)', 'race-series-manager' ); ?></h4>
+    <h4 style="margin-top:1.5em;"><?php esc_html_e( 'Elevation profile image', 'race-series-manager' ); ?></h4>
     <p class="description">
-        <?php esc_html_e( 'Upload a static elevation chart image for the race booklet PDF. It will not appear on the race page.', 'race-series-manager' ); ?>
+        <?php esc_html_e( 'Upload a static elevation chart image for the race booklet PDF.', 'race-series-manager' ); ?>
+    </p>
+    <p>
+        <input type="hidden" name="rsm_race_show_elev_chart" value="0">
+        <label>
+            <input type="checkbox" name="rsm_race_show_elev_chart" value="1" <?php checked( $show_elev_chart ); ?>>
+            <?php esc_html_e( 'Show this image on the race page', 'race-series-manager' ); ?>
+        </label>
     </p>
     <input type="hidden" id="rsm_race_elev_chart_id" name="rsm_race_elev_chart_id" value="<?php echo esc_attr( $elev_chart_id ); ?>">
     <button type="button" class="button" id="rsm_race_elev_chart_button">
@@ -966,6 +974,7 @@ function rsm_save_race_meta( $post_id ) {
         update_post_meta( $post_id, '_rsm_race_gpx_file_id',      $gpx_file_id );
         update_post_meta( $post_id, '_rsm_race_show_hero',        $show_hero );
         update_post_meta( $post_id, '_rsm_race_show_gpx_map', ( isset( $_POST['rsm_race_show_gpx_map'] ) && '1' === $_POST['rsm_race_show_gpx_map'] ) ? '1' : '0' );
+        update_post_meta( $post_id, '_rsm_race_show_elev_chart', ( isset( $_POST['rsm_race_show_elev_chart'] ) && '1' === $_POST['rsm_race_show_elev_chart'] ) ? '1' : '0' );
         update_post_meta( $post_id, '_rsm_race_show_gpx_profile', ( isset( $_POST['rsm_race_show_gpx_profile'] ) && '1' === $_POST['rsm_race_show_gpx_profile'] ) ? '1' : '0' );
     }
 }

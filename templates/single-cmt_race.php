@@ -358,8 +358,8 @@ while ( have_posts() ) :
                 <?php endif; ?>
             </section>
 
-            <!-- 5. ELEVATION PROFILE IMAGE -->
-            <?php if ( $elev_chart_id ) : ?>
+            <!-- 5. ELEVATION PROFILE IMAGE (on unless the race turned it off) -->
+            <?php if ( $elev_chart_id && '0' !== (string) get_post_meta( $race_id, '_rsm_race_show_elev_chart', true ) ) : ?>
                 <section class="rsm-race-section rsm-race-section--elev">
                     <h2 class="rsm-section-title">
                         <?php esc_html_e( 'Elevation profile', 'race-series-manager' ); ?>
