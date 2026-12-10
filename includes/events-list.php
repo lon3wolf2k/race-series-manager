@@ -581,10 +581,18 @@ function rsm_get_events_list_markup( $args = array() ) {
                 <?php if ( $past ) : ?>
                     <h2 class="rsm-events-list__heading"><?php esc_html_e( 'Upcoming events', 'race-series-manager' ); ?></h2>
                 <?php endif; ?>
-                <div class="rsm-events-grid">
+                <?php
+                // Keep rows balanced: one event is shown wide, two side by
+                // side, three or more as one wide card for the next event and
+                // the rest in up to three columns.
+                $rsm_count    = count( $upcoming );
+                $rsm_featured = $args['featured'] && 2 !== $rsm_count;
+                $rsm_cols     = min( 3, max( 1, $rsm_featured ? $rsm_count - 1 : $rsm_count ) );
+                ?>
+                <div class="rsm-events-grid rsm-events-grid--cols-<?php echo (int) $rsm_cols; ?>">
                     <?php
                     foreach ( $upcoming as $i => $event ) {
-                        $variant = ( 0 === $i && $args['featured'] ) ? 'featured' : '';
+                        $variant = ( 0 === $i && $rsm_featured ) ? 'featured' : '';
                         echo rsm_events_list_card_markup( $event, $settings, $variant ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
                     }
                     ?>
@@ -597,7 +605,7 @@ function rsm_get_events_list_markup( $args = array() ) {
                 <?php if ( $upcoming || 'past' !== $args['show'] ) : ?>
                     <h2 class="rsm-events-list__heading"><?php esc_html_e( 'Past events', 'race-series-manager' ); ?></h2>
                 <?php endif; ?>
-                <div class="rsm-events-grid rsm-events-grid--past">
+                <div class="rsm-events-grid rsm-events-grid--cols-3 rsm-events-grid--past">
                     <?php
                     foreach ( $past as $event ) {
                         echo rsm_events_list_card_markup( $event, $settings, 'past' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
