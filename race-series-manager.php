@@ -67,6 +67,7 @@ require_once RSM_PLUGIN_DIR . 'includes/meta-results.php';      // αποτελ�
 require_once RSM_PLUGIN_DIR . 'includes/results-table.php';
 require_once RSM_PLUGIN_DIR . 'includes/results-frontend.php';  // αποτελέσματα (frontend)
 require_once RSM_PLUGIN_DIR . 'includes/shortcodes.php';
+require_once RSM_PLUGIN_DIR . 'includes/events-list.php';
 require_once RSM_PLUGIN_DIR . 'includes/widgets.php';
 require_once RSM_PLUGIN_DIR . 'includes/pdf-booklet.php';
 require_once RSM_PLUGIN_DIR . 'includes/polylang.php';
@@ -98,6 +99,7 @@ function rsm_register_frontend_assets() {
     wp_register_style( 'rsm-showcase', RSM_PLUGIN_URL . 'assets/css/rsm-showcase.css', array( 'rsm-core' ), RSM_PLUGIN_VERSION );
     wp_register_style( 'rsm-banner', RSM_PLUGIN_URL . 'assets/css/rsm-banner.css', array( 'rsm-core' ), RSM_PLUGIN_VERSION );
     wp_register_style( 'rsm-features', RSM_PLUGIN_URL . 'assets/css/rsm-features.css', array( 'rsm-core' ), RSM_PLUGIN_VERSION );
+    wp_register_style( 'rsm-events-list', RSM_PLUGIN_URL . 'assets/css/rsm-events-list.css', array( 'rsm-core' ), RSM_PLUGIN_VERSION );
     wp_register_style( 'rsm-lightbox-style', RSM_PLUGIN_URL . 'assets/css/rsm-lightbox.css', array(), RSM_PLUGIN_VERSION );
     wp_register_style( 'rsm-theme-light', RSM_PLUGIN_URL . 'assets/css/rsm-theme-light.css', array(), RSM_PLUGIN_VERSION );
     wp_register_style( 'rsm-theme-dark', RSM_PLUGIN_URL . 'assets/css/rsm-theme-dark.css', array(), RSM_PLUGIN_VERSION );
@@ -153,6 +155,7 @@ function rsm_enqueue_style_bundle() {
     wp_enqueue_style( 'rsm-showcase' );
     wp_enqueue_style( 'rsm-banner' );
     wp_enqueue_style( 'rsm-features' );
+    wp_enqueue_style( 'rsm-events-list' );
     wp_enqueue_style( 'rsm-lightbox-style' );
     rsm_enqueue_theme_style();
 }
@@ -184,7 +187,8 @@ function rsm_enqueue_assets() {
         $widget_active ||
         is_singular( 'cmt_race' ) ||
         is_singular( 'cmt_event' ) ||
-        is_post_type_archive( 'cmt_race' )
+        is_post_type_archive( 'cmt_race' ) ||
+        is_post_type_archive( 'cmt_event' )
     ) {
         rsm_enqueue_style_bundle();
 
@@ -248,6 +252,15 @@ function rsm_template_loader( $template ) {
         $event_template = RSM_PLUGIN_DIR . 'templates/single-cmt_event.php';
         if ( file_exists( $event_template ) ) {
             return $event_template;
+        }
+    }
+
+    // Events archive (/events/): event cards. A theme can still use its own
+    // archive-cmt_event.php.
+    if ( is_post_type_archive( 'cmt_event' ) && ! locate_template( array( 'archive-cmt_event.php' ) ) ) {
+        $archive_template = RSM_PLUGIN_DIR . 'templates/archive-cmt_event.php';
+        if ( file_exists( $archive_template ) ) {
+            return $archive_template;
         }
     }
 

@@ -1,0 +1,453 @@
+/* ==========================================================
+   RACE SERIES MANAGER - EVENTS LIST (/events/ and [rsm_events])
+   Colours come from the theme variables (rsm-theme-*.css).
+   ======================================================= */
+
+.rsm-events-page {
+    max-width: 1200px;
+    margin: 40px auto 80px;
+    padding: 0 20px;
+    color: var(--rsm-text-secondary);
+}
+
+.rsm-events-page__header {
+    margin-bottom: 28px;
+}
+
+.rsm-events-page__title {
+    margin: 0 0 6px;
+    color: var(--rsm-text-primary);
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.rsm-events-page__intro {
+    margin: 0;
+    max-width: 70ch;
+    color: var(--rsm-text-muted);
+    font-size: 17px;
+}
+
+.rsm-events-list__section + .rsm-events-list__section {
+    margin-top: 48px;
+}
+
+.rsm-events-list__heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 18px;
+    color: var(--rsm-text-primary);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.rsm-events-list__heading::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: var(--rsm-border);
+}
+
+.rsm-events-list__empty {
+    padding: 30px;
+    border: 1px dashed var(--rsm-border-strong);
+    border-radius: 14px;
+    text-align: center;
+    color: var(--rsm-text-muted);
+}
+
+/* Grid
+---------------------------------------------------------- */
+.rsm-events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.rsm-events-grid--past {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Card
+---------------------------------------------------------- */
+.rsm-events-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--rsm-surface);
+    border: 1px solid var(--rsm-border);
+    border-radius: 16px;
+    box-shadow: var(--rsm-shadow);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rsm-events-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--rsm-shadow-strong);
+}
+
+.rsm-events-card__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--rsm-muted-tint);
+}
+
+.rsm-events-card__img,
+.rsm-events-card__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.rsm-events-card:hover .rsm-events-card__img {
+    transform: scale(1.04);
+}
+
+/* No image: theme-coloured mountains. */
+.rsm-events-card__placeholder {
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 225'%3E%3Cpath d='M0 225 L110 95 L160 150 L240 55 L400 225 Z' fill='%23ffffff' fill-opacity='0.18'/%3E%3Cpath d='M0 225 L70 160 L130 200 L210 120 L300 190 L350 150 L400 190 L400 225 Z' fill='%23ffffff' fill-opacity='0.22'/%3E%3C/svg%3E") center bottom / cover no-repeat,
+        linear-gradient(135deg, var(--rsm-accent) 0%, var(--rsm-badge) 100%);
+}
+
+.rsm-events-card__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 40%);
+    pointer-events: none;
+}
+
+/* Date tile on the image. */
+.rsm-events-card__datetile {
+    position: absolute;
+    z-index: 1;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 58px;
+    padding: 7px 8px 6px;
+    border-radius: 12px;
+    background: var(--rsm-surface);
+    color: var(--rsm-text-primary);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    line-height: 1;
+    text-align: center;
+}
+
+.rsm-events-card__day {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.rsm-events-card__month {
+    margin-top: 3px;
+    color: var(--rsm-cta-bg, var(--rsm-badge));
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.rsm-events-card__year {
+    margin-top: 3px;
+    color: var(--rsm-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* "In 12 days" / "Cancelled" flag. */
+.rsm-events-card__flag {
+    position: absolute;
+    z-index: 1;
+    top: 14px;
+    right: 14px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.62);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    backdrop-filter: blur(4px);
+}
+
+.rsm-events-card__flag--cancelled {
+    background: #b42318;
+    text-transform: uppercase;
+}
+
+.rsm-events-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 20px 20px;
+}
+
+.rsm-events-card__title {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.25;
+}
+
+.rsm-events-card__title a {
+    color: var(--rsm-text-primary);
+    text-decoration: none;
+}
+
+.rsm-events-card__title a:hover,
+.rsm-events-card__title a:focus-visible {
+    color: var(--rsm-link);
+}
+
+.rsm-events-card__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--rsm-text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rsm-events-card__fact {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+
+.rsm-events-card__fact svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: var(--rsm-accent);
+}
+
+.rsm-events-card__excerpt {
+    margin: 0;
+    color: var(--rsm-text-soft);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+/* Races */
+.rsm-events-card__races {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rsm-border);
+}
+
+.rsm-events-card__race {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 0;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rsm-border);
+    font-size: 15px;
+}
+
+.rsm-events-card__race-name {
+    color: var(--rsm-text-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rsm-events-card__race-name:hover,
+.rsm-events-card__race-name:focus-visible {
+    color: var(--rsm-link);
+    text-decoration: underline;
+}
+
+.rsm-events-card__race .rsm-status-badge {
+    margin: 0;
+    font-size: 10px;
+}
+
+.rsm-events-card__race-meta {
+    margin-left: auto;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--rsm-surface-muted);
+    color: var(--rsm-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.rsm-events-card__race--more a {
+    color: var(--rsm-link);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Actions */
+.rsm-events-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.rsm-events-card__actions .rsm-summary-btn {
+    margin: 0;
+}
+
+.rsm-events-card__actions .rsm-summary-btn.rsm-btn-register {
+    padding: 11px 16px;
+    font-size: 14px;
+}
+
+.rsm-events-card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--rsm-link);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rsm-events-card__more::after {
+    content: "\2192";
+    transition: transform 0.15s ease;
+}
+
+.rsm-events-card__more:hover::after,
+.rsm-events-card__more:focus-visible::after {
+    transform: translateX(3px);
+}
+
+/* Next event: wide card, image beside the text. */
+.rsm-events-card--featured {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 820px) {
+    .rsm-events-card--featured {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+
+    .rsm-events-card--featured .rsm-events-card__media {
+        aspect-ratio: auto;
+        min-height: 360px;
+    }
+
+    .rsm-events-card--featured .rsm-events-card__body {
+        padding: 28px 30px;
+        gap: 14px;
+    }
+
+    .rsm-events-card--featured .rsm-events-card__title {
+        font-size: 30px;
+    }
+
+    .rsm-events-card--featured .rsm-events-card__datetile {
+        top: 18px;
+        left: 18px;
+        min-width: 70px;
+    }
+
+    .rsm-events-card--featured .rsm-events-card__day {
+        font-size: 30px;
+    }
+
+    .rsm-events-card--featured .rsm-events-card__actions .rsm-summary-btn.rsm-btn-register {
+        padding: 13px 20px;
+        font-size: 15px;
+    }
+}
+
+/* Past events: quieter. */
+.rsm-events-card--past {
+    box-shadow: none;
+}
+
+.rsm-events-card--past .rsm-events-card__img {
+    filter: grayscale(0.55);
+}
+
+.rsm-events-card--past:hover .rsm-events-card__img {
+    filter: none;
+}
+
+.rsm-events-card--past .rsm-events-card__title {
+    font-size: 18px;
+}
+
+.rsm-events-card--past .rsm-events-card__race {
+    padding: 6px 0;
+    font-size: 14px;
+}
+
+.rsm-events-card--past .rsm-events-card__btn-results {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.rsm-events-card.is-cancelled .rsm-events-card__img {
+    filter: grayscale(1);
+}
+
+/* Phones
+---------------------------------------------------------- */
+@media (max-width: 600px) {
+    .rsm-events-page {
+        margin-top: 24px;
+        margin-bottom: 50px;
+        padding: 0 14px;
+    }
+
+    .rsm-events-grid,
+    .rsm-events-grid--past {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .rsm-events-card__body {
+        padding: 16px;
+    }
+
+    .rsm-events-card__actions .rsm-summary-btn.rsm-btn-register {
+        flex: 1 1 100%;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rsm-events-card,
+    .rsm-events-card__img,
+    .rsm-events-card__more::after {
+        transition: none;
+    }
+
+    .rsm-events-card:hover,
+    .rsm-events-card:hover .rsm-events-card__img {
+        transform: none;
+    }
+}

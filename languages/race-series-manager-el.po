@@ -2228,3 +2228,44 @@ msgstr "αυτός ο τύπος αρχείου δεν επιτρέπεται ε
 #: includes/meta-race.php:271 includes/meta-results.php:85
 msgid "— None —"
 msgstr "— Καμία —"
+#: includes/events-list.php
+msgid "Happening now"
+msgstr "Σε εξέλιξη"
+
+#: includes/events-list.php
+msgid "Today"
+msgstr "Σήμερα"
+
+#: includes/events-list.php
+msgid "Tomorrow"
+msgstr "Αύριο"
+
+#. translators: %s: number of days until the event
+#: includes/events-list.php
+msgid "In %s day"
+msgid_plural "In %s days"
+msgstr[0] "Σε %s ημέρα"
+msgstr[1] "Σε %s ημέρες"
+
+#. translators: %s: number of races not listed on the card
+#: includes/events-list.php
+msgid "+%s more race"
+msgid_plural "+%s more races"
+msgstr[0] "+%s ακόμη αγώνας"
+msgstr[1] "+%s ακόμη αγώνες"
+
+#: includes/events-list.php
+msgid "Upcoming events"
+msgstr "Επερχόμενες εκδηλώσεις"
+
+#: includes/events-list.php
+msgid "Past events"
+msgstr "Προηγούμενες εκδηλώσεις"
+
+#: includes/admin-menu.php
+msgid "List all events as cards (the same cards as the /events/ page). show = all, upcoming or past."
+msgstr "Λίστα όλων των εκδηλώσεων σε κάρτες (ίδιες με τη σελίδα /events/). show = all, upcoming ή past."
+
+#: includes/admin-help.php
+msgid "lists all events as cards with image, dates, start location, races and the Registration button, like the /events/ page. show = all, upcoming or past; limit = most events per section; featured=\"no\" turns off the wide card for the next event."
+msgstr "εμφανίζει όλες τις εκδηλώσεις σε κάρτες με εικόνα, ημερομηνίες, τόπο εκκίνησης, αγώνες και το κουμπί Εγγραφής, όπως η σελίδα /events/. show = all, upcoming ή past· limit = μέγιστος αριθμός εκδηλώσεων ανά ενότητα· featured=\"no\" απενεργοποιεί τη μεγάλη κάρτα της επόμενης εκδήλωσης."

@@ -49,11 +49,13 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - **Aid stations & cut-offs:** In the race details, add one row per station (Station, KM, D+, D-, Cut-off), all typed by hand; add, remove and reorder rows. They show as a printable table on the race page and in the PDF booklet. Nothing is taken from the GPX file.
 - **Route map & profile:** Upload the race GPX file under *Race media & map* and tick "Show an interactive map…" and/or "Show an elevation profile…". Aid stations with a KM value are marked on both. A separate checkbox shows or hides the uploaded elevation image on the race page. The plugin allows `.gpx` uploads in the media library; GPX files that contain scripts or embedded HTML are refused.
 - **PDF Booklet:** The "Race booklet" button on the race page creates the PDF. The elevation profile is drawn from the GPX file when it has elevation data; otherwise the uploaded elevation image is used. The map is the uploaded static map image. Bundled Dompdf is used if no system version is available.
+- **Events page:** `/events/` lists all events as cards: image, dates, start location, races with distance and D+, race status, the Registration button and a link to the event. The next event is shown as a wide card; past events follow in their own section with a Results button when results exist. Place the same list on any page with `[rsm_events]` (`show="all|upcoming|past"`, `limit`, `featured="no"`). A theme's own `archive-cmt_event.php` still wins.
 - **Themes:** Choose a frontend theme (light, dark, green, autumn, summer) under **RS Manager > Settings** to match your site style.
 
 ## Changelog
 
 - **1.18** – The map Print button on the race page no longer prints empty frames: it waits for the map and elevation images to load, then prints them together on one A4 landscape page.
+- **1.17** – New events page (`/events/`) and `[rsm_events]` shortcode: event cards with image, date tile, "in N days", start location, races, status and the Registration button; upcoming and past events in separate sections.
 - **1.16** – The Registration button stands out on race and event pages, the event overview and the event banner: filled call-to-action colour per theme, larger, bold, with an arrow.
 - **1.15** – Export/import carries Polylang data (language, translation links, button label translations) when Polylang is active on both sites; nothing changes without Polylang.
 - **1.14** – Help page, dashboard tips, plugin description and this README brought up to date with the latest features; Greek translation for the new texts.
