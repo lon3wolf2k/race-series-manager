@@ -186,7 +186,8 @@ function rsm_get_race_showcase_image_url( $race_id ) {
         }
     }
 
-    $placeholder_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Race placeholder"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%23f05a24"/><stop offset="100%" stop-color="%2328457a"/></linearGradient></defs><rect width="800" height="600" fill="url(%23g)"/><text x="50%" y="50%" fill="white" font-size="48" font-family="Arial, sans-serif" text-anchor="middle" dominant-baseline="middle">Race</text></svg>';
+    $placeholder_text = esc_html__( 'Race', 'race-series-manager' );
+    $placeholder_svg  = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="' . $placeholder_text . '"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f05a24"/><stop offset="100%" stop-color="#28457a"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><text x="50%" y="50%" fill="white" font-size="48" font-family="Arial, sans-serif" text-anchor="middle" dominant-baseline="middle">' . $placeholder_text . '</text></svg>';
 
     return 'data:image/svg+xml;utf8,' . rawurlencode( $placeholder_svg );
 }

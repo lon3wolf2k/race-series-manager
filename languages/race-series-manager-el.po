@@ -2228,6 +2228,7 @@ msgstr "αυτός ο τύπος αρχείου δεν επιτρέπεται ε
 #: includes/meta-race.php:271 includes/meta-results.php:85
 msgid "— None —"
 msgstr "— Καμία —"
+
 #: includes/events-list.php
 msgid "Happening now"
 msgstr "Σε εξέλιξη"
