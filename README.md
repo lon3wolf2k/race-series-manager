@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.23
+- **Version:** 1.24
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -23,6 +23,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - Searchable per-runner results tables imported from CSV, with race/category/gender filters.
 - schema.org `SportsEvent` structured data and "Add to calendar" (.ics and Google Calendar) buttons.
 - Admin dashboard and settings organised in tabs and cards (Overview, Shortcodes, Tools, Help; Display, REST API & embeds, Backup & tools).
+- *Delete all plugin data* tool (Settings → Backup & tools → Danger zone) with YES confirmation, to start from scratch.
 - Export/import of all Events, Races, Results and settings to another site, as JSON (files fetched from their address) or as a ZIP that carries the images, PDFs and GPX files. Import can update existing items (matched by slug) instead of skipping them. With Polylang active on both sites, the export also carries each item's language, its translation links and the translations of the button labels.
 - REST API integration for external consumption of race data.
 - Translation-ready with `.po`/`.mo` files in `/languages`.
@@ -56,6 +57,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Changelog
 
+- **1.24** – *Delete all plugin data* (Settings → Backup & tools → Danger zone) to start from scratch: removes every Event, Race and Result in every language and status (drafts and trash included) with all their fields, the plugin settings and the cached PDF booklets. Typing YES is required (checked on the server too), and the card offers an export first. An optional checkbox also deletes their images, PDFs and GPX files from the Media Library, keeping files that other content still uses. Uninstalling the plugin still keeps the data. Messages after importing settings or data now show on the Settings page.
 - **1.23** – Registration button shows its label exactly as set in Settings (no forced capitals), also on race and event pages, and keeps the same size as the other buttons. On the event banner it is now a solid white button so it stands out on the orange end of the gradient.
 - **1.22** – Upcoming events box in the sidebar of event and race pages, below the summary: the next five upcoming events with linked title and date, leaving out the event being viewed and following the Polylang language. Turned on or off with the new *Show upcoming events in sidebar* setting (Settings → Display), with its own translatable heading. On race pages the summary no longer sticks while scrolling when the box is shown, so it never covers it.
 - **1.21** – Security: GPX files (uploads and imports) are now also read as XML and refused when they hide HTML/SVG code with character references or prefixed tags, carry processing instructions or script links. The Print buttons escape the page heading they copy into the print window. The race placeholder image shows a translated label and its colours again.

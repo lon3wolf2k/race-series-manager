@@ -135,9 +135,43 @@
         });
     }
 
+    // Danger zone: the delete button works only once YES is typed (checked again on the server).
+    function initResetForms() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-rsm-reset-form]'), function (form) {
+            var input = form.querySelector('[data-rsm-reset-input]');
+            var submit = form.querySelector('[data-rsm-reset-submit]');
+            if (!input || !submit) {
+                return;
+            }
+
+            function confirmed() {
+                return input.value.trim() === 'YES';
+            }
+
+            function update() {
+                submit.disabled = !confirmed();
+            }
+
+            input.addEventListener('input', update);
+            form.addEventListener('submit', function (event) {
+                if (!confirmed()) {
+                    event.preventDefault();
+                    input.focus();
+                    return;
+                }
+                // Avoid a second submit while the deletion runs.
+                window.setTimeout(function () {
+                    submit.disabled = true;
+                }, 0);
+            });
+            update();
+        });
+    }
+
     function init() {
         Array.prototype.forEach.call(document.querySelectorAll('[data-rsm-tabs]'), initTabs);
         initCopyButtons();
+        initResetForms();
     }
 
     if (document.readyState === 'loading') {
