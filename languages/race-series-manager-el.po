@@ -2294,3 +2294,23 @@ msgstr "Ετικέτα κουμπιού γκαλερί"
 #: includes/admin-help.php
 msgid "Add a Gallery URL on the event edit screen (under Live tracking) to show a Gallery button below Results on the event and race pages, the event overview, the event banner and the events page. It is hidden when the field is empty."
 msgstr "Συμπληρώστε το URL γκαλερί στην επεξεργασία της διοργάνωσης (κάτω από το Live tracking) για να εμφανίζεται κουμπί Γκαλερί κάτω από τα Αποτελέσματα στις σελίδες διοργάνωσης και αγώνα, στην επισκόπηση, στο banner και στη σελίδα διοργανώσεων. Όταν το πεδίο είναι κενό, το κουμπί δεν εμφανίζεται."
+
+#: includes/settings.php
+msgid "Choose the color theme of the plugin elements and what the event and race sidebars show."
+msgstr "Επιλέξτε το χρωματικό θέμα για τα στοιχεία του plugin και τι εμφανίζεται στις πλαϊνές στήλες των διοργανώσεων και των αγώνων."
+
+#: includes/settings.php
+msgid "Show upcoming events in sidebar"
+msgstr "Εμφάνιση επερχόμενων εκδηλώσεων στην πλαϊνή στήλη"
+
+#: includes/settings.php
+msgid "Show a box with the next upcoming events (title and date) in the sidebar of event and race pages, below the summary. The event being viewed is left out and the box is hidden when there are no other upcoming events."
+msgstr "Εμφανίζει ένα πλαίσιο με τις επόμενες επερχόμενες εκδηλώσεις (τίτλος και ημερομηνία) στην πλαϊνή στήλη των σελίδων διοργάνωσης και αγώνα, κάτω από τη σύνοψη. Η διοργάνωση που προβάλλεται δεν περιλαμβάνεται, και το πλαίσιο κρύβεται όταν δεν υπάρχουν άλλες επερχόμενες εκδηλώσεις."
+
+#: includes/settings.php
+msgid "Upcoming events box heading"
+msgstr "Τίτλος πλαισίου επερχόμενων εκδηλώσεων"
+
+#: includes/admin-help.php
+msgid "Tick “Show upcoming events in sidebar” (Settings → Display) to list the next five upcoming events, with title and date, in a box below the summary on event and race pages. The event being viewed is left out, only events in the visitor’s language are listed with Polylang, and the box is hidden when there is nothing to show. Its heading can be changed and translated like the button labels."
+msgstr "Τσεκάρετε το «Εμφάνιση επερχόμενων εκδηλώσεων στην πλαϊνή στήλη» (Ρυθμίσεις → Εμφάνιση) για να εμφανίζονται οι επόμενες πέντε επερχόμενες εκδηλώσεις, με τίτλο και ημερομηνία, σε πλαίσιο κάτω από τη σύνοψη στις σελίδες διοργάνωσης και αγώνα. Η διοργάνωση που προβάλλεται δεν περιλαμβάνεται, με το Polylang εμφανίζονται μόνο εκδηλώσεις στη γλώσσα του επισκέπτη, και το πλαίσιο κρύβεται όταν δεν υπάρχει κάτι να δείξει. Ο τίτλος του αλλάζει και μεταφράζεται όπως οι ετικέτες των κουμπιών."

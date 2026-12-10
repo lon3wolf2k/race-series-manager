@@ -655,3 +655,121 @@ function rsm_events_shortcode( $atts ) {
     );
 }
 add_shortcode( 'rsm_events', 'rsm_events_shortcode' );
+
+/**
+ * Upcoming events for the sidebar box of event and race pages.
+ *
+ * Only events with a date that has not passed yet, soonest first. Polylang
+ * keeps the query to the current language, as on the events page.
+ *
+ * @param int[] $exclude_ids Events to leave out (the event being viewed and its translations).
+ * @param int   $limit       Most events to return.
+ *
+ * @return array[] Each { id, title, url, start, date_label, when_label }.
+ */
+function rsm_get_sidebar_upcoming_events( $exclude_ids = array(), $limit = 5 ) {
+    $settings    = rsm_get_settings();
+    $exclude_ids = array_map( 'absint', (array) $exclude_ids );
+
+    $query = new WP_Query(
+        array(
+            'post_type'      => 'cmt_event',
+            'post_status'    => 'publish',
+            'posts_per_page' => -1,
+            'no_found_rows'  => true,
+            'post__not_in'   => $exclude_ids,
+        )
+    );
+
+    $today  = rsm_local_datetime_to_timestamp( wp_date( 'Y-m-d' ) );
+    $events = array();
+
+    foreach ( $query->posts as $event ) {
+        if ( post_password_required( $event ) ) {
+            continue;
+        }
+
+        $races = rsm_events_list_get_races( $event->ID, $settings );
+        $range = rsm_events_list_date_range( $event->ID, $races );
+
+        if ( ! $range['start'] || ( $today && $range['end'] < $today ) ) {
+            continue;
+        }
+
+        $events[] = array(
+            'id'         => $event->ID,
+            'title'      => get_the_title( $event ),
+            'url'        => get_permalink( $event ),
+            'start'      => $range['start'],
+            'date_label' => rsm_events_list_date_label( $event->ID, $range ),
+            'when_label' => rsm_events_list_when_label( $range ),
+        );
+    }
+
+    usort(
+        $events,
+        function ( $a, $b ) {
+            return $a['start'] <=> $b['start'];
+        }
+    );
+
+    /**
+     * Filters how many events the sidebar "Upcoming events" box lists.
+     *
+     * @param int $limit Default 5.
+     */
+    $limit = max( 1, absint( apply_filters( 'rsm_sidebar_upcoming_events_limit', $limit ) ) );
+
+    return array_slice( $events, 0, $limit );
+}
+
+/**
+ * Markup of the sidebar "Upcoming events" box.
+ *
+ * Empty when the box is turned off in Settings or there is nothing to show.
+ *
+ * @param int $current_event_id Event being viewed (left out of the list), 0 for none.
+ *
+ * @return string
+ */
+function rsm_get_sidebar_upcoming_events_markup( $current_event_id = 0 ) {
+    $settings = rsm_get_settings();
+
+    if ( empty( $settings['sidebar_upcoming_events'] ) ) {
+        return '';
+    }
+
+    $exclude = array();
+    if ( $current_event_id ) {
+        $exclude = function_exists( 'rsm_get_event_translation_ids' ) ? rsm_get_event_translation_ids( $current_event_id ) : array( absint( $current_event_id ) );
+    }
+
+    $events = rsm_get_sidebar_upcoming_events( $exclude );
+
+    if ( ! $events ) {
+        return '';
+    }
+
+    $heading = rsm_get_setting_label( $settings, 'sidebar_upcoming_label', 'Upcoming events' );
+
+    ob_start();
+    ?>
+    <section class="rsm-sidebar-upcoming" aria-label="<?php echo esc_attr( $heading ); ?>">
+        <h2 class="rsm-summary-title rsm-sidebar-upcoming__title"><?php echo esc_html( $heading ); ?></h2>
+        <ul class="rsm-sidebar-upcoming__list">
+            <?php foreach ( $events as $event ) : ?>
+                <li class="rsm-sidebar-upcoming__item">
+                    <a class="rsm-sidebar-upcoming__link" href="<?php echo esc_url( $event['url'] ); ?>">
+                        <span class="rsm-sidebar-upcoming__name"><?php echo esc_html( $event['title'] ); ?></span>
+                        <?php if ( $event['date_label'] ) : ?>
+                            <span class="rsm-sidebar-upcoming__date"><?php echo esc_html( $event['date_label'] ); ?></span>
+                        <?php endif; ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+    <?php
+
+    return ob_get_clean();
+}

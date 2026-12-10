@@ -287,6 +287,8 @@ while ( have_posts() ) :
                 <?php endif; ?>
 
             </div>
+
+            <?php echo function_exists( 'rsm_get_sidebar_upcoming_events_markup' ) ? rsm_get_sidebar_upcoming_events_markup( (int) $event_id ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
         </aside>
 
     </div>

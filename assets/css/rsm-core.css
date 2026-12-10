@@ -364,6 +364,75 @@
     color: var(--rsm-text-primary);
 }
 
+/* Sidebar "Upcoming events" box (below the summary)
+---------------------------------------------------------- */
+
+/* The summary stops sticking when a box follows it, so it never covers the box. */
+.rsm-race-sidebar--has-upcoming .rsm-race-summary {
+    position: static;
+}
+
+.rsm-sidebar-upcoming {
+    background: var(--rsm-surface);
+    border-radius: 24px;
+    padding: 22px 22px 24px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.10);
+    border: 1px solid var(--rsm-border);
+    margin-top: 24px;
+    color: var(--rsm-text-secondary);
+}
+
+.rsm-sidebar-upcoming__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.rsm-sidebar-upcoming__item {
+    margin: 0;
+    padding: 0;
+}
+
+.rsm-sidebar-upcoming__link {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--rsm-surface-alt, var(--rsm-surface));
+    border: 1px solid var(--rsm-border);
+    color: var(--rsm-text-primary);
+    text-decoration: none;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.rsm-sidebar-upcoming__link:hover,
+.rsm-sidebar-upcoming__link:focus-visible {
+    background: var(--rsm-accent);
+    border-color: transparent;
+    color: var(--rsm-accent-contrast);
+    transform: translateY(-1px);
+}
+
+.rsm-sidebar-upcoming__name {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.rsm-sidebar-upcoming__date {
+    font-size: 13px;
+    color: var(--rsm-text-muted);
+}
+
+.rsm-sidebar-upcoming__link:hover .rsm-sidebar-upcoming__date,
+.rsm-sidebar-upcoming__link:focus-visible .rsm-sidebar-upcoming__date {
+    color: var(--rsm-accent-contrast);
+}
+
 /* Summary buttons
 ---------------------------------------------------------- */
 

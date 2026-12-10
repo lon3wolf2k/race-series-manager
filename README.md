@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.21
+- **Version:** 1.22
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -50,11 +50,13 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - **Aid stations & cut-offs:** In the race details, add one row per station (Station, KM, D+, D-, Cut-off), all typed by hand; add, remove and reorder rows. They show as a printable table on the race page and in the PDF booklet. Nothing is taken from the GPX file.
 - **Route map & profile:** Upload the race GPX file under *Race media & map* and tick "Show an interactive map…" and/or "Show an elevation profile…". Aid stations with a KM value are marked on both. A separate checkbox shows or hides the uploaded elevation image on the race page. The plugin allows `.gpx` uploads in the media library; GPX files that contain scripts or embedded HTML are refused.
 - **PDF Booklet:** The "Race booklet" button on the race page creates the PDF. The elevation profile is drawn from the GPX file when it has elevation data; otherwise the uploaded elevation image is used. The map is the uploaded static map image. Bundled Dompdf is used if no system version is available.
+- **Upcoming events in the sidebar:** Tick *Show upcoming events in sidebar* under **RS Manager > Settings > Display** to add a box below the summary on event and race pages with the next five upcoming events (linked title and date). The event being viewed is left out, Polylang keeps the list to the visitor's language, and the box is hidden when there is nothing to show. The heading ("Upcoming events") can be changed and translated with Polylang like the button labels; the number can be changed with the `rsm_sidebar_upcoming_events_limit` filter.
 - **Events page:** `/events/` lists all events as cards: image, dates, start location, races with distance and D+, race status, the Registration button and a link to the event. The next event is shown as a wide card; past events follow in their own section with a Results button when results exist. Place the same list on any page with `[rsm_events]` (`show="all|upcoming|past"`, `limit`, `featured="no"`). A theme's own `archive-cmt_event.php` still wins.
 - **Themes:** Choose a frontend theme (light, dark, green, autumn, summer) under **RS Manager > Settings** to match your site style.
 
 ## Changelog
 
+- **1.22** – Upcoming events box in the sidebar of event and race pages, below the summary: the next five upcoming events with linked title and date, leaving out the event being viewed and following the Polylang language. Turned on or off with the new *Show upcoming events in sidebar* setting (Settings → Display), with its own translatable heading. On race pages the summary no longer sticks while scrolling when the box is shown, so it never covers it.
 - **1.21** – Security: GPX files (uploads and imports) are now also read as XML and refused when they hide HTML/SVG code with character references or prefixed tags, carry processing instructions or script links. The Print buttons escape the page heading they copy into the print window. The race placeholder image shows a translated label and its colours again.
 - **1.20** – Gallery button: a new Gallery URL field on the event edit screen (under Live tracking). When filled, a Gallery button appears right below Results on the event and race pages, in the event overview, the event banner and the events page cards. Its label can be changed (and translated with Polylang) like the other buttons; included in export/import and the REST API (`_rsm_event_gallery_url`).
 - **1.19** – Events page: an event without its own image now borrows one from its Polylang translation, a race (or race translation) or the first race gallery image, before falling back to the placeholder. Balanced layout: one upcoming event is shown wide, two side by side, three or more as a wide card plus up to three columns.
