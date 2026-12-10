@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: race-series-manager\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-05 04:48+0000\n"
-"PO-Revision-Date: 2026-12-10 16:04+0000\n"
+"PO-Revision-Date: 2026-12-10 23:20+0000\n"
 "Last-Translator: \n"
 "Language-Team: Greek\n"
 "Language: el\n"
@@ -2314,3 +2314,86 @@ msgstr "Τίτλος πλαισίου επερχόμενων εκδηλώσεω�
 #: includes/admin-help.php
 msgid "Tick “Show upcoming events in sidebar” (Settings → Display) to list the next five upcoming events, with title and date, in a box below the summary on event and race pages. The event being viewed is left out, only events in the visitor’s language are listed with Polylang, and the box is hidden when there is nothing to show. Its heading can be changed and translated like the button labels."
 msgstr "Τσεκάρετε το «Εμφάνιση επερχόμενων εκδηλώσεων στην πλαϊνή στήλη» (Ρυθμίσεις → Εμφάνιση) για να εμφανίζονται οι επόμενες πέντε επερχόμενες εκδηλώσεις, με τίτλο και ημερομηνία, σε πλαίσιο κάτω από τη σύνοψη στις σελίδες διοργάνωσης και αγώνα. Η διοργάνωση που προβάλλεται δεν περιλαμβάνεται, με το Polylang εμφανίζονται μόνο εκδηλώσεις στη γλώσσα του επισκέπτη, και το πλαίσιο κρύβεται όταν δεν υπάρχει κάτι να δείξει. Ο τίτλος του αλλάζει και μεταφράζεται όπως οι ετικέτες των κουμπιών."
+
+#: includes/reset-data.php
+msgid "Danger zone"
+msgstr "Ζώνη κινδύνου"
+
+#: includes/reset-data.php
+msgid "Delete all plugin data"
+msgstr "Διαγραφή όλων των δεδομένων του πρόσθετου"
+
+#: includes/reset-data.php
+msgid "Start the plugin from scratch. This permanently deletes, in every language and status (drafts and trash included):"
+msgstr "Ξεκινήστε το πρόσθετο από την αρχή. Διαγράφονται οριστικά, σε όλες τις γλώσσες και καταστάσεις (μαζί με πρόχειρα και κάδο):"
+
+#: includes/reset-data.php
+msgid "all their fields (dates, GPX, aid stations, results tables, gallery and so on)"
+msgstr "όλα τα πεδία τους (ημερομηνίες, GPX, σταθμοί ανεφοδιασμού, πίνακες αποτελεσμάτων, gallery κ.λπ.)"
+
+#: includes/reset-data.php
+msgid "the RS Manager settings on every tab"
+msgstr "οι ρυθμίσεις του RS Manager σε όλες τις καρτέλες"
+
+#: includes/reset-data.php
+msgid "the cached PDF booklets"
+msgstr "τα αποθηκευμένα φυλλάδια PDF"
+
+#: includes/reset-data.php
+msgid "Pages, posts, menus, widgets and Polylang string translations are not touched. Shortcodes and widgets that point to deleted items will show nothing until you add new ones."
+msgstr "Σελίδες, άρθρα, μενού, widgets και οι μεταφράσεις κειμένων του Polylang δεν αγγίζονται. Τα shortcodes και τα widgets που δείχνουν σε διαγραμμένα στοιχεία δεν θα εμφανίζουν τίποτα μέχρι να προσθέσετε νέα."
+
+#: includes/reset-data.php
+msgid "This cannot be undone. Download a backup first."
+msgstr "Δεν αναιρείται. Κατεβάστε πρώτα αντίγραφο ασφαλείας."
+
+#: includes/reset-data.php
+msgid "Also delete their images, PDFs and GPX files from the Media Library"
+msgstr "Διαγραφή και των εικόνων, PDF και αρχείων GPX τους από τη Βιβλιοθήκη πολυμέσων"
+
+#: includes/reset-data.php
+msgid "Files that other pages or posts still use (featured image, image or link in their content, site logo or icon) are kept."
+msgstr "Αρχεία που χρησιμοποιούν ακόμη άλλες σελίδες ή άρθρα (επιλεγμένη εικόνα, εικόνα ή σύνδεσμος στο περιεχόμενο, λογότυπο ή εικονίδιο ιστότοπου) διατηρούνται."
+
+#. translators: %s: the word to type, YES
+#: includes/reset-data.php
+msgid "Type %s to confirm"
+msgstr "Πληκτρολογήστε %s για επιβεβαίωση"
+
+#: includes/reset-data.php
+msgid "Delete all data"
+msgstr "Διαγραφή όλων των δεδομένων"
+
+#: includes/reset-data.php
+msgid "You do not have permission to delete the plugin data."
+msgstr "Δεν έχετε δικαίωμα να διαγράψετε τα δεδομένα του πρόσθετου."
+
+#. translators: %s: the word to type, YES
+#: includes/reset-data.php
+msgid "Nothing was deleted: type %s in capital letters to confirm."
+msgstr "Δεν διαγράφηκε τίποτα: πληκτρολογήστε %s με κεφαλαία λατινικά για επιβεβαίωση."
+
+#. translators: %d: number of deleted events, races and results
+#: includes/reset-data.php
+msgid "All plugin data was deleted: %d item, the settings and the cached booklets."
+msgid_plural "All plugin data was deleted: %d items, the settings and the cached booklets."
+msgstr[0] "Διαγράφηκαν όλα τα δεδομένα του πρόσθετου: %d στοιχείο, οι ρυθμίσεις και τα αποθηκευμένα φυλλάδια."
+msgstr[1] "Διαγράφηκαν όλα τα δεδομένα του πρόσθετου: %d στοιχεία, οι ρυθμίσεις και τα αποθηκευμένα φυλλάδια."
+
+#. translators: %d: number of deleted Media Library files
+#: includes/reset-data.php
+msgid "%d Media Library file deleted."
+msgid_plural "%d Media Library files deleted."
+msgstr[0] "Διαγράφηκε %d αρχείο της Βιβλιοθήκης πολυμέσων."
+msgstr[1] "Διαγράφηκαν %d αρχεία της Βιβλιοθήκης πολυμέσων."
+
+#. translators: %d: number of kept Media Library files
+#: includes/reset-data.php
+msgid "%d file was kept because other content uses it."
+msgid_plural "%d files were kept because other content uses them."
+msgstr[0] "Διατηρήθηκε %d αρχείο, γιατί το χρησιμοποιεί άλλο περιεχόμενο."
+msgstr[1] "Διατηρήθηκαν %d αρχεία, γιατί τα χρησιμοποιεί άλλο περιεχόμενο."
+
+#: includes/admin-help.php
+msgid "To start from scratch, use “Delete all plugin data” in the Danger zone (Settings → Backup & tools). It permanently deletes every Event, Race and Result (all languages, drafts and trash), the settings and the cached booklets, after you type YES. Tick the box to also delete their Media Library files; files other content still uses are kept. Export your data first."
+msgstr "Για να ξεκινήσετε από την αρχή, χρησιμοποιήστε το «Διαγραφή όλων των δεδομένων του πρόσθετου» στη Ζώνη κινδύνου (Ρυθμίσεις → Αντίγραφα & εργαλεία). Διαγράφει οριστικά όλες τις Εκδηλώσεις, τους Αγώνες και τα Αποτελέσματα (όλες τις γλώσσες, πρόχειρα και κάδο), τις ρυθμίσεις και τα αποθηκευμένα φυλλάδια, αφού πληκτρολογήσετε YES. Τσεκάρετε το κουτάκι για να διαγραφούν και τα αρχεία τους από τη Βιβλιοθήκη πολυμέσων· αρχεία που χρησιμοποιεί άλλο περιεχόμενο διατηρούνται. Κάντε πρώτα εξαγωγή των δεδομένων σας."

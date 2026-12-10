@@ -357,6 +357,77 @@
     margin-top: 2px;
 }
 
+/* ---------- Danger zone ---------- */
+
+.rsm-card--danger {
+    border-color: #f0b7b8;
+    border-top: 3px solid var(--rsm-error);
+}
+
+.rsm-card--danger .rsm-card__kicker {
+    color: #b32d2e;
+}
+
+.rsm-danger__list {
+    margin-top: 10px;
+}
+
+.rsm-danger__backup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: #fcf9e8;
+    border: 1px solid #f0e2a8;
+}
+
+.rsm-danger__backup p {
+    margin: 0;
+}
+
+.rsm-danger__backup form {
+    margin: 0;
+}
+
+.rsm-danger__form {
+    margin-top: 16px;
+    border-color: #f0b7b8;
+    background: var(--rsm-error-soft);
+}
+
+.rsm-danger__form .description {
+    margin: -2px 0 4px 24px;
+}
+
+.rsm-danger__input {
+    font-family: Consolas, Monaco, monospace;
+    letter-spacing: 0.08em;
+}
+
+.rsm-admin .button.rsm-button-danger {
+    background: var(--rsm-error);
+    border-color: var(--rsm-error);
+    color: #fff;
+}
+
+.rsm-admin .button.rsm-button-danger:hover,
+.rsm-admin .button.rsm-button-danger:focus {
+    background: #b32d2e;
+    border-color: #b32d2e;
+    color: #fff;
+}
+
+.rsm-admin .button.rsm-button-danger:disabled,
+.rsm-admin .button.rsm-button-danger[disabled] {
+    background: #f6f7f7 !important;
+    border-color: #dcdcde !important;
+    color: #a7aaad !important;
+}
+
 /* ---------- Settings screen ---------- */
 
 .rsm-settings-form .rsm-tab-panel {

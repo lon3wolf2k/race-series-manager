@@ -951,6 +951,8 @@ function rsm_render_settings_page() {
                 <div class="rsm-card">
                     <?php rsm_render_dompdf_status_panel(); ?>
                 </div>
+
+                <?php rsm_render_reset_data_panel(); ?>
             </div>
         </section>
     </div>
@@ -1020,7 +1022,7 @@ function rsm_handle_settings_import() {
 
     set_transient( 'settings_errors', get_settings_errors(), 30 );
 
-    wp_safe_redirect( add_query_arg( 'page', 'rsm-settings', admin_url( 'admin.php' ) ) );
+    wp_safe_redirect( add_query_arg( array( 'page' => 'rsm-settings', 'settings-updated' => 'true' ), admin_url( 'admin.php' ) ) . '#tools' );
     exit;
 }
 add_action( 'admin_post_rsm_import_settings', 'rsm_handle_settings_import' );
@@ -1664,7 +1666,7 @@ function rsm_handle_data_import() {
 
     set_transient( 'settings_errors', get_settings_errors(), 30 );
 
-    wp_safe_redirect( add_query_arg( 'page', 'rsm-settings', admin_url( 'admin.php' ) ) );
+    wp_safe_redirect( add_query_arg( array( 'page' => 'rsm-settings', 'settings-updated' => 'true' ), admin_url( 'admin.php' ) ) . '#tools' );
     exit;
 }
 add_action( 'admin_post_rsm_import_data', 'rsm_handle_data_import' );
