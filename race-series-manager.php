@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Race Series Manager
-Description: Manage trail running events and races: race pages with GPX map and elevation profile, aid stations and cut-offs, CSV results tables, PDF race booklets, countdowns and Polylang support.
+Description: Manage running and cycling events and races (road, trail, mountain, MTB and more): race pages with GPX map and elevation profile, aid stations and cut-offs, CSV results tables, PDF race booklets, countdowns and Polylang support.
 Version: 1.26
 Author: lon3wolf (lon3wolf2k@gmail.com)
 Text Domain: race-series-manager

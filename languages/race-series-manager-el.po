@@ -994,8 +994,8 @@ msgstr "Διαχείριση αποτελεσμάτων"
 
 #. Description of the plugin
 #: race-series-manager.php
-msgid "Manage trail running events and races: race pages with GPX map and elevation profile, aid stations and cut-offs, CSV results tables, PDF race booklets, countdowns and Polylang support."
-msgstr "Διαχείριση αγώνων ορεινού τρεξίματος: σελίδες αγώνων με χάρτη και υψομετρικό προφίλ από GPX, σταθμούς και χρονικά όρια, πίνακες αποτελεσμάτων από CSV, φυλλάδια αγώνα σε PDF, αντίστροφες μετρήσεις και υποστήριξη Polylang."
+msgid "Manage running and cycling events and races (road, trail, mountain, MTB and more): race pages with GPX map and elevation profile, aid stations and cut-offs, CSV results tables, PDF race booklets, countdowns and Polylang support."
+msgstr "Διαχείριση αγώνων τρεξίματος και ποδηλασίας (δρόμου, trail, ορεινών, MTB κ.ά.): σελίδες αγώνων με χάρτη και υψομετρικό προφίλ από GPX, σταθμούς και χρονικά όρια, πίνακες αποτελεσμάτων από CSV, φυλλάδια αγώνα σε PDF, αντίστροφες μετρήσεις και υποστήριξη Polylang."
 
 #: includes/settings.php:477
 msgid "Map & video embeds"
