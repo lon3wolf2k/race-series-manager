@@ -117,7 +117,8 @@
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    flex-wrap: nowrap;
+    /* Wrap to a second row rather than let a long label spill out. */
+    flex-wrap: wrap;
 }
 
 .rsm-banner-btn {
@@ -125,7 +126,8 @@
     align-items: center;
     justify-content: center;
     min-width: 0;
-    flex: 1 1 0;
+    /* Size to the label so text never overflows; buttons on a row share the leftover space. */
+    flex: 1 1 auto;
     padding: 12px 14px;
     border-radius: 10px;
     border: 1px solid rgba(255,255,255,0.32);
@@ -153,21 +155,25 @@
     transform: translateY(0);
 }
 
-/* Registration: filled call to action on the banner. */
+/* Registration: solid white call to action on the banner. The banner
+   gradient already runs into orange, so a white fill stands out on it
+   where the theme CTA colour would blend in. Same size as the other
+   buttons; label exactly as set in Settings (no forced capitals). */
 .rsm-banner-btn.rsm-banner-btn--register {
-    background: var(--rsm-cta-bg, #d2440c);
-    border-color: transparent;
-    color: var(--rsm-cta-text, #ffffff);
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #1b2440;
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+    text-transform: none;
+    letter-spacing: normal;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.28);
 }
 
 .rsm-banner-btn.rsm-banner-btn--register:hover,
 .rsm-banner-btn.rsm-banner-btn--register:focus {
-    background: var(--rsm-cta-hover, #b23a0a);
-    border-color: transparent;
+    background: #f1f4fb;
+    border-color: #ffffff;
+    color: #1b2440;
 }
 
 @media (max-width: 900px) {

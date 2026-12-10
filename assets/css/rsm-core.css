@@ -492,14 +492,14 @@
     margin-right: 6px;
 }
 
-/* Registration: the main call to action, filled and larger than the
-   other buttons. Colours come from --rsm-cta-* in each theme file. */
+/* Registration: the main call to action, filled with its own colour.
+   The label is shown exactly as set in Settings (no forced capitals)
+   and the button keeps the same size as the other buttons.
+   Colours come from --rsm-cta-* in each theme file. */
 .rsm-summary-btn.rsm-btn-register {
-    padding: 13px 18px;
-    font-size: 16px;
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    text-transform: none;
+    letter-spacing: normal;
     background: var(--rsm-cta-bg, #d2440c);
     color: var(--rsm-cta-text, #ffffff) !important;
     border-color: transparent;

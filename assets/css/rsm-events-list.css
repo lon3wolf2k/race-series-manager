@@ -329,10 +329,6 @@
     margin: 0;
 }
 
-.rsm-events-card__actions .rsm-summary-btn.rsm-btn-register {
-    padding: 11px 16px;
-    font-size: 14px;
-}
 
 .rsm-events-card__more {
     display: inline-flex;
@@ -378,7 +374,6 @@
     .rsm-events-card--featured .rsm-events-card__title {
         font-size: 30px;
     }
-
     .rsm-events-card--featured .rsm-events-card__datetile {
         top: 18px;
         left: 18px;
@@ -387,11 +382,6 @@
 
     .rsm-events-card--featured .rsm-events-card__day {
         font-size: 30px;
-    }
-
-    .rsm-events-card--featured .rsm-events-card__actions .rsm-summary-btn.rsm-btn-register {
-        padding: 13px 20px;
-        font-size: 15px;
     }
 }
 
