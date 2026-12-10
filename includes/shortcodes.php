@@ -87,6 +87,7 @@ function rsm_event_overview_shortcode( $atts ) {
     $reg_url     = get_post_meta( $event_id, '_rsm_event_registration_url', true );
     $part_url    = get_post_meta( $event_id, '_rsm_event_participants_url', true );
     $live_url    = get_post_meta( $event_id, '_rsm_event_live_url', true );
+    $gallery_url = get_post_meta( $event_id, '_rsm_event_gallery_url', true );
     $open_tab    = ! empty( $settings['overview_action_new_tab'] );
     $target_attr = $open_tab ? ' target="_blank" rel="noopener"' : '';
 
@@ -125,7 +126,7 @@ function rsm_event_overview_shortcode( $atts ) {
                 <?php endif; ?>
             </div>
 
-            <?php if ( $reg_url || $part_url || $live_url || $results_url ) : ?>
+            <?php if ( $reg_url || $part_url || $live_url || $results_url || $gallery_url ) : ?>
                 <div class="rsm-event-overview-actions">
                     <?php if ( $reg_url ) : ?>
                         <a class="rsm-summary-btn rsm-btn-register" href="<?php echo esc_url( $reg_url ); ?>"<?php echo $target_attr; ?>>
@@ -149,6 +150,13 @@ function rsm_event_overview_shortcode( $atts ) {
                         <a class="rsm-summary-btn rsm-event-results-btn"
                            href="<?php echo esc_url( $results_url ); ?>"<?php echo $target_attr; ?>>
                             <?php echo esc_html( rsm_get_setting_label( $settings, 'overview_results_label', 'Results' ) ); ?>
+                        </a>
+                    <?php endif; ?>
+
+                    <?php if ( $gallery_url ) : ?>
+                        <a class="rsm-summary-btn rsm-event-gallery-btn"
+                           href="<?php echo esc_url( $gallery_url ); ?>"<?php echo $target_attr; ?>>
+                            <?php echo esc_html( rsm_get_setting_label( $settings, 'overview_gallery_label', 'Gallery' ) ); ?>
                         </a>
                     <?php endif; ?>
                 </div>

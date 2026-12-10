@@ -220,6 +220,7 @@ function rsm_event_registration_meta_box_callback( $post ) {
     $reg_url          = get_post_meta( $post->ID, '_rsm_event_registration_url', true );
     $part_url         = get_post_meta( $post->ID, '_rsm_event_participants_url', true );
     $live_url         = get_post_meta( $post->ID, '_rsm_event_live_url', true );
+    $gallery_url      = get_post_meta( $post->ID, '_rsm_event_gallery_url', true );
     $event_date       = get_post_meta( $post->ID, '_rsm_event_date', true );
     $event_time       = get_post_meta( $post->ID, '_rsm_event_time', true );
     $display_date_raw = get_post_meta( $post->ID, '_rsm_event_display_date', true );
@@ -273,6 +274,17 @@ function rsm_event_registration_meta_box_callback( $post ) {
         <input type="url" name="rsm_event_live_url" id="rsm_event_live_url" class="regular-text" value="<?php echo esc_attr( $live_url ); ?>">
         <span class="description">
             <?php esc_html_e( 'Link to your live timing / tracking page.', 'race-series-manager' ); ?>
+        </span>
+    </p>
+
+    <hr>
+
+    <h4><?php esc_html_e( 'Photo gallery', 'race-series-manager' ); ?></h4>
+    <p>
+        <label for="rsm_event_gallery_url"><strong><?php esc_html_e( 'Gallery URL', 'race-series-manager' ); ?></strong></label><br>
+        <input type="url" name="rsm_event_gallery_url" id="rsm_event_gallery_url" class="regular-text" value="<?php echo esc_attr( $gallery_url ); ?>">
+        <span class="description">
+            <?php esc_html_e( 'Link to the event photo gallery (a page on this site or an external album). The Gallery button appears below Results only when this is filled.', 'race-series-manager' ); ?>
         </span>
     </p>
     <?php
@@ -330,6 +342,7 @@ function rsm_save_event_meta( $post_id ) {
         $reg_url    = isset( $_POST['rsm_event_registration_url'] ) ? esc_url_raw( $_POST['rsm_event_registration_url'] ) : '';
         $part_url   = isset( $_POST['rsm_event_participants_url'] ) ? esc_url_raw( $_POST['rsm_event_participants_url'] ) : '';
         $live_url   = isset( $_POST['rsm_event_live_url'] ) ? esc_url_raw( $_POST['rsm_event_live_url'] ) : '';
+        $gallery    = isset( $_POST['rsm_event_gallery_url'] ) ? esc_url_raw( wp_unslash( $_POST['rsm_event_gallery_url'] ) ) : '';
         $event_date = isset( $_POST['rsm_event_date'] ) ? sanitize_text_field( $_POST['rsm_event_date'] ) : '';
         $event_time = isset( $_POST['rsm_event_time'] ) ? sanitize_text_field( $_POST['rsm_event_time'] ) : '';
         $date_label = isset( $_POST['rsm_event_display_date'] ) ? sanitize_text_field( $_POST['rsm_event_display_date'] ) : '';
@@ -337,6 +350,7 @@ function rsm_save_event_meta( $post_id ) {
         update_post_meta( $post_id, '_rsm_event_registration_url', $reg_url );
         update_post_meta( $post_id, '_rsm_event_participants_url', $part_url );
         update_post_meta( $post_id, '_rsm_event_live_url',         $live_url );
+        update_post_meta( $post_id, '_rsm_event_gallery_url',      $gallery );
         update_post_meta( $post_id, '_rsm_event_date',             $event_date );
         update_post_meta( $post_id, '_rsm_event_time',             $event_time );
         update_post_meta( $post_id, '_rsm_event_display_date',     $date_label );

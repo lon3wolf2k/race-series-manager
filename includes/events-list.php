@@ -326,6 +326,7 @@ function rsm_events_list_event_data( $event, $settings ) {
         'image_id'      => $image_id,
         'locations'     => $locations,
         'reg_url'       => $reg_url,
+        'gallery_url'   => (string) get_post_meta( $event->ID, '_rsm_event_gallery_url', true ),
         'results_url'   => ( $is_past && rsm_events_list_has_results( $event->ID ) && function_exists( 'rsm_get_results_page_url' ) ) ? rsm_get_results_page_url( $event->ID ) : '',
     );
 }
@@ -519,6 +520,11 @@ function rsm_events_list_card_markup( $event, $settings, $variant = '' ) {
                 <?php if ( $event['results_url'] ) : ?>
                     <a class="rsm-summary-btn rsm-events-card__btn-results" href="<?php echo esc_url( $event['results_url'] ); ?>">
                         <?php echo esc_html( rsm_get_setting_label( $settings, 'overview_results_label', 'Results' ) ); ?>
+                    </a>
+                <?php endif; ?>
+                <?php if ( $event['gallery_url'] ) : ?>
+                    <a class="rsm-summary-btn rsm-event-gallery-btn rsm-events-card__btn-gallery" href="<?php echo esc_url( $event['gallery_url'] ); ?>">
+                        <?php echo esc_html( rsm_get_setting_label( $settings, 'overview_gallery_label', 'Gallery' ) ); ?>
                     </a>
                 <?php endif; ?>
                 <a class="rsm-events-card__more" href="<?php echo esc_url( $event['url'] ); ?>">

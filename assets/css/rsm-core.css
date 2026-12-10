@@ -417,6 +417,12 @@
     box-shadow: 0 10px 26px rgba(0,0,0,0.22);
 }
 
+/* Gallery button (below Results): regular button with a camera icon */
+.rsm-event-gallery-btn::before {
+    content: "📷";
+    margin-right: 6px;
+}
+
 /* Registration: the main call to action, filled and larger than the
    other buttons. Colours come from --rsm-cta-* in each theme file. */
 .rsm-summary-btn.rsm-btn-register {
