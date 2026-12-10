@@ -151,6 +151,7 @@ function rsm_register_event_rest_meta() {
         '_rsm_event_registration_url'  => array( 'type' => 'string' ),
         '_rsm_event_participants_url'  => array( 'type' => 'string' ),
         '_rsm_event_live_url'          => array( 'type' => 'string' ),
+        '_rsm_event_gallery_url'       => array( 'type' => 'string' ),
         '_rsm_event_date'              => array( 'type' => 'string' ),
         '_rsm_event_time'              => array( 'type' => 'string' ),
         '_rsm_event_display_date'      => array( 'type' => 'string' ),

@@ -37,6 +37,7 @@ while ( have_posts() ) :
     $reg_url       = get_post_meta( $event_id, '_rsm_event_registration_url', true );
     $part_url      = get_post_meta( $event_id, '_rsm_event_participants_url', true );
     $live_url      = get_post_meta( $event_id, '_rsm_event_live_url', true );
+    $gallery_url   = get_post_meta( $event_id, '_rsm_event_gallery_url', true );
 
     // Fetch linked races for sidebar list.
     $linked_races_args = array(
@@ -236,6 +237,15 @@ while ( have_posts() ) :
                            target="_blank"
                            rel="noopener">
                             <?php esc_html_e( 'Results', 'race-series-manager' ); ?>
+                        </a>
+                    <?php endif; ?>
+
+                    <?php if ( $gallery_url ) : ?>
+                        <a href="<?php echo esc_url( $gallery_url ); ?>"
+                           class="rsm-summary-btn rsm-event-gallery-btn"
+                           target="_blank"
+                           rel="noopener">
+                            <?php echo esc_html( rsm_get_setting_label( rsm_get_settings(), 'overview_gallery_label', 'Gallery' ) ); ?>
                         </a>
                     <?php endif; ?>
                 </div>

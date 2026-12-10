@@ -303,6 +303,7 @@ function rsm_get_event_banner_markup( $event_id, $title = '' ) {
     $part_label    = rsm_get_setting_label( $settings, 'overview_participants_label', 'Participants' );
     $live_label    = rsm_get_setting_label( $settings, 'overview_live_label', 'Live' );
     $results_label = rsm_get_setting_label( $settings, 'overview_results_label', 'Results' );
+    $gallery_label = rsm_get_setting_label( $settings, 'overview_gallery_label', 'Gallery' );
     $open_tab      = ! empty( $settings['overview_action_new_tab'] );
     $target_attr   = $open_tab ? ' target="_blank" rel="noopener"' : '';
 
@@ -311,6 +312,7 @@ function rsm_get_event_banner_markup( $event_id, $title = '' ) {
     $part_url    = get_post_meta( $event_id, '_rsm_event_participants_url', true );
     $live_url    = get_post_meta( $event_id, '_rsm_event_live_url', true );
     $results_url = function_exists( 'rsm_get_results_page_url' ) ? rsm_get_results_page_url( $event_id ) : '';
+    $gallery_url = get_post_meta( $event_id, '_rsm_event_gallery_url', true );
 
     $datetime      = rsm_get_event_next_race_datetime( $event_id );
     $background_id = $datetime['race_id'] ? $datetime['race_id'] : 0;
@@ -363,7 +365,7 @@ function rsm_get_event_banner_markup( $event_id, $title = '' ) {
                 <?php endif; ?>
             </div>
 
-            <?php if ( $info_url || $reg_url || $part_url || $live_url || $results_url ) : ?>
+            <?php if ( $info_url || $reg_url || $part_url || $live_url || $results_url || $gallery_url ) : ?>
                 <div class="rsm-event-banner__actions">
                     <?php if ( $info_url ) : ?>
                         <a class="rsm-banner-btn" href="<?php echo esc_url( $info_url ); ?>"<?php echo $target_attr; ?>>
@@ -388,6 +390,11 @@ function rsm_get_event_banner_markup( $event_id, $title = '' ) {
                     <?php if ( $results_url ) : ?>
                         <a class="rsm-banner-btn" href="<?php echo esc_url( $results_url ); ?>"<?php echo $target_attr; ?>>
                             <?php echo esc_html( $results_label ); ?>
+                        </a>
+                    <?php endif; ?>
+                    <?php if ( $gallery_url ) : ?>
+                        <a class="rsm-banner-btn" href="<?php echo esc_url( $gallery_url ); ?>"<?php echo $target_attr; ?>>
+                            <?php echo esc_html( $gallery_label ); ?>
                         </a>
                     <?php endif; ?>
                 </div>

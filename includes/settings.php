@@ -13,6 +13,7 @@ function rsm_get_settings_defaults() {
         'overview_participants_label' => 'Participants',
         'overview_live_label'         => 'Live',
         'overview_results_label'      => 'Results',
+        'overview_gallery_label'      => 'Gallery',
         'overview_show_excerpt'       => 1,
         'overview_action_new_tab'     => 1,
         'race_ordering'               => 'post_id',
@@ -156,6 +157,10 @@ function rsm_sanitize_settings( $input ) {
         ? sanitize_text_field( $input['overview_results_label'] )
         : $defaults['overview_results_label'];
 
+    $output['overview_gallery_label'] = isset( $input['overview_gallery_label'] )
+        ? sanitize_text_field( $input['overview_gallery_label'] )
+        : $defaults['overview_gallery_label'];
+
     $output['overview_show_excerpt'] = empty( $input['overview_show_excerpt'] ) ? 0 : 1;
 
     $output['overview_action_new_tab'] = empty( $input['overview_action_new_tab'] ) ? 0 : 1;
@@ -248,6 +253,10 @@ function rsm_register_polylang_strings() {
             'name'    => __( 'Results button label', 'race-series-manager' ),
             'default' => 'Results',
         ),
+        'overview_gallery_label'      => array(
+            'name'    => __( 'Gallery button label', 'race-series-manager' ),
+            'default' => 'Gallery',
+        ),
     );
 
     foreach ( $labels as $key => $meta ) {
@@ -331,6 +340,19 @@ function rsm_register_settings() {
             'name'        => 'overview_results_label',
             'placeholder' => esc_html__( 'Results', 'race-series-manager' ),
             'default'     => 'Results',
+        )
+    );
+
+    add_settings_field(
+        'overview_gallery_label',
+        esc_html__( 'Gallery button label', 'race-series-manager' ),
+        'rsm_render_text_setting_field',
+        'rsm-settings',
+        'rsm_overview_settings',
+        array(
+            'name'        => 'overview_gallery_label',
+            'placeholder' => esc_html__( 'Gallery', 'race-series-manager' ),
+            'default'     => 'Gallery',
         )
     );
 
