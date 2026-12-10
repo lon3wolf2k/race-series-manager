@@ -417,6 +417,38 @@
     box-shadow: 0 10px 26px rgba(0,0,0,0.22);
 }
 
+/* Registration: the main call to action, filled and larger than the
+   other buttons. Colours come from --rsm-cta-* in each theme file. */
+.rsm-summary-btn.rsm-btn-register {
+    padding: 13px 18px;
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--rsm-cta-bg, #d2440c);
+    color: var(--rsm-cta-text, #ffffff) !important;
+    border-color: transparent;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+}
+
+.rsm-summary-btn.rsm-btn-register::after {
+    content: "\2192";
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.15s ease;
+}
+
+.rsm-summary-btn.rsm-btn-register:hover,
+.rsm-summary-btn.rsm-btn-register:focus-visible {
+    background: var(--rsm-cta-hover, #b23a0a);
+    color: var(--rsm-cta-text, #ffffff) !important;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+}
+
+.rsm-summary-btn.rsm-btn-register:hover::after {
+    transform: translateX(3px);
+}
+
 /* Responsive adjustments
 ---------------------------------------------------------- */
 

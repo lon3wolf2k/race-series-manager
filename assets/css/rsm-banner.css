@@ -153,6 +153,23 @@
     transform: translateY(0);
 }
 
+/* Registration: filled call to action on the banner. */
+.rsm-banner-btn.rsm-banner-btn--register {
+    background: var(--rsm-cta-bg, #d2440c);
+    border-color: transparent;
+    color: var(--rsm-cta-text, #ffffff);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+}
+
+.rsm-banner-btn.rsm-banner-btn--register:hover,
+.rsm-banner-btn.rsm-banner-btn--register:focus {
+    background: var(--rsm-cta-hover, #b23a0a);
+    border-color: transparent;
+}
+
 @media (max-width: 900px) {
     .rsm-event-banner__inner {
         grid-template-columns: 1fr;

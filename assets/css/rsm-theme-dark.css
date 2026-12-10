@@ -25,6 +25,9 @@ body.rsm-theme-dark {
     --rsm-button-text: #0b1324;
     --rsm-button-border: #7cb7ff;
     --rsm-link: #9fc7ff;
+    --rsm-cta-bg: #ff9151;
+    --rsm-cta-text: #1a0d05;
+    --rsm-cta-hover: #ffa66f;
 }
 
 body.rsm-theme-dark .rsm-race-card,
