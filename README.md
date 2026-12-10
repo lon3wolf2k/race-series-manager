@@ -1,10 +1,10 @@
 # Race Series Manager – WordPress Plugin
 
-Race Series Manager is a lightweight WordPress plugin for organizing and displaying trail running events and their races. It lets you create events, add multiple races, and easily embed registration forms, results, participant lists, and live timing via iframe or external links.
+Race Series Manager is a lightweight WordPress plugin for organizing and displaying running and cycling events (road, trail, mountain, MTB and more) and their races. It lets you create events, add multiple races, and easily embed registration forms, results, participant lists, and live timing via iframe or external links.
 
 ## Version & author
 
-- **Version:** 1.25
+- **Version:** 1.26
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -57,6 +57,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Changelog
 
+- **1.26** – The plugin description now says it is for running and cycling races in general, not only trail running. The *Open action links in new tab* setting now applies to every event action button: Registration, Participants, Live, Results and Gallery open in the same tab when it is unchecked and in a new tab when it is checked, on event pages, race pages, `[rsm_event_overview]`, the event banner and the `/events/` cards. Before, the event and race page sidebars always opened Results and Gallery in a new tab, and the `/events/` cards ignored the setting for them.
 - **1.25** – *Import all data* works on hosts with a small upload limit: the browser sends the export (JSON or ZIP) in parts that fit under the limit, the files are added to the Media Library a few per request (with a progress bar), so neither the upload limit nor the PHP time limit stops a large ZIP; nothing needs changing on the server. Without JavaScript the form posts the whole file as before. Clearer messages: importing a full data export with *Import settings* imports only its settings and says to use *Import all data* (a ZIP is refused there); *Import all data* explains when the file holds only settings or no items; a file larger than the server accepts gives a message instead of a blank page or "The link you followed has expired".
 - **1.24** – *Delete all plugin data* (Settings → Backup & tools → Danger zone) to start from scratch: removes every Event, Race and Result in every language and status (drafts and trash included) with all their fields, the plugin settings and the cached PDF booklets. Typing YES is required (checked on the server too), and the card offers an export first. An optional checkbox also deletes their images, PDFs and GPX files from the Media Library, keeping files that other content still uses. Uninstalling the plugin still keeps the data. Messages after importing settings or data now show on the Settings page.
 - **1.23** – Registration button shows its label exactly as set in Settings (no forced capitals), also on race and event pages, and keeps the same size as the other buttons. On the event banner it is now a solid white button so it stands out on the orange end of the gradient.

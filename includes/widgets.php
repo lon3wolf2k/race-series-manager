@@ -304,8 +304,7 @@ function rsm_get_event_banner_markup( $event_id, $title = '' ) {
     $live_label    = rsm_get_setting_label( $settings, 'overview_live_label', 'Live' );
     $results_label = rsm_get_setting_label( $settings, 'overview_results_label', 'Results' );
     $gallery_label = rsm_get_setting_label( $settings, 'overview_gallery_label', 'Gallery' );
-    $open_tab      = ! empty( $settings['overview_action_new_tab'] );
-    $target_attr   = $open_tab ? ' target="_blank" rel="noopener"' : '';
+    $target_attr   = rsm_action_link_target_attr( $settings );
 
     $info_url    = $event ? get_permalink( $event_id ) : '';
     $reg_url     = get_post_meta( $event_id, '_rsm_event_registration_url', true );

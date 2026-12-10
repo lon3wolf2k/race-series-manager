@@ -88,8 +88,7 @@ function rsm_event_overview_shortcode( $atts ) {
     $part_url    = get_post_meta( $event_id, '_rsm_event_participants_url', true );
     $live_url    = get_post_meta( $event_id, '_rsm_event_live_url', true );
     $gallery_url = get_post_meta( $event_id, '_rsm_event_gallery_url', true );
-    $open_tab    = ! empty( $settings['overview_action_new_tab'] );
-    $target_attr = $open_tab ? ' target="_blank" rel="noopener"' : '';
+    $target_attr = rsm_action_link_target_attr( $settings );
 
     $results_url = '';
     if ( function_exists( 'rsm_get_results_page_url' ) ) {
