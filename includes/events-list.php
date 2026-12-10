@@ -205,6 +205,69 @@ function rsm_events_list_has_results( $event_id ) {
 }
 
 /**
+ * The post and its Polylang translations, the post itself first.
+ *
+ * @param int $post_id Post ID.
+ *
+ * @return int[]
+ */
+function rsm_events_list_with_translations( $post_id ) {
+    $ids = array( (int) $post_id );
+
+    if ( function_exists( 'pll_get_post_translations' ) ) {
+        foreach ( (array) pll_get_post_translations( $post_id ) as $id ) {
+            $ids[] = (int) $id;
+        }
+    }
+
+    return array_values( array_unique( array_filter( $ids ) ) );
+}
+
+/**
+ * Image for an event card.
+ *
+ * In order: the event image, the event image of one of its translations
+ * (Polylang does not copy it unless media sync is on), a race image (also
+ * from translations), the first race gallery image. 0 when none exists, and
+ * the card shows the theme-coloured placeholder.
+ *
+ * @param WP_Post   $event Event post.
+ * @param WP_Post[] $races Races of the event.
+ *
+ * @return int Attachment ID.
+ */
+function rsm_events_list_image_id( $event, $races ) {
+    foreach ( rsm_events_list_with_translations( $event->ID ) as $id ) {
+        $image_id = (int) get_post_thumbnail_id( $id );
+        if ( $image_id ) {
+            return $image_id;
+        }
+    }
+
+    foreach ( $races as $race ) {
+        foreach ( rsm_events_list_with_translations( $race->ID ) as $id ) {
+            $image_id = (int) get_post_thumbnail_id( $id );
+            if ( $image_id ) {
+                return $image_id;
+            }
+        }
+    }
+
+    foreach ( $races as $race ) {
+        $raw     = get_post_meta( $race->ID, '_rsm_race_gallery_ids', true );
+        $ids     = is_array( $raw ) ? $raw : explode( ',', (string) $raw );
+        foreach ( $ids as $id ) {
+            $id = absint( trim( (string) $id ) );
+            if ( $id && wp_attachment_is_image( $id ) ) {
+                return $id;
+            }
+        }
+    }
+
+    return 0;
+}
+
+/**
  * Collect everything an event card needs.
  *
  * @param WP_Post $event    Event post.
@@ -219,16 +282,7 @@ function rsm_events_list_event_data( $event, $settings ) {
     $today   = rsm_local_datetime_to_timestamp( wp_date( 'Y-m-d' ) );
     $is_past = $range['end'] && $today && $range['end'] < $today;
 
-    // Image: event image, otherwise the first race image that exists.
-    $image_id = get_post_thumbnail_id( $event );
-    if ( ! $image_id ) {
-        foreach ( $races as $race ) {
-            $image_id = get_post_thumbnail_id( $race );
-            if ( $image_id ) {
-                break;
-            }
-        }
-    }
+    $image_id = rsm_events_list_image_id( $event, $races );
 
     // Start locations, without repeats.
     $locations = array();
