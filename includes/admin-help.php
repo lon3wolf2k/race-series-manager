@@ -44,9 +44,10 @@ function rsm_render_help_page() {
     $content .= '<li>' . esc_html__( 'Customize event overview button labels (Registration, Participants, Live, Results).', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Toggle showing event excerpts in the overview table.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Choose whether action links open in a new tab.', 'race-series-manager' ) . '</li>';
-    $content .= '<li>' . esc_html__( 'Pick the plugin theme (light or dark) to match your site.', 'race-series-manager' ) . '</li>';
+    $content .= '<li>' . esc_html__( 'Pick the plugin theme (light, dark, green, autumn or summer) to match your site.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Export settings to JSON for backups or import them from another site via the Settings page.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Export or import all Events, Races, Results, and settings together from the Settings page for quick migrations.', 'race-series-manager' ) . '</li>';
+    $content .= '<li>' . esc_html__( 'Choose “Export with files (ZIP)” to carry the images, PDFs and GPX files too. When importing, you can update existing items (matched by slug) instead of skipping them.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Review the “PDF Generator Status” panel to confirm the bundled Dompdf library is available.', 'race-series-manager' ) . '</li>';
     $content .= '</ul>';
 
@@ -67,6 +68,21 @@ function rsm_render_help_page() {
     $content .= '<li>' . esc_html__( 'Event overview tables show races with dates, times, and configured action buttons that honor settings.', 'race-series-manager' ) . '</li>';
     $content .= '</ul>';
 
+    $content .= '<h2>' . esc_html__( 'Route, map & aid stations', 'race-series-manager' ) . '</h2>';
+    $content .= '<ul>';
+    $content .= '<li>' . esc_html__( 'Upload the race GPX file under “Race media & map”, then tick whether to show an interactive map and/or an elevation profile from it on the race page.', 'race-series-manager' ) . '</li>';
+    $content .= '<li>' . esc_html__( 'Add aid stations and cut-offs one row per station (Station, KM, D+, D-, Cut-off). Every value is typed by hand; nothing is taken from the GPX file.', 'race-series-manager' ) . '</li>';
+    $content .= '<li>' . esc_html__( 'Aid stations appear as a table on the race page and in the PDF booklet, and as ▼ markers by KM on the GPX map and elevation profiles.', 'race-series-manager' ) . '</li>';
+    $content .= '<li>' . esc_html__( 'Set the Race status (Scheduled, Postponed, Cancelled, Sold out) to show a badge on the race and event pages.', 'race-series-manager' ) . '</li>';
+    $content .= '</ul>';
+
+    $content .= '<h2>' . esc_html__( 'Results', 'race-series-manager' ) . '</h2>';
+    $content .= '<ul>';
+    $content .= '<li>' . esc_html__( 'On a Result, paste or load the CSV exported from your timing system (first row = column names). Visitors get a searchable table with race, category and gender filters.', 'race-series-manager' ) . '</li>';
+    $content .= '<li>' . esc_html__( 'Place a results table anywhere with the [rsm_results_table id="123"] shortcode.', 'race-series-manager' ) . '</li>';
+    $content .= '<li>' . esc_html__( 'With Polylang, tick Results under Languages → Settings → Custom post types to translate them. The results page shows each result in the visitor’s language, or the original when it has no translation.', 'race-series-manager' ) . '</li>';
+    $content .= '</ul>';
+
     $content .= '<h2>' . esc_html__( 'Homepage widgets', 'race-series-manager' ) . '</h2>';
     $content .= '<ul>';
     $content .= '<li>' . esc_html__( 'Add the “RS Manager: Race Showcase” widget in Appearance → Widgets to highlight races on your front page.', 'race-series-manager' ) . '</li>';
@@ -77,6 +93,7 @@ function rsm_render_help_page() {
     $content .= '</ul>';
 
     $content .= '<h2>' . esc_html__( 'PDF Booklet', 'race-series-manager' ) . '</h2>';
+    $content .= '<p>' . esc_html__( 'The “Race booklet” button on the race page creates a PDF with the race details, the aid-station table, the uploaded static map image and an elevation profile drawn from the GPX file (km markers every 5 km, aid stations marked). If the GPX file has no elevation, the uploaded elevation image is used.', 'race-series-manager' ) . '</p>';
     $content .= '<p>' . esc_html__( 'The PDF generator relies on the bundled Dompdf library. If generation fails, check the status panel in settings and reinstall the /lib/dompdf directory if needed.', 'race-series-manager' ) . '</p>';
 
     $content .= '<h2>' . esc_html__( 'Troubleshooting', 'race-series-manager' ) . '</h2>';

@@ -1,10 +1,10 @@
 # Race Series Manager – WordPress Plugin
 
-Race Series Manager is a lightweight WordPress plugin for organizing and displaying endurance events such as running, cycling, and multi-stage races. It lets you create events, add multiple races, and easily embed registration forms, results, participant lists, and live timing via iframe or external links.
+Race Series Manager is a lightweight WordPress plugin for organizing and displaying trail running events and their races. It lets you create events, add multiple races, and easily embed registration forms, results, participant lists, and live timing via iframe or external links.
 
 ## Version & author
 
-- **Version:** 1.13
+- **Version:** 1.14
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -16,12 +16,13 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - Front-end results display with lightbox galleries.
 - Shortcodes for showcasing events, races, banners, and results on any page.
 - Widgets for race showcases and event banners with theme-aware styling.
-- PDF race booklet generation (via bundled Dompdf), cached between downloads.
+- PDF race booklet (via bundled Dompdf), cached between downloads: race details, aid-station table, the uploaded static map image and an elevation profile drawn from the GPX file with km markers every 5 km and aid stations marked.
 - Race status (scheduled, postponed, cancelled, sold out) with badges on the site.
-- Interactive route map and elevation profile from the race GPX file (bundled Leaflet, OpenStreetMap tiles).
+- Interactive route map and elevation profile from the race GPX file (bundled Leaflet, OpenStreetMap tiles), each with its own checkbox, with aid stations shown as ▼ markers.
+- Aid stations and cut-offs edited row by row (Station, KM, D+, D-, Cut-off), shown as a printable table on the race page and in the booklet.
 - Searchable per-runner results tables imported from CSV, with race/category/gender filters.
 - schema.org `SportsEvent` structured data and "Add to calendar" (.ics and Google Calendar) buttons.
-- Custom admin dashboard, help tabs, and settings pages.
+- Admin dashboard and settings organised in tabs and cards (Overview, Shortcodes, Tools, Help; Display, REST API & embeds, Backup & tools).
 - Export/import of all Events, Races, Results and settings to another site, as JSON (files fetched from their address) or as a ZIP that carries the images, PDFs and GPX files. Import can update existing items (matched by slug) instead of skipping them.
 - REST API integration for external consumption of race data.
 - Translation-ready with `.po`/`.mo` files in `/languages`.
@@ -46,9 +47,27 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - **Shortcodes & Widgets:** Use the provided shortcodes and widgets to place showcases, banners, and countdowns anywhere on your site.
 - **Results tables:** On a result record, paste or load the CSV from your timing system (first row = column names). Visitors open it from the event results page, or place it anywhere with `[rsm_results_table id="123"]`.
 - **Aid stations & cut-offs:** In the race details, add one row per station (Station, KM, D+, D-, Cut-off), all typed by hand; add, remove and reorder rows. They show as a printable table on the race page and in the PDF booklet. Nothing is taken from the GPX file.
-- **Route map:** Upload the race GPX file under *Race media* and tick "Show an interactive map…". The plugin allows `.gpx` uploads in the media library; GPX files that contain scripts or embedded HTML are refused.
-- **PDF Booklet:** Generate printable race booklets from the admin area; bundled Dompdf is used if no system version is available.
+- **Route map & profile:** Upload the race GPX file under *Race media & map* and tick "Show an interactive map…" and/or "Show an elevation profile…". Aid stations with a KM value are marked on both. A separate checkbox shows or hides the uploaded elevation image on the race page. The plugin allows `.gpx` uploads in the media library; GPX files that contain scripts or embedded HTML are refused.
+- **PDF Booklet:** The "Race booklet" button on the race page creates the PDF. The elevation profile is drawn from the GPX file when it has elevation data; otherwise the uploaded elevation image is used. The map is the uploaded static map image. Bundled Dompdf is used if no system version is available.
 - **Themes:** Choose a frontend theme (light, dark, green, autumn, summer) under **RS Manager > Settings** to match your site style.
+
+## Changelog
+
+- **1.14** – Help page, dashboard tips, plugin description and this README brought up to date with the latest features; Greek translation for the new texts.
+- **1.13** – Aid-station ▼ markers on the booklet profile and on the race page map and profile; booklet profile stats line removed.
+- **1.12** – Results can be translated with Polylang.
+- **1.11** – Admin Dashboard and Settings redesigned with tabs and cards.
+- **1.10** – Booklet headings stay with their content; profile axis starts at 0 m for small negative values.
+- **1.09** – Booklet: Race access section removed.
+- **1.08** – Booklet profile: no total km label at the end of the axis.
+- **1.07** – Booklet profile: km markers every 5 km; stats line without distance.
+- **1.06** – Booklet: elevation profile drawn from the GPX file.
+- **1.05** – Separate checkboxes for the GPX map, the GPX elevation profile and the elevation image.
+- **1.04** – Export/import with files (ZIP) and update of existing items by slug.
+- **1.03** – GPX uploads allowed in the media library (scripts/HTML refused).
+- **1.02** – Aid stations row editor.
+- **1.01** – Bundled translation always loaded as a fallback.
+- **1.0** – First release: events, races, results, shortcodes, widgets, PDF booklet, GPX map, CSV results tables, race status, calendar buttons, REST API, Greek translation.
 
 ## Support
 
