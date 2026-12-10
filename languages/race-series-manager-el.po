@@ -2397,3 +2397,39 @@ msgstr[1] "Διατηρήθηκαν %d αρχεία, γιατί τα χρησι�
 #: includes/admin-help.php
 msgid "To start from scratch, use “Delete all plugin data” in the Danger zone (Settings → Backup & tools). It permanently deletes every Event, Race and Result (all languages, drafts and trash), the settings and the cached booklets, after you type YES. Tick the box to also delete their Media Library files; files other content still uses are kept. Export your data first."
 msgstr "Για να ξεκινήσετε από την αρχή, χρησιμοποιήστε το «Διαγραφή όλων των δεδομένων του πρόσθετου» στη Ζώνη κινδύνου (Ρυθμίσεις → Αντίγραφα & εργαλεία). Διαγράφει οριστικά όλες τις Εκδηλώσεις, τους Αγώνες και τα Αποτελέσματα (όλες τις γλώσσες, πρόχειρα και κάδο), τις ρυθμίσεις και τα αποθηκευμένα φυλλάδια, αφού πληκτρολογήσετε YES. Τσεκάρετε το κουτάκι για να διαγραφούν και τα αρχεία τους από τη Βιβλιοθήκη πολυμέσων· αρχεία που χρησιμοποιεί άλλο περιεχόμενο διατηρούνται. Κάντε πρώτα εξαγωγή των δεδομένων σας."
+
+#: includes/settings.php
+#, php-format
+msgid "The file is larger than this server accepts (%s), so nothing was imported. Ask your host to raise upload_max_filesize and post_max_size, or import the export without files (\"Export all data\", JSON): Events, Races and Results are then imported, and files only if the old site can be reached on the internet."
+msgstr "Το αρχείο είναι μεγαλύτερο από όσο δέχεται αυτός ο server (%s), οπότε δεν εισήχθη τίποτα. Ζητήστε από τον πάροχο φιλοξενίας να αυξήσει τα upload_max_filesize και post_max_size, ή εισαγάγετε την εξαγωγή χωρίς αρχεία («Εξαγωγή όλων των δεδομένων», JSON): τότε εισάγονται οι Εκδηλώσεις, οι Αγώνες και τα Αποτελέσματα, και τα αρχεία μόνο αν το παλιό site είναι προσβάσιμο στο διαδίκτυο."
+
+#: includes/settings.php
+msgid "No file was chosen. Please choose the file to import."
+msgstr "Δεν επιλέχθηκε αρχείο. Επιλέξτε το αρχείο για εισαγωγή."
+
+#: includes/settings.php
+#, php-format
+msgid "Upload failed (PHP upload error %d). Please try again."
+msgstr "Το ανέβασμα απέτυχε (σφάλμα ανεβάσματος PHP %d). Δοκιμάστε ξανά."
+
+#: includes/settings.php
+msgid "This is a full data export (ZIP) with Events, Races and Results. Import it with \"Import all data\", not with \"Import settings\"."
+msgstr "Αυτό είναι πλήρης εξαγωγή δεδομένων (ZIP) με Εκδηλώσεις, Αγώνες και Αποτελέσματα. Εισαγάγετέ την με «Εισαγωγή όλων των δεδομένων», όχι με «Εισαγωγή ρυθμίσεων»."
+
+#: includes/settings.php
+#, php-format
+msgid "This file is a full data export (Events: %1$d, Races: %2$d, Results: %3$d). Only its settings were imported. To bring in the Events, Races and Results, import the same file with \"Import all data\"."
+msgstr "Αυτό το αρχείο είναι πλήρης εξαγωγή δεδομένων (Εκδηλώσεις: %1$d, Αγώνες: %2$d, Αποτελέσματα: %3$d). Εισήχθησαν μόνο οι ρυθμίσεις του. Για να περάσουν οι Εκδηλώσεις, οι Αγώνες και τα Αποτελέσματα, εισαγάγετε το ίδιο αρχείο με «Εισαγωγή όλων των δεδομένων»."
+
+#: includes/settings.php
+msgid "The file has no Events, Races or Results, so only its settings were imported. Export again on the old site with \"Export all data\" or \"Export with files (ZIP)\"."
+msgstr "Το αρχείο δεν έχει Εκδηλώσεις, Αγώνες ή Αποτελέσματα, οπότε εισήχθησαν μόνο οι ρυθμίσεις του. Κάντε ξανά εξαγωγή στο παλιό site με «Εξαγωγή όλων των δεδομένων» ή «Εξαγωγή με αρχεία (ZIP)»."
+
+#: includes/data-transfer.php
+msgid "This file holds only the plugin settings (from \"Export settings\"), so it has no Events, Races or Results. On the old site use \"Export all data\" or \"Export with files (ZIP)\" and import that file here."
+msgstr "Αυτό το αρχείο έχει μόνο τις ρυθμίσεις του plugin (από «Εξαγωγή ρυθμίσεων»), οπότε δεν έχει Εκδηλώσεις, Αγώνες ή Αποτελέσματα. Στο παλιό site χρησιμοποιήστε «Εξαγωγή όλων των δεδομένων» ή «Εξαγωγή με αρχεία (ZIP)» και εισαγάγετε εδώ εκείνο το αρχείο."
+
+#: includes/data-transfer.php
+#, php-format
+msgid "Largest file this server accepts: %s. A ZIP with many images can be larger; then import the JSON export instead or ask your host to raise the limit."
+msgstr "Μέγιστο μέγεθος αρχείου που δέχεται αυτός ο server: %s. Ένα ZIP με πολλές εικόνες μπορεί να είναι μεγαλύτερο· τότε εισαγάγετε την εξαγωγή JSON ή ζητήστε από τον πάροχο να αυξήσει το όριο."

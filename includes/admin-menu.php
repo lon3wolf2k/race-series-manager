@@ -374,18 +374,19 @@ function rsm_render_admin_home() {
                         <h2><?php esc_html_e( 'Restore from a file', 'race-series-manager' ); ?></h2>
                     </div>
                     <div class="rsm-tool">
-                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" class="rsm-tool__form">
+                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php?action=rsm_import_data' ) ); ?>" enctype="multipart/form-data" class="rsm-tool__form">
                             <?php wp_nonce_field( 'rsm_import_data' ); ?>
                             <input type="hidden" name="action" value="rsm_import_data" />
                             <label for="rsm_data_import_dashboard" class="rsm-tool__label"><?php esc_html_e( 'Import full data file', 'race-series-manager' ); ?></label>
                             <input type="file" name="rsm_data_import" id="rsm_data_import_dashboard" class="rsm-file" accept=".json,.zip,application/json,application/zip" />
+                            <?php rsm_render_import_size_hint(); ?>
                             <label for="rsm_data_import_dashboard_update" class="rsm-checkbox">
                                 <input type="checkbox" name="rsm_import_update" id="rsm_data_import_dashboard_update" value="1" />
                                 <?php esc_html_e( 'Update existing items (matched by slug) instead of skipping them', 'race-series-manager' ); ?>
                             </label>
                             <?php submit_button( esc_html__( 'Import all data', 'race-series-manager' ), 'primary', 'submit', false ); ?>
                         </form>
-                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" class="rsm-tool__form">
+                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php?action=rsm_import_settings' ) ); ?>" enctype="multipart/form-data" class="rsm-tool__form">
                             <?php wp_nonce_field( 'rsm_import_settings' ); ?>
                             <input type="hidden" name="action" value="rsm_import_settings" />
                             <label for="rsm_settings_import_dashboard" class="rsm-tool__label"><?php esc_html_e( 'Import settings file', 'race-series-manager' ); ?></label>

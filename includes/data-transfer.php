@@ -218,12 +218,31 @@ function rsm_transfer_read_upload( $tmp_name ) {
         if ( $zip ) {
             $zip->close();
         }
+        if ( function_exists( 'rsm_is_settings_export' ) && rsm_is_settings_export( $data ) ) {
+            return new WP_Error( 'rsm_settings_file', esc_html__( 'This file holds only the plugin settings (from "Export settings"), so it has no Events, Races or Results. On the old site use "Export all data" or "Export with files (ZIP)" and import that file here.', 'race-series-manager' ) );
+        }
         return new WP_Error( 'rsm_bad_json', esc_html__( 'Invalid JSON file. Please export data from RS Manager and try again.', 'race-series-manager' ) );
     }
 
     return array(
         'data' => $data,
         'zip'  => $zip,
+    );
+}
+
+/**
+ * Print the largest file this server accepts, below an import field.
+ */
+function rsm_render_import_size_hint() {
+    printf(
+        '<p class="description">%s</p>',
+        esc_html(
+            sprintf(
+                /* translators: %s: maximum upload size, e.g. "8 MB" */
+                __( 'Largest file this server accepts: %s. A ZIP with many images can be larger; then import the JSON export instead or ask your host to raise the limit.', 'race-series-manager' ),
+                size_format( wp_max_upload_size() )
+            )
+        )
     );
 }
 
