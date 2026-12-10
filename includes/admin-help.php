@@ -48,6 +48,7 @@ function rsm_render_help_page() {
     $content .= '<li>' . esc_html__( 'Export settings to JSON for backups or import them from another site via the Settings page.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Export or import all Events, Races, Results, and settings together from the Settings page for quick migrations.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Choose “Export with files (ZIP)” to carry the images, PDFs and GPX files too. When importing, you can update existing items (matched by slug) instead of skipping them.', 'race-series-manager' ) . '</li>';
+    $content .= '<li>' . esc_html__( 'With Polylang on both sites, the export also carries each item’s language, its translation links and the translations of the button labels. Before importing, add the same languages on the new site and tick the same post types under Languages → Settings → Custom post types.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Review the “PDF Generator Status” panel to confirm the bundled Dompdf library is available.', 'race-series-manager' ) . '</li>';
     $content .= '</ul>';
 

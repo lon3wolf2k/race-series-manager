@@ -994,6 +994,7 @@ function rsm_build_full_export_payload() {
                 'posts_per_page' => -1,
                 'orderby'        => 'menu_order',
                 'order'          => 'ASC',
+                'lang'           => '', // Polylang: every language.
             )
         );
 
@@ -1007,7 +1008,7 @@ function rsm_build_full_export_payload() {
                 $meta[ $meta_key ] = array_map( 'maybe_unserialize', $values );
             }
 
-            $export[ $key ][] = array(
+            $entry = array(
                 'post' => array(
                     'ID'             => $post->ID,
                     'post_title'     => $post->post_title,
@@ -1024,10 +1025,24 @@ function rsm_build_full_export_payload() {
                 'meta' => $meta,
             );
 
+            // Polylang: the item's language and translation links.
+            $pll = function_exists( 'rsm_polylang_export_post' ) ? rsm_polylang_export_post( $post->ID ) : null;
+            if ( $pll ) {
+                $entry['pll'] = $pll;
+            }
+
+            $export[ $key ][] = $entry;
+
             foreach ( rsm_transfer_post_attachment_ids( $post->ID ) as $attachment_id ) {
                 $media_ids[ $attachment_id ] = $attachment_id;
             }
         }
+    }
+
+    // Polylang: languages and the translations of the button labels.
+    $pll_site = function_exists( 'rsm_polylang_export_site' ) ? rsm_polylang_export_site() : null;
+    if ( $pll_site ) {
+        $export['polylang'] = $pll_site;
     }
 
     $export['media'] = array();
@@ -1171,6 +1186,7 @@ function rsm_find_existing_import_post( $post_type, $post_name ) {
             'posts_per_page' => 1,
             'fields'         => 'ids',
             'no_found_rows'  => true,
+            'lang'           => '', // Polylang: look in every language.
         )
     );
 
@@ -1300,6 +1316,11 @@ function rsm_import_posts_from_payload( $items, $post_type, $event_map = array()
             $stats['updated']++;
         } else {
             $stats['created']++;
+        }
+
+        // Polylang data is applied once every item is imported.
+        if ( ! empty( $item['pll'] ) && function_exists( 'rsm_polylang_import_queue' ) ) {
+            rsm_polylang_import_queue( $post_type, $new_id, $item['pll'] );
         }
 
         if ( empty( $item['meta'] ) || ! is_array( $item['meta'] ) ) {
@@ -1432,10 +1453,29 @@ function rsm_handle_data_import() {
         );
 
         $event_map = rsm_import_posts_from_payload( isset( $data['events'] ) ? $data['events'] : array(), 'cmt_event', array(), $import_errors, $stats, $args );
-        rsm_import_posts_from_payload( isset( $data['races'] ) ? $data['races'] : array(), 'cmt_race', $event_map, $import_errors, $stats, $args );
-        rsm_import_posts_from_payload( isset( $data['results'] ) ? $data['results'] : array(), 'cmt_result', $event_map, $import_errors, $stats, $args );
+        $race_map   = rsm_import_posts_from_payload( isset( $data['races'] ) ? $data['races'] : array(), 'cmt_race', $event_map, $import_errors, $stats, $args );
+        $result_map = rsm_import_posts_from_payload( isset( $data['results'] ) ? $data['results'] : array(), 'cmt_result', $event_map, $import_errors, $stats, $args );
 
         $media->close();
+
+        // Polylang: languages, translation links and button label translations.
+        // Only when Polylang is active here; otherwise the data is ignored.
+        $pll_summary = null;
+        $pll_strings = 0;
+        if ( function_exists( 'rsm_polylang_transfer_available' ) && rsm_polylang_transfer_available() ) {
+            $pll_summary = rsm_polylang_import_posts(
+                array(
+                    'cmt_event'  => $event_map,
+                    'cmt_race'   => $race_map,
+                    'cmt_result' => $result_map,
+                )
+            );
+            if ( ! empty( $data['polylang'] ) && is_array( $data['polylang'] ) ) {
+                $pll_strings = rsm_polylang_import_strings( $data['polylang'] );
+            }
+        } elseif ( function_exists( 'rsm_polylang_import_queue' ) ) {
+            rsm_polylang_import_queue( '', 0, null, true );
+        }
 
         if ( empty( $import_errors ) ) {
             add_settings_error( 'rsm_settings', 'rsm_data_imported', esc_html__( 'Data imported successfully.', 'race-series-manager' ), 'updated' );
@@ -1470,6 +1510,58 @@ function rsm_handle_data_import() {
                     )
                 ),
                 $media->stats['failed'] ? 'warning' : 'info'
+            );
+        }
+
+        if ( $pll_summary || $pll_strings ) {
+            add_settings_error(
+                'rsm_settings',
+                'rsm_data_import_polylang',
+                esc_html(
+                    sprintf(
+                        /* translators: 1: items given a language, 2: translation groups linked, 3: button label translations */
+                        __( 'Polylang: language set on %1$d items, %2$d groups of translations linked, %3$d button label translations added.', 'race-series-manager' ),
+                        $pll_summary ? $pll_summary['languages_set'] : 0,
+                        $pll_summary ? $pll_summary['groups_linked'] : 0,
+                        $pll_strings
+                    )
+                ),
+                'info'
+            );
+        }
+
+        if ( $pll_summary && $pll_summary['missing_languages'] ) {
+            add_settings_error(
+                'rsm_settings',
+                'rsm_data_import_polylang_languages',
+                esc_html(
+                    sprintf(
+                        /* translators: %s: language codes, e.g. "en, de" */
+                        __( 'Polylang: these languages do not exist on this site, so their items got no language: %s. Add them under Languages and import again with "Update existing items" ticked.', 'race-series-manager' ),
+                        implode( ', ', $pll_summary['missing_languages'] )
+                    )
+                ),
+                'warning'
+            );
+        }
+
+        if ( $pll_summary && $pll_summary['untranslated'] ) {
+            $type_labels = array();
+            foreach ( $pll_summary['untranslated'] as $untranslated_type ) {
+                $type_obj      = get_post_type_object( $untranslated_type );
+                $type_labels[] = $type_obj ? $type_obj->labels->name : $untranslated_type;
+            }
+            add_settings_error(
+                'rsm_settings',
+                'rsm_data_import_polylang_types',
+                esc_html(
+                    sprintf(
+                        /* translators: %s: post type names, e.g. "Results" */
+                        __( 'Polylang does not translate %s on this site, so their languages were not set. Tick them under Languages > Settings > Custom post types and import again with "Update existing items" ticked.', 'race-series-manager' ),
+                        implode( ', ', $type_labels )
+                    )
+                ),
+                'warning'
             );
         }
 
