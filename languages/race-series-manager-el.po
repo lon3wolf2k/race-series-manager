@@ -2431,5 +2431,52 @@ msgstr "Αυτό το αρχείο έχει μόνο τις ρυθμίσεις �
 
 #: includes/data-transfer.php
 #, php-format
-msgid "Largest file this server accepts: %s. A ZIP with many images can be larger; then import the JSON export instead or ask your host to raise the limit."
-msgstr "Μέγιστο μέγεθος αρχείου που δέχεται αυτός ο server: %s. Ένα ZIP με πολλές εικόνες μπορεί να είναι μεγαλύτερο· τότε εισαγάγετε την εξαγωγή JSON ή ζητήστε από τον πάροχο να αυξήσει το όριο."
+msgid "This server accepts uploads up to %s at a time; larger exports are sent in parts automatically."
+msgstr "Αυτός ο server δέχεται αρχεία έως %s τη φορά· οι μεγαλύτερες εξαγωγές στέλνονται αυτόματα σε κομμάτια."
+
+#: includes/import-chunked.php
+msgid "The uploads folder cannot be written, so the file cannot be received."
+msgstr "Ο φάκελος uploads δεν είναι εγγράψιμος, οπότε το αρχείο δεν μπορεί να παραληφθεί."
+
+#: includes/import-chunked.php
+msgid "The page has expired. Reload it and try again."
+msgstr "Η σελίδα έληξε. Ανανεώστε τη και δοκιμάστε ξανά."
+
+#: includes/import-chunked.php
+msgid "This upload is no longer available. Please choose the file and import it again."
+msgstr "Αυτό το ανέβασμα δεν είναι πια διαθέσιμο. Επιλέξτε ξανά το αρχείο και κάντε ξανά την εισαγωγή."
+
+#: includes/import-chunked.php
+#, php-format
+msgid "The file is larger than %s and cannot be imported."
+msgstr "Το αρχείο είναι μεγαλύτερο από %s και δεν μπορεί να εισαχθεί."
+
+#: includes/import-chunked.php
+msgid "The file arrived damaged. Please try again."
+msgstr "Το αρχείο έφτασε κατεστραμμένο. Δοκιμάστε ξανά."
+
+#: includes/import-chunked.php
+#, php-format
+msgid "Uploading the file: %s"
+msgstr "Ανέβασμα αρχείου: %s"
+
+#: includes/import-chunked.php
+#, php-format
+msgid "Adding files to the Media Library: %1$s of %2$s"
+msgstr "Προσθήκη αρχείων στη Βιβλιοθήκη πολυμέσων: %1$s από %2$s"
+
+#: includes/import-chunked.php
+msgid "Importing Events, Races and Results…"
+msgstr "Εισαγωγή Εκδηλώσεων, Αγώνων και Αποτελεσμάτων…"
+
+#: includes/import-chunked.php
+msgid "The import stopped:"
+msgstr "Η εισαγωγή σταμάτησε:"
+
+#: includes/import-chunked.php
+msgid "The connection to the site was lost. Please try again."
+msgstr "Χάθηκε η σύνδεση με το site. Δοκιμάστε ξανά."
+
+#: includes/admin-help.php
+msgid "A large export is sent to the new site in parts, so it imports even when the host accepts only small uploads. Keep the page open until the Settings page shows the result."
+msgstr "Μια μεγάλη εξαγωγή στέλνεται στο νέο site σε κομμάτια, οπότε εισάγεται ακόμη κι αν ο πάροχος δέχεται μόνο μικρά αρχεία. Αφήστε τη σελίδα ανοιχτή μέχρι να εμφανιστεί το αποτέλεσμα στη σελίδα Ρυθμίσεων."

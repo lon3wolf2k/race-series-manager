@@ -1585,23 +1585,43 @@ function rsm_handle_data_import() {
 
     check_admin_referer( 'rsm_import_data' );
 
+    if ( empty( $_FILES['rsm_data_import'] ) || UPLOAD_ERR_OK !== $_FILES['rsm_data_import']['error'] ) {
+        add_settings_error( 'rsm_settings', 'rsm_data_import_error', rsm_import_upload_error_message( isset( $_FILES['rsm_data_import'] ) ? $_FILES['rsm_data_import'] : null ), 'error' );
+    } else {
+        rsm_import_data_from_file( $_FILES['rsm_data_import']['tmp_name'], ! empty( $_POST['rsm_import_update'] ) );
+    }
+
+    set_transient( 'settings_errors', get_settings_errors(), 30 );
+
+    wp_safe_redirect( add_query_arg( array( 'page' => 'rsm-settings', 'settings-updated' => 'true' ), admin_url( 'admin.php' ) ) . '#tools' );
+    exit;
+}
+add_action( 'admin_post_rsm_import_data', 'rsm_handle_data_import' );
+
+/**
+ * Import a full data export (JSON or ZIP) from a file on this server. The
+ * outcome is added to the settings messages.
+ *
+ * Used by the import form and by the upload in parts (import-chunked.php).
+ *
+ * @param string $file_path  Path of the export file.
+ * @param bool   $update     Overwrite items that already exist.
+ * @param int    $prefetched Files already added to the Media Library by
+ *                           the upload in parts, for the summary.
+ */
+function rsm_import_data_from_file( $file_path, $update, $prefetched = 0 ) {
     $errors        = array();
     $data          = array();
     $zip           = null;
     $import_errors = array();
-    $update        = ! empty( $_POST['rsm_import_update'] );
 
-    if ( empty( $_FILES['rsm_data_import'] ) || UPLOAD_ERR_OK !== $_FILES['rsm_data_import']['error'] ) {
-        $errors[] = rsm_import_upload_error_message( isset( $_FILES['rsm_data_import'] ) ? $_FILES['rsm_data_import'] : null );
+    $read = rsm_transfer_read_upload( $file_path );
+
+    if ( is_wp_error( $read ) ) {
+        $errors[] = $read->get_error_message();
     } else {
-        $read = rsm_transfer_read_upload( $_FILES['rsm_data_import']['tmp_name'] );
-
-        if ( is_wp_error( $read ) ) {
-            $errors[] = $read->get_error_message();
-        } else {
-            $data = $read['data'];
-            $zip  = $read['zip'];
-        }
+        $data = $read['data'];
+        $zip  = $read['zip'];
     }
 
     if ( empty( $errors ) ) {
@@ -1627,6 +1647,12 @@ function rsm_handle_data_import() {
         $result_map = rsm_import_posts_from_payload( isset( $data['results'] ) ? $data['results'] : array(), 'cmt_result', $event_map, $import_errors, $stats, $args );
 
         $media->close();
+
+        if ( $prefetched > 0 ) {
+            // Those files were added in earlier requests and were found again here.
+            $media->stats['imported'] += $prefetched;
+            $media->stats['reused']    = max( 0, $media->stats['reused'] - $prefetched );
+        }
 
         // Polylang: languages, translation links and button label translations.
         // Only when Polylang is active here; otherwise the data is ignored.
@@ -1785,10 +1811,4 @@ function rsm_handle_data_import() {
             add_settings_error( 'rsm_settings', 'rsm_data_import_error', $error, 'error' );
         }
     }
-
-    set_transient( 'settings_errors', get_settings_errors(), 30 );
-
-    wp_safe_redirect( add_query_arg( array( 'page' => 'rsm-settings', 'settings-updated' => 'true' ), admin_url( 'admin.php' ) ) . '#tools' );
-    exit;
 }
-add_action( 'admin_post_rsm_import_data', 'rsm_handle_data_import' );

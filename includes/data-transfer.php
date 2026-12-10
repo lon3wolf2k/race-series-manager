@@ -239,7 +239,7 @@ function rsm_render_import_size_hint() {
         esc_html(
             sprintf(
                 /* translators: %s: maximum upload size, e.g. "8 MB" */
-                __( 'Largest file this server accepts: %s. A ZIP with many images can be larger; then import the JSON export instead or ask your host to raise the limit.', 'race-series-manager' ),
+                __( 'This server accepts uploads up to %s at a time; larger exports are sent in parts automatically.', 'race-series-manager' ),
                 size_format( wp_max_upload_size() )
             )
         )
@@ -324,6 +324,73 @@ class RSM_Import_Media {
      */
     public function has_media() {
         return ! empty( $this->media );
+    }
+
+    /**
+     * Number of files the export lists.
+     *
+     * @return int
+     */
+    public function media_count() {
+        return is_array( $this->media ) ? count( $this->media ) : 0;
+    }
+
+    /**
+     * Add files of the export to the Media Library before the items are
+     * imported, a few at a time, so that a large import is spread over
+     * several requests. The item import then finds them already there.
+     *
+     * @param int   $offset      First file to add (position in the list).
+     * @param int   $max_files   Most files to add in this call.
+     * @param float $max_seconds Stop after this many seconds (at least one file is handled).
+     *
+     * @return int Number of files handled.
+     */
+    public function prefetch( $offset, $max_files, $max_seconds ) {
+        if ( empty( $this->media ) ) {
+            return 0;
+        }
+
+        $entries = array_slice( array_values( $this->media ), max( 0, (int) $offset ) );
+        $start   = microtime( true );
+        $done    = 0;
+
+        foreach ( $entries as $entry ) {
+            $old_id = absint( $entry['id'] );
+            if ( ! isset( $this->map[ $old_id ] ) ) {
+                $this->map[ $old_id ] = $this->add_file( $entry, $this->entry_kind( $entry ), 0 );
+            }
+
+            $done++;
+            if ( $done >= $max_files || ( microtime( true ) - $start ) >= $max_seconds ) {
+                break;
+            }
+        }
+
+        return $done;
+    }
+
+    /**
+     * Kind of a listed file, from its name and type.
+     *
+     * @param array $entry Attachment description.
+     *
+     * @return string 'image', 'gpx' or 'any'.
+     */
+    private function entry_kind( $entry ) {
+        $name = isset( $entry['filename'] ) ? (string) $entry['filename'] : '';
+        $ext  = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
+        $mime = isset( $entry['mime'] ) ? (string) $entry['mime'] : '';
+
+        if ( 'gpx' === $ext || false !== strpos( $mime, 'gpx' ) ) {
+            return 'gpx';
+        }
+
+        if ( 0 === strpos( $mime, 'image/' ) ) {
+            return 'image';
+        }
+
+        return 'any';
     }
 
     /**
