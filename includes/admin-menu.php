@@ -315,7 +315,7 @@ function rsm_render_admin_home() {
                     <ul class="rsm-list">
                         <li><?php esc_html_e( 'Customize event overview button labels and choose whether links open in a new tab.', 'race-series-manager' ); ?></li>
                         <li><?php esc_html_e( 'Toggle event overview excerpts on or off.', 'race-series-manager' ); ?></li>
-                        <li><?php esc_html_e( 'Pick the light or dark theme for plugin styling.', 'race-series-manager' ); ?></li>
+                        <li><?php esc_html_e( 'Pick the plugin theme (light, dark, green, autumn or summer) for plugin styling.', 'race-series-manager' ); ?></li>
                         <li><?php esc_html_e( 'Set event date, time, and optional banner date label on each event for countdowns.', 'race-series-manager' ); ?></li>
                     </ul>
                     <?php if ( $can_manage ) : ?>

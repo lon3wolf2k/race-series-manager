@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: race-series-manager\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-05 04:48+0000\n"
-"PO-Revision-Date: 2026-12-09 02:57+0000\n"
+"PO-Revision-Date: 2026-12-10 15:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: Greek\n"
 "Language: el\n"
@@ -30,6 +30,12 @@ msgstr[1] "Παραλείφθηκαν %d στοιχεία, γιατί υπάρχ
 msgid "%s (Copy)"
 msgstr "%s (Αντίγραφο)"
 
+#. translators: %s: number of draft or pending posts
+msgid "%s draft"
+msgid_plural "%s drafts"
+msgstr[0] "%s πρόχειρο"
+msgstr[1] "%s πρόχειρα"
+
 #: includes/settings.php:398
 msgid "16:9"
 msgstr "16:9"
@@ -50,9 +56,9 @@ msgstr "Πλήρες URL του αρχείου GPX"
 msgid "Access"
 msgstr "Πρόσβαση"
 
-#: includes/meta-event.php:115
-msgid "Access info is also used in the PDF race booklet."
-msgstr "Οι πληροφορίες πρόσβασης χρησιμοποιούνται και στο PDF φυλλάδιο του αγώνα."
+#: includes/meta-race.php
+msgid "Actions"
+msgstr "Ενέργειες"
 
 #: includes/admin-help.php:65
 msgid "Add Google Maps links for race start and finish points to make the labels clickable on the race page."
@@ -73,6 +79,10 @@ msgstr "Προσθήκη νέου αγώνα"
 msgid "Add New Result"
 msgstr "Προσθήκη νέου αποτελέσματος"
 
+#: includes/admin-help.php:74
+msgid "Add aid stations and cut-offs one row per station (Station, KM, D+, D-, Cut-off). Every value is typed by hand; nothing is taken from the GPX file."
+msgstr "Προσθέστε τους σταθμούς και τα χρονικά όρια, μία γραμμή ανά σταθμό (Σταθμός, Χλμ, D+, D-, Χρονικό όριο). Όλες οι τιμές πληκτρολογούνται χειροκίνητα· τίποτα δεν λαμβάνεται από το αρχείο GPX."
+
 #: includes/admin-menu.php:365
 msgid "Add event date/time and an optional banner date label for countdown banners."
 msgstr "Προσθέστε ημερομηνία/ώρα εκδήλωσης και προαιρετική ετικέτα ημερομηνίας για τα banner αντίστροφης μέτρησης."
@@ -88,6 +98,10 @@ msgstr "Νέος αγώνας"
 #: includes/admin-menu.php:205
 msgid "Add new Result"
 msgstr "Νέο αποτέλεσμα"
+
+#: includes/meta-race.php
+msgid "Add station"
+msgstr "Προσθήκη σταθμού"
 
 #: includes/admin-help.php:76
 msgid "Add the “RS Manager: Event Banner” widget for a wide countdown banner with Registration/Participants/Live buttons, or drop the [rsm_event_banner] shortcode anywhere on your site."
@@ -112,6 +126,10 @@ msgstr "Λίστες διαχείρισης & ταξινόμηση"
 #: includes/meta-race.php:362
 msgid "Aid stations & cut-offs"
 msgstr "Σταθμοί και χρονικά όρια"
+
+#: includes/admin-help.php:75
+msgid "Aid stations appear as a table on the race page and in the PDF booklet, and as ▼ markers by KM on the GPX map and elevation profiles."
+msgstr "Οι σταθμοί εμφανίζονται ως πίνακας στη σελίδα του αγώνα και στο φυλλάδιο PDF, και ως σημάδια ▼ στο χιλιόμετρό τους στον χάρτη GPX και στα υψομετρικά προφίλ."
 
 #: includes/admin-menu.php:377
 msgid "Aid-station and route map print buttons offer quick printable views."
@@ -161,10 +179,6 @@ msgstr "Προκήρυξη"
 msgid "Ascent"
 msgstr "Θετική υψομετρική"
 
-#: includes/admin-menu.php:174
-msgid "At a glance"
-msgstr "Με μια ματιά"
-
 #: includes/admin-menu.php:362
 msgid "Attach races to their parent event and publish when ready."
 msgstr "Συνδέστε τους αγώνες με την εκδήλωσή τους και δημοσιεύστε όταν είναι έτοιμοι."
@@ -198,6 +212,9 @@ msgstr "Φθινοπωρινό"
 #: includes/settings.php:719
 msgid "Back up your RS Manager settings or import them from another site."
 msgstr "Κρατήστε αντίγραφο των ρυθμίσεων του RS Manager ή εισαγάγετέ τις από άλλο site."
+
+msgid "Backup & tools"
+msgstr "Αντίγραφα & εργαλεία"
 
 #: includes/admin-menu.php:278
 msgid "Backup your setup"
@@ -248,6 +265,9 @@ msgstr "Αλλαγή εικόνας"
 msgid "Change logo"
 msgstr "Αλλαγή λογότυπου"
 
+msgid "Choose how events and races look on the site, what the REST API shares, and back up your data."
+msgstr "Επιλέξτε πώς εμφανίζονται οι εκδηλώσεις και οι αγώνες στον ιστότοπο, τι δίνει το REST API, και κρατήστε αντίγραφα των δεδομένων σας."
+
 #: includes/meta-race.php:477
 msgid "Choose images for the race gallery. They will appear with lightbox on the race page."
 msgstr "Επιλέξτε εικόνες για τη συλλογή του αγώνα. Θα εμφανίζονται με lightbox στη σελίδα του αγώνα."
@@ -263,6 +283,10 @@ msgstr "Επιλέξτε αν οι σύνδεσμοι ενεργειών ανο�
 #: includes/settings.php:407
 msgid "Choose which color theme is applied to the plugin elements."
 msgstr "Επιλέξτε το χρωματικό θέμα για τα στοιχεία του plugin."
+
+#: includes/admin-help.php:50
+msgid "Choose “Export with files (ZIP)” to carry the images, PDFs and GPX files too. When importing, you can update existing items (matched by slug) instead of skipping them."
+msgstr "Επιλέξτε «Εξαγωγή με αρχεία (ZIP)» για να μεταφερθούν και οι εικόνες, τα PDF και τα αρχεία GPX. Κατά την εισαγωγή μπορείτε να ενημερώσετε τα υπάρχοντα στοιχεία (με βάση το slug) αντί να παραλειφθούν."
 
 #: includes/results-table.php:171
 msgid "Clear"
@@ -344,6 +368,10 @@ msgstr "Η αντίστροφη μέτρηση δεν είναι διαθέσι�
 msgid "Create content fast"
 msgstr "Γρήγορη δημιουργία περιεχομένου"
 
+#: includes/settings.php
+msgid "Created: %1$d. Updated: %2$d. Skipped: %3$d."
+msgstr "Δημιουργήθηκαν: %1$d. Ενημερώθηκαν: %2$d. Παραλείφθηκαν: %3$d."
+
 #: includes/admin-help.php:44
 msgid "Customize event overview button labels (Registration, Participants, Live, Results)."
 msgstr "Προσαρμόστε τις ετικέτες των κουμπιών της επισκόπησης εκδήλωσης (Εγγραφή, Συμμετέχοντες, Live, Αποτελέσματα)."
@@ -404,6 +432,9 @@ msgstr "Αν μείνει κενό, χρησιμοποιείται ο τίτλο
 #: includes/widgets.php:461
 msgid "Discover the races"
 msgstr "Ανακαλύψτε τους αγώνες"
+
+msgid "Display"
+msgstr "Εμφάνιση"
 
 #: includes/widgets.php:411
 msgid "Display a set of races from a specific event with their key details."
@@ -476,6 +507,10 @@ msgstr "Κατεβάστε το GPX / Διαδρομή"
 #: includes/settings.php:737
 msgid "Download all Events, Races, Results, and settings as a single JSON file or import them from another site."
 msgstr "Κατεβάστε όλες τις Εκδηλώσεις, Αγώνες, Αποτελέσματα και ρυθμίσεις σε ένα αρχείο JSON ή εισαγάγετέ τα από άλλο site."
+
+#: includes/meta-race.php
+msgid "Drag to reorder"
+msgstr "Σύρετε για αλλαγή σειράς"
 
 #: includes/admin-menu.php:240
 msgid "Each Event or Race edit screen also includes copy-ready shortcode buttons."
@@ -663,6 +698,10 @@ msgstr "Εξαγωγή ρυθμίσεων"
 msgid "Export settings to JSON for backups or import them from another site via the Settings page."
 msgstr "Εξαγάγετε τις ρυθμίσεις σε JSON για αντίγραφο ασφαλείας ή εισαγάγετέ τις από άλλο site μέσω της σελίδας Ρυθμίσεων."
 
+#: includes/settings.php, includes/admin-menu.php
+msgid "Export with files (ZIP)"
+msgstr "Εξαγωγή με αρχεία (ZIP)"
+
 #: includes/admin-menu.php:153
 msgid "Export, import, and PDF tools ready for race week."
 msgstr "Εργαλεία εξαγωγής, εισαγωγής και PDF έτοιμα για την εβδομάδα του αγώνα."
@@ -694,6 +733,14 @@ msgstr "Η κλωνοποίηση απέτυχε. Δοκιμάστε ξανά."
 #: includes/widgets.php:562
 msgid "Featured event"
 msgstr "Προτεινόμενη εκδήλωση"
+
+#: includes/data-transfer.php
+msgid "File \"%1$s\" was not imported: %2$s"
+msgstr "Το αρχείο «%1$s» δεν εισήχθη: %2$s"
+
+#: includes/settings.php
+msgid "Files: %1$d added to the Media Library, %2$d already there, %3$d failed."
+msgstr "Αρχεία: %1$d προστέθηκαν στη Βιβλιοθήκη πολυμέσων, %2$d υπήρχαν ήδη, %3$d απέτυχαν."
 
 #: includes/gpx-map.php:76
 msgid "Finish"
@@ -727,10 +774,6 @@ msgstr "Συμπεριφορά στο site"
 #: includes/meta-race.php:416
 msgid "GPX / route download URL"
 msgstr "URL λήψης GPX / διαδρομής"
-
-#: includes/settings.php:708
-msgid "General options"
-msgstr "Γενικές επιλογές"
 
 #: includes/admin-help.php:29
 msgid "Getting Started"
@@ -807,6 +850,10 @@ msgstr "Αν τα αποτελέσματα φιλοξενούνται σε άλ�
 #: includes/admin-help.php:84
 msgid "If shortcodes render blank, verify the Event or Race slug/ID is correct and published."
 msgstr "Αν ένα shortcode δεν εμφανίζει τίποτα, ελέγξτε ότι το slug/ID της Εκδήλωσης ή του Αγώνα είναι σωστό και ότι είναι δημοσιευμένο."
+
+#: includes/settings.php
+msgid "Images, PDFs and GPX files are listed by their address and downloaded into the Media Library on import. Choose the ZIP export to carry the files inside the export, for example when the old site will not be reachable."
+msgstr "Οι εικόνες, τα PDF και τα αρχεία GPX καταγράφονται με τη διεύθυνσή τους και κατεβαίνουν στη Βιβλιοθήκη πολυμέσων κατά την εισαγωγή. Επιλέξτε την εξαγωγή ZIP για να περιέχει η εξαγωγή τα ίδια τα αρχεία, π.χ. όταν το παλιό site δεν θα είναι διαθέσιμο."
 
 #: includes/settings.php:747
 msgid "Import RS Manager export"
@@ -945,6 +992,11 @@ msgstr "Διαχείριση αγώνων"
 msgid "Manage results"
 msgstr "Διαχείριση αποτελεσμάτων"
 
+#. Description of the plugin
+#: race-series-manager.php
+msgid "Manage trail running events and races: race pages with GPX map and elevation profile, aid stations and cut-offs, CSV results tables, PDF race booklets, countdowns and Polylang support."
+msgstr "Διαχείριση αγώνων ορεινού τρεξίματος: σελίδες αγώνων με χάρτη και υψομετρικό προφίλ από GPX, σταθμούς και χρονικά όρια, πίνακες αποτελεσμάτων από CSV, φυλλάδια αγώνα σε PDF, αντίστροφες μετρήσεις και υποστήριξη Polylang."
+
 #: includes/settings.php:477
 msgid "Map & video embeds"
 msgstr "Ενσωματώσεις χάρτη & βίντεο"
@@ -960,6 +1012,17 @@ msgstr "Λεπτά"
 #: includes/admin-menu.php:326 includes/settings.php:628
 msgid "Missing"
 msgstr "Λείπει"
+
+#: includes/meta-race.php
+msgid "Move down"
+msgstr "Μετακίνηση κάτω"
+
+#: includes/meta-race.php
+msgid "Move up"
+msgstr "Μετακίνηση πάνω"
+
+msgid "Needs attention"
+msgstr "Θέλει έλεγχο"
 
 #: includes/post-types.php:24
 msgid "New Event"
@@ -1043,13 +1106,13 @@ msgstr "Δεν έχει οριστεί ακόμη χάρτης διαδρομή�
 msgid "No runners match your search."
 msgstr "Κανένας δρομέας δεν ταιριάζει με την αναζήτηση."
 
-#: includes/admin-menu.php:343
-msgid "Note:"
-msgstr "Σημείωση:"
-
 #: includes/widgets.php:490
 msgid "Number of races to show:"
 msgstr "Πλήθος αγώνων:"
+
+#: includes/admin-help.php:81
+msgid "On a Result, paste or load the CSV exported from your timing system (first row = column names). Visitors get a searchable table with race, category and gender filters."
+msgstr "Σε ένα Αποτέλεσμα, επικολλήστε ή φορτώστε το CSV από το σύστημα χρονομέτρησης (η πρώτη γραμμή περιέχει τα ονόματα των στηλών). Οι επισκέπτες βλέπουν πίνακα με αναζήτηση και φίλτρα αγώνα, κατηγορίας και φύλου."
 
 #: includes/admin-menu.php:151
 msgid "One dashboard for events, races, and results."
@@ -1058,10 +1121,6 @@ msgstr "Ένας πίνακας για εκδηλώσεις, αγώνες και
 #: includes/settings.php:86
 msgid "One hostname per line, e.g. www.komoot.com. Subdomains are allowed automatically. Only https iframes from these hosts or the built-in list are kept in race map and video embeds."
 msgstr "Ένα hostname ανά γραμμή, π.χ. www.komoot.com. Τα subdomains επιτρέπονται αυτόματα. Στις ενσωματώσεις χάρτη και βίντεο κρατούνται μόνο https iframes από αυτούς τους hosts ή από την ενσωματωμένη λίστα."
-
-#: includes/meta-race.php:366
-msgid "One station per line, use pipe-separated fields:"
-msgstr "Ένας σταθμός ανά γραμμή, με πεδία χωρισμένα με κάθετο (|):"
 
 #: includes/settings.php:351
 msgid "Open action links in new tab"
@@ -1180,13 +1239,17 @@ msgstr "Επικολλήστε τον κώδικα iframe από το Plotaroute
 msgid "Paste the results exported from your timing system, or load a .csv file. The first row must contain the column names (e.g. Rank, Bib, Name, Category, Time). Commas, semicolons and tabs are all accepted."
 msgstr "Επικολλήστε τα αποτελέσματα από το σύστημα χρονομέτρησης ή φορτώστε ένα αρχείο .csv. Η πρώτη γραμμή πρέπει να έχει τα ονόματα των στηλών (π.χ. Θέση, Αριθμός, Ονοματεπώνυμο, Κατηγορία, Χρόνος). Γίνονται δεκτά κόμμα, ερωτηματικό και tab ως διαχωριστικά."
 
-#: includes/admin-menu.php:267
-msgid "Pick the light or dark theme for plugin styling."
-msgstr "Επιλέξτε ανοιχτό ή σκούρο θέμα για την εμφάνιση του plugin."
+#: includes/admin-menu.php:318
+msgid "Pick the plugin theme (light, dark, green, autumn or summer) for plugin styling."
+msgstr "Επιλέξτε το θέμα του plugin (ανοιχτό, σκούρο, πράσινο, φθινοπωρινό ή καλοκαιρινό) για την εμφάνισή του."
 
 #: includes/admin-help.php:47
-msgid "Pick the plugin theme (light or dark) to match your site."
-msgstr "Επιλέξτε το θέμα του plugin (ανοιχτό ή σκούρο) ώστε να ταιριάζει με το site σας."
+msgid "Pick the plugin theme (light, dark, green, autumn or summer) to match your site."
+msgstr "Επιλέξτε το θέμα του plugin (ανοιχτό, σκούρο, πράσινο, φθινοπωρινό ή καλοκαιρινό) ώστε να ταιριάζει με το site σας."
+
+#: includes/admin-help.php:82
+msgid "Place a results table anywhere with the [rsm_results_table id=\"123\"] shortcode."
+msgstr "Τοποθετήστε έναν πίνακα αποτελεσμάτων οπουδήποτε με το shortcode [rsm_results_table id=\"123\"]."
 
 #: includes/meta-race.php:401
 msgid "Plotaroute / route map embed code"
@@ -1251,6 +1314,9 @@ msgstr "Γρήγορες συμβουλές"
 #: includes/settings.php:432
 msgid "REST API"
 msgstr "REST API"
+
+msgid "REST API & embeds"
+msgstr "REST API & ενσωματώσεις"
 
 #: includes/admin-menu.php:12 includes/admin-menu.php:13
 #: includes/admin-menu.php:30
@@ -1421,6 +1487,9 @@ msgstr "Αναγνώσιμο"
 msgid "Readable:"
 msgstr "Αναγνώσιμο:"
 
+msgid "Ready"
+msgstr "Έτοιμο"
+
 #: includes/settings.php:293 templates/single-cmt_event.php:215
 #: templates/single-cmt_race.php:504
 msgid "Registration"
@@ -1459,6 +1528,10 @@ msgstr "Αφαίρεση εικόνας εκδήλωσης"
 #: includes/post-types.php:79
 msgid "Remove race image"
 msgstr "Αφαίρεση εικόνας αγώνα"
+
+#: includes/meta-race.php
+msgid "Remove station"
+msgstr "Αφαίρεση σταθμού"
 
 #: includes/admin-menu.php:238
 msgid "Render the countdown banner with Registration / Participants / Live buttons."
@@ -1521,6 +1594,10 @@ msgstr "Διαδρομή / GPX"
 msgid "Route map"
 msgstr "Χάρτης διαδρομής"
 
+#: includes/admin-help.php:71
+msgid "Route, map & aid stations"
+msgstr "Διαδρομή, χάρτης & σταθμοί"
+
 #: templates/single-cmt_event.php:102
 msgid "Rules"
 msgstr "Κανονισμοί"
@@ -1532,6 +1609,9 @@ msgstr "Κανονισμοί"
 #: includes/results-table.php:180
 msgid "Saved table: %1$d rows. Columns: %2$s"
 msgstr "Αποθηκευμένος πίνακας: %1$d γραμμές. Στήλες: %2$s"
+
+msgid "Saves the options on every tab."
+msgstr "Αποθηκεύει τις επιλογές όλων των καρτελών."
 
 #: templates/single-cmt_event.php:164
 msgid "Schedule"
@@ -1643,6 +1723,10 @@ msgstr "Ορίστε τη Σειρά από τις Ιδιότητες σελίδ
 msgid "Set the Order value via Page Attributes when editing a post to control manual ordering."
 msgstr "Ορίστε τη Σειρά από τις Ιδιότητες σελίδας κατά την επεξεργασία, για χειροκίνητη ταξινόμηση."
 
+#: includes/admin-help.php:76
+msgid "Set the Race status (Scheduled, Postponed, Cancelled, Sold out) to show a badge on the race and event pages."
+msgstr "Ορίστε την Κατάσταση αγώνα (Προγραμματισμένος, Αναβλήθηκε, Ακυρώθηκε, Sold out) για να εμφανίζεται σήμανση στις σελίδες αγώνα και διοργάνωσης."
+
 #: includes/admin-help.php:42 includes/settings.php:667
 msgid "Settings"
 msgstr "Ρυθμίσεις"
@@ -1672,12 +1756,12 @@ msgid "Shortcuts"
 msgstr "Συντομεύσεις"
 
 #: includes/meta-race.php
-msgid "Show an interactive map from this GPX file on the race page"
-msgstr "Εμφάνιση διαδραστικού χάρτη από αυτό το αρχείο GPX στη σελίδα του αγώνα"
-
-#: includes/meta-race.php
 msgid "Show an elevation profile from this GPX file on the race page"
 msgstr "Εμφάνιση υψομετρικού προφίλ από αυτό το αρχείο GPX στη σελίδα του αγώνα"
+
+#: includes/meta-race.php
+msgid "Show an interactive map from this GPX file on the race page"
+msgstr "Εμφάνιση διαδραστικού χάρτη από αυτό το αρχείο GPX στη σελίδα του αγώνα"
 
 #: includes/settings.php:339
 msgid "Show event excerpt above table"
@@ -1686,6 +1770,10 @@ msgstr "Εμφάνιση αποσπάσματος εκδήλωσης πάνω α
 #: includes/admin-menu.php:234
 msgid "Show one event with its races, action buttons, and optional excerpts. Use event_id as an alternative."
 msgstr "Εμφανίζει μια εκδήλωση με τους αγώνες της, τα κουμπιά ενεργειών και προαιρετικά το απόσπασμα. Εναλλακτικά χρησιμοποιήστε event_id."
+
+#: includes/meta-race.php
+msgid "Show this image on the race page"
+msgstr "Εμφάνιση αυτής της εικόνας στη σελίδα του αγώνα"
 
 #: includes/results-table.php:341 includes/results-table.php:370
 msgid "Showing %1$s of %2$s"
@@ -1728,10 +1816,6 @@ msgstr "Στατικές εικόνες μόνο για PDF"
 msgid "Station"
 msgstr "Σταθμός"
 
-#: includes/meta-race.php:367
-msgid "Station name | KM | D+ | D- | Cut-off"
-msgstr "Όνομα σταθμού | Χλμ | D+ | D- | Χρονικό όριο"
-
 #: includes/race-status.php:136 includes/race-status.php:141
 msgid "Status"
 msgstr "Κατάσταση"
@@ -1748,13 +1832,29 @@ msgstr "Καλοκαιρινό"
 msgid "The PDF generator relies on the bundled Dompdf library. If generation fails, check the status panel in settings and reinstall the /lib/dompdf directory if needed."
 msgstr "Η δημιουργία PDF βασίζεται στην ενσωματωμένη βιβλιοθήκη Dompdf. Αν αποτύχει, ελέγξτε το πλαίσιο κατάστασης στις ρυθμίσεις και, αν χρειάζεται, εγκαταστήστε ξανά τον φάκελο /lib/dompdf."
 
+#: includes/data-transfer.php
+msgid "The ZIP file could not be opened."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου ZIP."
+
+#: includes/data-transfer.php
+msgid "The ZIP file is not an RS Manager export."
+msgstr "Το αρχείο ZIP δεν είναι εξαγωγή του RS Manager."
+
 #: includes/gpx-map.php:80
 msgid "The route map could not be loaded."
 msgstr "Δεν ήταν δυνατή η φόρτωση του χάρτη διαδρομής."
 
+#: includes/admin-help.php:96
+msgid "The “Race booklet” button on the race page creates a PDF with the race details, the aid-station table, the uploaded static map image and an elevation profile drawn from the GPX file (km markers every 5 km, aid stations marked). If the GPX file has no elevation, the uploaded elevation image is used."
+msgstr "Το κουμπί «Φυλλάδιο αγώνα» στη σελίδα του αγώνα δημιουργεί PDF με τα στοιχεία του αγώνα, τον πίνακα σταθμών, τη στατική εικόνα χάρτη που ανεβάσατε και υψομετρικό προφίλ από το αρχείο GPX (ενδείξεις κάθε 5 χλμ., σημειωμένοι σταθμοί). Αν το GPX δεν έχει υψόμετρο, χρησιμοποιείται η εικόνα υψομετρικού που ανεβάσατε."
+
 #: includes/meta-event.php:169
 msgid "These contact details appear at the bottom of the race booklet PDF."
 msgstr "Αυτά τα στοιχεία επικοινωνίας εμφανίζονται στο κάτω μέρος του PDF φυλλαδίου."
+
+#: includes/gpx-upload.php
+msgid "This GPX file contains code that is not allowed (scripts or embedded HTML), so it was not uploaded."
+msgstr "Αυτό το αρχείο GPX περιέχει κώδικα που δεν επιτρέπεται (scripts ή ενσωματωμένη HTML), γι' αυτό δεν ανέβηκε."
 
 #: includes/pdf-booklet.php:585
 msgid "This booklet is automatically generated from the race information on the website. Always consult the official briefing for last-minute changes."
@@ -1763,6 +1863,10 @@ msgstr "Το φυλλάδιο δημιουργείται αυτόματα από
 #: includes/meta-event.php:237
 msgid "This date powers the event banner countdown. If empty, the next race date is used instead."
 msgstr "Αυτή η ημερομηνία χρησιμοποιείται για την αντίστροφη μέτρηση του banner. Αν είναι κενή, χρησιμοποιείται η ημερομηνία του επόμενου αγώνα."
+
+#: includes/gpx-upload.php
+msgid "This does not look like a GPX file. Export the route again as GPX and try once more."
+msgstr "Αυτό δεν φαίνεται να είναι αρχείο GPX. Εξαγάγετε ξανά τη διαδρομή ως GPX και δοκιμάστε πάλι."
 
 #: includes/structured-data.php:451
 msgid "This race has no date yet."
@@ -1776,9 +1880,21 @@ msgstr "Αυτός ο αγώνας προστατεύεται με κωδικό.
 msgid "This schedule is also used in the PDF race booklet."
 msgstr "Το πρόγραμμα χρησιμοποιείται και στο PDF φυλλάδιο του αγώνα."
 
+#: includes/data-transfer.php
+msgid "This server cannot create ZIP files (the PHP zip extension is missing). Use the JSON export instead."
+msgstr "Αυτός ο διακομιστής δεν μπορεί να δημιουργήσει αρχεία ZIP (λείπει η επέκταση zip της PHP). Χρησιμοποιήστε την εξαγωγή JSON."
+
+#: includes/data-transfer.php
+msgid "This server cannot read ZIP files (the PHP zip extension is missing). Import the JSON export instead."
+msgstr "Αυτός ο διακομιστής δεν μπορεί να διαβάσει αρχεία ZIP (λείπει η επέκταση zip της PHP). Εισαγάγετε την εξαγωγή JSON."
+
 #: includes/settings.php:389
 msgid "Thumbnail aspect ratio"
 msgstr "Αναλογία μικρογραφιών"
+
+#: includes/settings.php
+msgid "Tick \"Update existing items\" to overwrite them."
+msgstr "Επιλέξτε «Ενημέρωση υπαρχόντων στοιχείων» για να αντικατασταθούν."
 
 #: includes/meta-event.php:234
 msgid "Time (optional)"
@@ -1813,6 +1929,10 @@ msgstr "Ταξίδι & διαμονή"
 msgid "Troubleshooting"
 msgstr "Αντιμετώπιση προβλημάτων"
 
+#: includes/meta-race.php
+msgid "Type every value yourself; nothing is filled in from the GPX file. Drag a row by its handle or use the arrows to change the order. Empty rows are ignored."
+msgstr "Συμπληρώστε όλες τις τιμές χειροκίνητα· τίποτα δεν συμπληρώνεται από το αρχείο GPX. Σύρετε μια γραμμή από τη λαβή της ή χρησιμοποιήστε τα βέλη για να αλλάξετε τη σειρά. Οι κενές γραμμές αγνοούνται."
+
 #: includes/settings.php:904
 msgid "Unable to export data."
 msgstr "Η εξαγωγή δεδομένων απέτυχε."
@@ -1841,6 +1961,10 @@ msgstr "Έως %d γραμμές. Οι επισκέπτες μπορούν να 
 msgid "Upcoming event"
 msgstr "Επόμενη εκδήλωση"
 
+#: includes/settings.php, includes/admin-menu.php
+msgid "Update existing items (matched by slug) instead of skipping them"
+msgstr "Ενημέρωση υπαρχόντων στοιχείων (με βάση το slug) αντί για παράλειψη"
+
 #: includes/meta-race.php:529
 msgid "Upload a static elevation chart image for the race booklet PDF."
 msgstr "Μεταφορτώστε μια στατική εικόνα υψομετρικού διαγράμματος για το PDF του φυλλαδίου αγώνα."
@@ -1853,6 +1977,10 @@ msgstr "Μεταφορτώστε μια στατική εικόνα χάρτη �
 msgid "Upload failed. Please choose a JSON file to import."
 msgstr "Η μεταφόρτωση απέτυχε. Επιλέξτε αρχείο JSON για εισαγωγή."
 
+#: includes/settings.php
+msgid "Upload failed. Please choose a JSON or ZIP file to import."
+msgstr "Η μεταφόρτωση απέτυχε. Επιλέξτε ένα αρχείο JSON ή ZIP για εισαγωγή."
+
 #: includes/meta-results.php:114
 msgid "Upload one PDF containing all race results for this event/edition."
 msgstr "Ανεβάστε ένα PDF με όλα τα αποτελέσματα των αγώνων αυτής της εκδήλωσης/διοργάνωσης."
@@ -1864,6 +1992,10 @@ msgstr "Ανεβάστε εικόνες χάρτη διαδρομής και υ�
 #: includes/meta-race.php:422
 msgid "Upload the official GPX file that will be used by the Android app API."
 msgstr "Ανεβάστε το επίσημο αρχείο GPX που θα χρησιμοποιεί το API της εφαρμογής Android."
+
+#: includes/admin-help.php:73
+msgid "Upload the race GPX file under “Race media & map”, then tick whether to show an interactive map and/or an elevation profile from it on the race page."
+msgstr "Ανεβάστε το αρχείο GPX του αγώνα στο «Πολυμέσα & χάρτης αγώνα» και επιλέξτε αν θα εμφανίζεται στη σελίδα του αγώνα διαδραστικός χάρτης ή/και υψομετρικό προφίλ από αυτό."
 
 #: includes/post-types.php:34
 msgid "Uploaded to this event"
@@ -1987,6 +2119,10 @@ msgstr "Widgets & banner"
 msgid "Widgets and banners that highlight the next start line."
 msgstr "Widgets και banner που αναδεικνύουν την επόμενη εκκίνηση."
 
+#: includes/admin-help.php:83
+msgid "With Polylang, tick Results under Languages → Settings → Custom post types to translate them. The results page shows each result in the visitor’s language, or the original when it has no translation."
+msgstr "Με το Polylang, επιλέξτε τα Αποτελέσματα στο Γλώσσες → Ρυθμίσεις → Προσαρμοσμένοι τύποι άρθρων για να μεταφράζονται. Η σελίδα αποτελεσμάτων δείχνει κάθε αποτέλεσμα στη γλώσσα του επισκέπτη, ή το πρωτότυπο όταν δεν έχει μετάφραση."
+
 #: includes/admin-menu.php:330 includes/admin-menu.php:334
 #: includes/settings.php:632
 msgid "Yes"
@@ -2041,6 +2177,10 @@ msgstr "ενσωματώνει το πλέγμα παρουσίασης αγών
 msgid "hours"
 msgstr "ώρες"
 
+#: includes/data-transfer.php
+msgid "not a valid GPX file"
+msgstr "δεν είναι έγκυρο αρχείο GPX"
+
 #: includes/admin-help.php:35
 msgid "outputs a link to a specific event."
 msgstr "εμφανίζει σύνδεσμο προς συγκεκριμένη εκδήλωση."
@@ -2057,137 +2197,18 @@ msgstr "εμφανίζει το banner αντίστροφης μέτρησης �
 msgid "shows an event with its races, action buttons, race dates/times, and optional excerpts. Use event_id as an alternative parameter."
 msgstr "εμφανίζει μια εκδήλωση με τους αγώνες της, τα κουμπιά ενεργειών, ημερομηνίες/ώρες αγώνων και προαιρετικά το απόσπασμα. Εναλλακτικά χρησιμοποιήστε την παράμετρο event_id."
 
-#: includes/meta-race.php:271 includes/meta-results.php:85
-msgid "— None —"
-msgstr "— Καμία —"
-
-#: includes/meta-race.php
-msgid "Drag to reorder"
-msgstr "Σύρετε για αλλαγή σειράς"
-
-#: includes/meta-race.php
-msgid "Actions"
-msgstr "Ενέργειες"
-
-#: includes/meta-race.php
-msgid "Add station"
-msgstr "Προσθήκη σταθμού"
-
-#: includes/meta-race.php
-msgid "Type every value yourself; nothing is filled in from the GPX file. Drag a row by its handle or use the arrows to change the order. Empty rows are ignored."
-msgstr "Συμπληρώστε όλες τις τιμές χειροκίνητα· τίποτα δεν συμπληρώνεται από το αρχείο GPX. Σύρετε μια γραμμή από τη λαβή της ή χρησιμοποιήστε τα βέλη για να αλλάξετε τη σειρά. Οι κενές γραμμές αγνοούνται."
-
-#: includes/meta-race.php
-msgid "Move up"
-msgstr "Μετακίνηση πάνω"
-
-#: includes/meta-race.php
-msgid "Move down"
-msgstr "Μετακίνηση κάτω"
-
-#: includes/meta-race.php
-msgid "Remove station"
-msgstr "Αφαίρεση σταθμού"
-
-#: includes/gpx-upload.php
-msgid "This does not look like a GPX file. Export the route again as GPX and try once more."
-msgstr "Αυτό δεν φαίνεται να είναι αρχείο GPX. Εξαγάγετε ξανά τη διαδρομή ως GPX και δοκιμάστε πάλι."
-
-#: includes/gpx-upload.php
-msgid "This GPX file contains code that is not allowed (scripts or embedded HTML), so it was not uploaded."
-msgstr "Αυτό το αρχείο GPX περιέχει κώδικα που δεν επιτρέπεται (scripts ή ενσωματωμένη HTML), γι' αυτό δεν ανέβηκε."
-
 #: includes/data-transfer.php
-msgid "This server cannot create ZIP files (the PHP zip extension is missing). Use the JSON export instead."
-msgstr "Αυτός ο διακομιστής δεν μπορεί να δημιουργήσει αρχεία ZIP (λείπει η επέκταση zip της PHP). Χρησιμοποιήστε την εξαγωγή JSON."
-
-#: includes/data-transfer.php
-msgid "This server cannot read ZIP files (the PHP zip extension is missing). Import the JSON export instead."
-msgstr "Αυτός ο διακομιστής δεν μπορεί να διαβάσει αρχεία ZIP (λείπει η επέκταση zip της PHP). Εισαγάγετε την εξαγωγή JSON."
-
-#: includes/data-transfer.php
-msgid "The ZIP file could not be opened."
-msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου ZIP."
-
-#: includes/data-transfer.php
-msgid "The ZIP file is not an RS Manager export."
-msgstr "Το αρχείο ZIP δεν είναι εξαγωγή του RS Manager."
-
-#: includes/data-transfer.php
-msgid "this file type is not allowed here"
-msgstr "αυτός ο τύπος αρχείου δεν επιτρέπεται εδώ"
-
-#: includes/data-transfer.php
-msgid "not a valid GPX file"
-msgstr "δεν είναι έγκυρο αρχείο GPX"
+msgid "the file is not in the export"
+msgstr "το αρχείο δεν περιλαμβάνεται στην εξαγωγή"
 
 #: includes/data-transfer.php
 msgid "the file is too large"
 msgstr "το αρχείο είναι πολύ μεγάλο"
 
 #: includes/data-transfer.php
-msgid "the file is not in the export"
-msgstr "το αρχείο δεν περιλαμβάνεται στην εξαγωγή"
+msgid "this file type is not allowed here"
+msgstr "αυτός ο τύπος αρχείου δεν επιτρέπεται εδώ"
 
-#: includes/data-transfer.php
-msgid "File \"%1$s\" was not imported: %2$s"
-msgstr "Το αρχείο «%1$s» δεν εισήχθη: %2$s"
-
-#: includes/settings.php
-msgid "Upload failed. Please choose a JSON or ZIP file to import."
-msgstr "Η μεταφόρτωση απέτυχε. Επιλέξτε ένα αρχείο JSON ή ZIP για εισαγωγή."
-
-#: includes/settings.php
-msgid "Created: %1$d. Updated: %2$d. Skipped: %3$d."
-msgstr "Δημιουργήθηκαν: %1$d. Ενημερώθηκαν: %2$d. Παραλείφθηκαν: %3$d."
-
-#: includes/settings.php
-msgid "Files: %1$d added to the Media Library, %2$d already there, %3$d failed."
-msgstr "Αρχεία: %1$d προστέθηκαν στη Βιβλιοθήκη πολυμέσων, %2$d υπήρχαν ήδη, %3$d απέτυχαν."
-
-#: includes/settings.php
-msgid "Tick \"Update existing items\" to overwrite them."
-msgstr "Επιλέξτε «Ενημέρωση υπαρχόντων στοιχείων» για να αντικατασταθούν."
-
-#: includes/settings.php
-msgid "Images, PDFs and GPX files are listed by their address and downloaded into the Media Library on import. Choose the ZIP export to carry the files inside the export, for example when the old site will not be reachable."
-msgstr "Οι εικόνες, τα PDF και τα αρχεία GPX καταγράφονται με τη διεύθυνσή τους και κατεβαίνουν στη Βιβλιοθήκη πολυμέσων κατά την εισαγωγή. Επιλέξτε την εξαγωγή ZIP για να περιέχει η εξαγωγή τα ίδια τα αρχεία, π.χ. όταν το παλιό site δεν θα είναι διαθέσιμο."
-
-#: includes/settings.php, includes/admin-menu.php
-msgid "Export with files (ZIP)"
-msgstr "Εξαγωγή με αρχεία (ZIP)"
-
-#: includes/settings.php, includes/admin-menu.php
-msgid "Update existing items (matched by slug) instead of skipping them"
-msgstr "Ενημέρωση υπαρχόντων στοιχείων (με βάση το slug) αντί για παράλειψη"
-
-#: includes/meta-race.php
-msgid "Show this image on the race page"
-msgstr "Εμφάνιση αυτής της εικόνας στη σελίδα του αγώνα"
-
-msgid "Ready"
-msgstr "Έτοιμο"
-
-msgid "Needs attention"
-msgstr "Θέλει έλεγχο"
-
-msgid "Display"
-msgstr "Εμφάνιση"
-
-msgid "REST API & embeds"
-msgstr "REST API & ενσωματώσεις"
-
-msgid "Backup & tools"
-msgstr "Αντίγραφα & εργαλεία"
-
-msgid "Choose how events and races look on the site, what the REST API shares, and back up your data."
-msgstr "Επιλέξτε πώς εμφανίζονται οι εκδηλώσεις και οι αγώνες στον ιστότοπο, τι δίνει το REST API, και κρατήστε αντίγραφα των δεδομένων σας."
-
-msgid "Saves the options on every tab."
-msgstr "Αποθηκεύει τις επιλογές όλων των καρτελών."
-
-#. translators: %s: number of draft or pending posts
-msgid "%s draft"
-msgid_plural "%s drafts"
-msgstr[0] "%s πρόχειρο"
-msgstr[1] "%s πρόχειρα"
+#: includes/meta-race.php:271 includes/meta-results.php:85
+msgid "— None —"
+msgstr "— Καμία —"
