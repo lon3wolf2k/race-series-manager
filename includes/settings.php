@@ -908,7 +908,7 @@ function rsm_render_settings_page() {
                             <input type="hidden" name="action" value="rsm_export_settings" />
                             <?php submit_button( esc_html__( 'Export settings', 'race-series-manager' ), 'secondary', 'submit', false ); ?>
                         </form>
-                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" class="rsm-tool__form">
+                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php?action=rsm_import_settings' ) ); ?>" enctype="multipart/form-data" class="rsm-tool__form">
                             <?php wp_nonce_field( 'rsm_import_settings' ); ?>
                             <input type="hidden" name="action" value="rsm_import_settings" />
                             <label for="rsm_settings_import" class="rsm-tool__label"><?php esc_html_e( 'Import settings file', 'race-series-manager' ); ?></label>
@@ -934,11 +934,12 @@ function rsm_render_settings_page() {
                                 <?php submit_button( esc_html__( 'Export with files (ZIP)', 'race-series-manager' ), 'secondary', 'rsm_export_zip', false ); ?>
                             <?php endif; ?>
                         </form>
-                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" class="rsm-tool__form">
+                        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php?action=rsm_import_data' ) ); ?>" enctype="multipart/form-data" class="rsm-tool__form">
                             <?php wp_nonce_field( 'rsm_import_data' ); ?>
                             <input type="hidden" name="action" value="rsm_import_data" />
                             <label for="rsm_data_import" class="rsm-tool__label"><?php esc_html_e( 'Import RS Manager export', 'race-series-manager' ); ?></label>
                             <input type="file" name="rsm_data_import" id="rsm_data_import" class="rsm-file" accept=".json,.zip,application/json,application/zip" />
+                            <?php rsm_render_import_size_hint(); ?>
                             <label for="rsm_data_import_update" class="rsm-checkbox">
                                 <input type="checkbox" name="rsm_import_update" id="rsm_data_import_update" value="1" />
                                 <?php esc_html_e( 'Update existing items (matched by slug) instead of skipping them', 'race-series-manager' ); ?>
@@ -957,6 +958,90 @@ function rsm_render_settings_page() {
         </section>
     </div>
     <?php
+}
+
+/**
+ * Message for an import file that is larger than the server accepts.
+ *
+ * @return string Escaped message.
+ */
+function rsm_import_too_large_message() {
+    return esc_html(
+        sprintf(
+            /* translators: %s: maximum upload size, e.g. "8 MB" */
+            __( 'The file is larger than this server accepts (%s), so nothing was imported. Ask your host to raise upload_max_filesize and post_max_size, or import the export without files ("Export all data", JSON): Events, Races and Results are then imported, and files only if the old site can be reached on the internet.', 'race-series-manager' ),
+            size_format( wp_max_upload_size() )
+        )
+    );
+}
+
+/**
+ * Message for a file upload that failed.
+ *
+ * @param array|null $file Entry of $_FILES.
+ *
+ * @return string Escaped message.
+ */
+function rsm_import_upload_error_message( $file ) {
+    $code = ( is_array( $file ) && isset( $file['error'] ) ) ? (int) $file['error'] : UPLOAD_ERR_NO_FILE;
+
+    if ( UPLOAD_ERR_INI_SIZE === $code || UPLOAD_ERR_FORM_SIZE === $code ) {
+        return rsm_import_too_large_message();
+    }
+
+    if ( UPLOAD_ERR_NO_FILE === $code ) {
+        return esc_html__( 'No file was chosen. Please choose the file to import.', 'race-series-manager' );
+    }
+
+    return esc_html(
+        sprintf(
+            /* translators: %d: PHP upload error code */
+            __( 'Upload failed (PHP upload error %d). Please try again.', 'race-series-manager' ),
+            $code
+        )
+    );
+}
+
+/**
+ * Show import messages on the Settings page and stop.
+ *
+ * @param array $messages List of array( message, type ); messages already escaped.
+ */
+function rsm_import_finish( $messages ) {
+    foreach ( $messages as $message ) {
+        add_settings_error( 'rsm_settings', 'rsm_import_message', $message[0], $message[1] );
+    }
+
+    set_transient( 'settings_errors', get_settings_errors(), 30 );
+
+    wp_safe_redirect( add_query_arg( array( 'page' => 'rsm-settings', 'settings-updated' => 'true' ), admin_url( 'admin.php' ) ) . '#tools' );
+    exit;
+}
+
+/**
+ * When an upload is larger than post_max_size, PHP drops the whole form
+ * (fields, nonce and file). Say so instead of failing silently.
+ */
+function rsm_import_check_post_size() {
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the form data, nonce included, is what is missing.
+    if ( empty( $_POST ) && empty( $_FILES ) && isset( $_SERVER['CONTENT_LENGTH'] ) && (int) $_SERVER['CONTENT_LENGTH'] > 0 ) {
+        rsm_import_finish( array( array( rsm_import_too_large_message(), 'error' ) ) );
+    }
+}
+
+/**
+ * Whether decoded JSON looks like a settings export ("Export settings").
+ *
+ * @param mixed $data Decoded JSON.
+ *
+ * @return bool
+ */
+function rsm_is_settings_export( $data ) {
+    if ( ! is_array( $data ) || isset( $data['type'] ) ) {
+        return false;
+    }
+
+    return (bool) array_intersect_key( $data, rsm_get_settings_defaults() );
 }
 
 /**
@@ -993,18 +1078,38 @@ function rsm_handle_settings_import() {
         wp_die( esc_html__( 'You do not have permission to import settings.', 'race-series-manager' ) );
     }
 
+    rsm_import_check_post_size();
+
     check_admin_referer( 'rsm_import_settings' );
 
-    $errors = array();
+    $errors  = array();
+    $warning = '';
 
     if ( empty( $_FILES['rsm_settings_import'] ) || UPLOAD_ERR_OK !== $_FILES['rsm_settings_import']['error'] ) {
-        $errors[] = esc_html__( 'Upload failed. Please choose a JSON file to import.', 'race-series-manager' );
+        $errors[] = rsm_import_upload_error_message( isset( $_FILES['rsm_settings_import'] ) ? $_FILES['rsm_settings_import'] : null );
     } else {
         $tmp_name = $_FILES['rsm_settings_import']['tmp_name'];
-        $contents = file_get_contents( $tmp_name );
+        $contents = (string) file_get_contents( $tmp_name );
         $data     = json_decode( $contents, true );
 
-        if ( null === $data || ! is_array( $data ) ) {
+        if ( 0 === strpos( $contents, "PK\x03\x04" ) ) {
+            // A ZIP is always a full data export.
+            $errors[] = esc_html__( 'This is a full data export (ZIP) with Events, Races and Results. Import it with "Import all data", not with "Import settings".', 'race-series-manager' );
+        } elseif ( is_array( $data ) && isset( $data['type'] ) && 'rsm_export' === $data['type'] ) {
+            // A full data export: take its settings and say where the rest goes.
+            if ( ! empty( $data['settings'] ) && is_array( $data['settings'] ) ) {
+                update_option( 'rsm_settings', rsm_sanitize_settings( $data['settings'] ) );
+            }
+            $warning = esc_html(
+                sprintf(
+                    /* translators: 1: number of events, 2: number of races, 3: number of results */
+                    __( 'This file is a full data export (Events: %1$d, Races: %2$d, Results: %3$d). Only its settings were imported. To bring in the Events, Races and Results, import the same file with "Import all data".', 'race-series-manager' ),
+                    isset( $data['events'] ) && is_array( $data['events'] ) ? count( $data['events'] ) : 0,
+                    isset( $data['races'] ) && is_array( $data['races'] ) ? count( $data['races'] ) : 0,
+                    isset( $data['results'] ) && is_array( $data['results'] ) ? count( $data['results'] ) : 0
+                )
+            );
+        } elseif ( ! rsm_is_settings_export( $data ) ) {
             $errors[] = esc_html__( 'Invalid JSON file. Please export settings from RS Manager and try again.', 'race-series-manager' );
         } else {
             $sanitized = rsm_sanitize_settings( $data );
@@ -1012,7 +1117,9 @@ function rsm_handle_settings_import() {
         }
     }
 
-    if ( empty( $errors ) ) {
+    if ( '' !== $warning ) {
+        add_settings_error( 'rsm_settings', 'rsm_settings_import_full_export', $warning, 'warning' );
+    } elseif ( empty( $errors ) ) {
         add_settings_error( 'rsm_settings', 'rsm_settings_imported', esc_html__( 'Settings imported successfully.', 'race-series-manager' ), 'updated' );
     } else {
         foreach ( $errors as $error ) {
@@ -1474,25 +1581,47 @@ function rsm_handle_data_import() {
         wp_die( esc_html__( 'You do not have permission to import data.', 'race-series-manager' ) );
     }
 
+    rsm_import_check_post_size();
+
     check_admin_referer( 'rsm_import_data' );
 
+    if ( empty( $_FILES['rsm_data_import'] ) || UPLOAD_ERR_OK !== $_FILES['rsm_data_import']['error'] ) {
+        add_settings_error( 'rsm_settings', 'rsm_data_import_error', rsm_import_upload_error_message( isset( $_FILES['rsm_data_import'] ) ? $_FILES['rsm_data_import'] : null ), 'error' );
+    } else {
+        rsm_import_data_from_file( $_FILES['rsm_data_import']['tmp_name'], ! empty( $_POST['rsm_import_update'] ) );
+    }
+
+    set_transient( 'settings_errors', get_settings_errors(), 30 );
+
+    wp_safe_redirect( add_query_arg( array( 'page' => 'rsm-settings', 'settings-updated' => 'true' ), admin_url( 'admin.php' ) ) . '#tools' );
+    exit;
+}
+add_action( 'admin_post_rsm_import_data', 'rsm_handle_data_import' );
+
+/**
+ * Import a full data export (JSON or ZIP) from a file on this server. The
+ * outcome is added to the settings messages.
+ *
+ * Used by the import form and by the upload in parts (import-chunked.php).
+ *
+ * @param string $file_path  Path of the export file.
+ * @param bool   $update     Overwrite items that already exist.
+ * @param int    $prefetched Files already added to the Media Library by
+ *                           the upload in parts, for the summary.
+ */
+function rsm_import_data_from_file( $file_path, $update, $prefetched = 0 ) {
     $errors        = array();
     $data          = array();
     $zip           = null;
     $import_errors = array();
-    $update        = ! empty( $_POST['rsm_import_update'] );
 
-    if ( empty( $_FILES['rsm_data_import'] ) || UPLOAD_ERR_OK !== $_FILES['rsm_data_import']['error'] ) {
-        $errors[] = esc_html__( 'Upload failed. Please choose a JSON or ZIP file to import.', 'race-series-manager' );
+    $read = rsm_transfer_read_upload( $file_path );
+
+    if ( is_wp_error( $read ) ) {
+        $errors[] = $read->get_error_message();
     } else {
-        $read = rsm_transfer_read_upload( $_FILES['rsm_data_import']['tmp_name'] );
-
-        if ( is_wp_error( $read ) ) {
-            $errors[] = $read->get_error_message();
-        } else {
-            $data = $read['data'];
-            $zip  = $read['zip'];
-        }
+        $data = $read['data'];
+        $zip  = $read['zip'];
     }
 
     if ( empty( $errors ) ) {
@@ -1518,6 +1647,12 @@ function rsm_handle_data_import() {
         $result_map = rsm_import_posts_from_payload( isset( $data['results'] ) ? $data['results'] : array(), 'cmt_result', $event_map, $import_errors, $stats, $args );
 
         $media->close();
+
+        if ( $prefetched > 0 ) {
+            // Those files were added in earlier requests and were found again here.
+            $media->stats['imported'] += $prefetched;
+            $media->stats['reused']    = max( 0, $media->stats['reused'] - $prefetched );
+        }
 
         // Polylang: languages, translation links and button label translations.
         // Only when Polylang is active here; otherwise the data is ignored.
@@ -1630,6 +1765,19 @@ function rsm_handle_data_import() {
             add_settings_error( 'rsm_settings', 'rsm_data_import_media_error', $media_error, 'warning' );
         }
 
+        $file_items = 0;
+        foreach ( array( 'events', 'races', 'results' ) as $type_key ) {
+            $file_items += ( isset( $data[ $type_key ] ) && is_array( $data[ $type_key ] ) ) ? count( $data[ $type_key ] ) : 0;
+        }
+        if ( ! $file_items ) {
+            add_settings_error(
+                'rsm_settings',
+                'rsm_data_import_empty',
+                esc_html__( 'The file has no Events, Races or Results, so only its settings were imported. Export again on the old site with "Export all data" or "Export with files (ZIP)".', 'race-series-manager' ),
+                'warning'
+            );
+        }
+
         $skipped = $stats['skipped'];
         if ( $skipped ) {
             add_settings_error(
@@ -1663,10 +1811,4 @@ function rsm_handle_data_import() {
             add_settings_error( 'rsm_settings', 'rsm_data_import_error', $error, 'error' );
         }
     }
-
-    set_transient( 'settings_errors', get_settings_errors(), 30 );
-
-    wp_safe_redirect( add_query_arg( array( 'page' => 'rsm-settings', 'settings-updated' => 'true' ), admin_url( 'admin.php' ) ) . '#tools' );
-    exit;
 }
-add_action( 'admin_post_rsm_import_data', 'rsm_handle_data_import' );

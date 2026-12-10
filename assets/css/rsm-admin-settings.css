@@ -547,3 +547,20 @@
         padding: 10px 16px;
     }
 }
+
+/* Import progress (upload in parts). */
+.rsm-import-progress {
+    flex: 1 1 100%;
+    width: 100%;
+    margin: 12px 0 0;
+}
+
+.rsm-import-progress progress {
+    display: block;
+    width: 100%;
+    height: 12px;
+}
+
+.rsm-import-progress p {
+    margin: 6px 0 0;
+}
