@@ -402,8 +402,7 @@ function rsm_events_list_get_events( $settings ) {
  * @return string
  */
 function rsm_events_list_card_markup( $event, $settings, $variant = '' ) {
-    $open_tab    = ! empty( $settings['overview_action_new_tab'] );
-    $target_attr = $open_tab ? ' target="_blank" rel="noopener"' : '';
+    $target_attr = rsm_action_link_target_attr( $settings );
     $max_races   = 'featured' === $variant ? 8 : 5;
     $races       = array_slice( $event['races'], 0, $max_races );
     $more_races  = count( $event['races'] ) - count( $races );
@@ -518,12 +517,12 @@ function rsm_events_list_card_markup( $event, $settings, $variant = '' ) {
                     </a>
                 <?php endif; ?>
                 <?php if ( $event['results_url'] ) : ?>
-                    <a class="rsm-summary-btn rsm-events-card__btn-results" href="<?php echo esc_url( $event['results_url'] ); ?>">
+                    <a class="rsm-summary-btn rsm-events-card__btn-results" href="<?php echo esc_url( $event['results_url'] ); ?>"<?php echo $target_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed string. ?>>
                         <?php echo esc_html( rsm_get_setting_label( $settings, 'overview_results_label', 'Results' ) ); ?>
                     </a>
                 <?php endif; ?>
                 <?php if ( $event['gallery_url'] ) : ?>
-                    <a class="rsm-summary-btn rsm-event-gallery-btn rsm-events-card__btn-gallery" href="<?php echo esc_url( $event['gallery_url'] ); ?>">
+                    <a class="rsm-summary-btn rsm-event-gallery-btn rsm-events-card__btn-gallery" href="<?php echo esc_url( $event['gallery_url'] ); ?>"<?php echo $target_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed string. ?>>
                         <?php echo esc_html( rsm_get_setting_label( $settings, 'overview_gallery_label', 'Gallery' ) ); ?>
                     </a>
                 <?php endif; ?>

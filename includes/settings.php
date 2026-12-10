@@ -122,6 +122,23 @@ function rsm_get_setting_label( $settings, $key, $default ) {
 /**
  * Retrieve settings merged with defaults.
  */
+/**
+ * target/rel attributes for the event action buttons (registration,
+ * participants, live, results, gallery), following the
+ * "Open action links in new tab" setting. Empty when the setting is off.
+ *
+ * @param array|null $settings Plugin settings, or null to read them.
+ *
+ * @return string Fixed attribute string, safe to echo.
+ */
+function rsm_action_link_target_attr( $settings = null ) {
+    if ( ! is_array( $settings ) ) {
+        $settings = rsm_get_settings();
+    }
+
+    return empty( $settings['overview_action_new_tab'] ) ? '' : ' target="_blank" rel="noopener"';
+}
+
 function rsm_get_settings() {
     $saved    = get_option( 'rsm_settings', array() );
     $defaults = rsm_get_settings_defaults();
@@ -388,7 +405,7 @@ function rsm_register_settings() {
         'rsm_overview_settings',
         array(
             'name'        => 'overview_action_new_tab',
-            'description' => esc_html__( 'Open event-level action buttons (registration, participants, live, results) in a new tab.', 'race-series-manager' ),
+            'description' => esc_html__( 'Open the event action buttons (registration, participants, live, results, gallery) in a new tab, on event and race pages, [rsm_event_overview], the event banner and the events page. Unchecked: they open in the same tab.', 'race-series-manager' ),
         )
     );
 

@@ -502,21 +502,21 @@ while ( have_posts() ) :
 
                     <?php if ( $reg_btn_url ) : ?>
                         <a href="<?php echo esc_url( $reg_btn_url ); ?>"
-                           class="rsm-summary-btn rsm-btn-register">
+                           class="rsm-summary-btn rsm-btn-register"<?php echo rsm_action_link_target_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed string. ?>>
                             <?php echo esc_html( rsm_get_setting_label( rsm_get_settings(), 'overview_registration_label', 'Registration' ) ); ?>
                         </a>
                     <?php endif; ?>
 
                     <?php if ( $part_btn_url ) : ?>
                         <a href="<?php echo esc_url( $part_btn_url ); ?>"
-                           class="rsm-summary-btn">
+                           class="rsm-summary-btn"<?php echo rsm_action_link_target_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed string. ?>>
                             <?php esc_html_e( 'Participants', 'race-series-manager' ); ?>
                         </a>
                     <?php endif; ?>
 
                     <?php if ( $live_btn_url ) : ?>
                         <a href="<?php echo esc_url( $live_btn_url ); ?>"
-                           class="rsm-summary-btn">
+                           class="rsm-summary-btn"<?php echo rsm_action_link_target_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed string. ?>>
                             <?php esc_html_e( 'Live', 'race-series-manager' ); ?>
                         </a>
                     <?php endif; ?>
@@ -564,18 +564,14 @@ while ( have_posts() ) :
 
                     <?php if ( $results_url ) : ?>
                         <a href="<?php echo esc_url( $results_url ); ?>"
-                           class="rsm-summary-btn rsm-event-results-btn"
-                           target="_blank"
-                           rel="noopener">
+                           class="rsm-summary-btn rsm-event-results-btn"<?php echo rsm_action_link_target_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed string. ?>>
                             <?php esc_html_e( 'Results', 'race-series-manager' ); ?>
                         </a>
                     <?php endif; ?>
 
                     <?php if ( $gallery_url ) : ?>
                         <a href="<?php echo esc_url( $gallery_url ); ?>"
-                           class="rsm-summary-btn rsm-event-gallery-btn"
-                           target="_blank"
-                           rel="noopener">
+                           class="rsm-summary-btn rsm-event-gallery-btn"<?php echo rsm_action_link_target_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed string. ?>>
                             <?php echo esc_html( rsm_get_setting_label( rsm_get_settings(), 'overview_gallery_label', 'Gallery' ) ); ?>
                         </a>
                     <?php endif; ?>
