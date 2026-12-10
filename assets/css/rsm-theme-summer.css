@@ -25,4 +25,7 @@ body.rsm-theme-summer {
     --rsm-button-text: #061018;
     --rsm-button-border: #0ea5e9;
     --rsm-link: #0b78b3;
+    --rsm-cta-bg: #f6c344;
+    --rsm-cta-text: #1f1600;
+    --rsm-cta-hover: #f8cf63;
 }

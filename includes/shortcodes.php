@@ -128,7 +128,7 @@ function rsm_event_overview_shortcode( $atts ) {
             <?php if ( $reg_url || $part_url || $live_url || $results_url ) : ?>
                 <div class="rsm-event-overview-actions">
                     <?php if ( $reg_url ) : ?>
-                        <a class="rsm-summary-btn" href="<?php echo esc_url( $reg_url ); ?>"<?php echo $target_attr; ?>>
+                        <a class="rsm-summary-btn rsm-btn-register" href="<?php echo esc_url( $reg_url ); ?>"<?php echo $target_attr; ?>>
                             <?php echo esc_html( rsm_get_setting_label( $settings, 'overview_registration_label', 'Registration' ) ); ?>
                         </a>
                     <?php endif; ?>

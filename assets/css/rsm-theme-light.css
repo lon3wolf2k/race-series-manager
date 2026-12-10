@@ -26,4 +26,7 @@ body.rsm-theme-light {
     --rsm-button-text: #ffffff;
     --rsm-button-border: #333333;
     --rsm-link: #1f3c8a;
+    --rsm-cta-bg: #d2440c;
+    --rsm-cta-text: #ffffff;
+    --rsm-cta-hover: #b23a0a;
 }

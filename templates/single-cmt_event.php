@@ -211,7 +211,7 @@ while ( have_posts() ) :
 
                     <?php if ( $reg_url ) : ?>
                         <a href="<?php echo esc_url( $reg_url ); ?>"
-                           class="rsm-summary-btn">
+                           class="rsm-summary-btn rsm-btn-register">
                             <?php esc_html_e( 'Registration', 'race-series-manager' ); ?>
                         </a>
                     <?php endif; ?>

@@ -370,7 +370,7 @@ function rsm_get_event_banner_markup( $event_id, $title = '' ) {
                         </a>
                     <?php endif; ?>
                     <?php if ( $reg_url ) : ?>
-                        <a class="rsm-banner-btn" href="<?php echo esc_url( $reg_url ); ?>"<?php echo $target_attr; ?>>
+                        <a class="rsm-banner-btn rsm-banner-btn--register" href="<?php echo esc_url( $reg_url ); ?>"<?php echo $target_attr; ?>>
                             <?php echo esc_html( $reg_label ); ?>
                         </a>
                     <?php endif; ?>

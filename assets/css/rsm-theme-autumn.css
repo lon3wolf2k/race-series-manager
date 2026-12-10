@@ -25,4 +25,7 @@ body.rsm-theme-autumn {
     --rsm-button-text: #1f0f05;
     --rsm-button-border: #d9772b;
     --rsm-link: #b45309;
+    --rsm-cta-bg: #9a3412;
+    --rsm-cta-text: #ffffff;
+    --rsm-cta-hover: #7c2d12;
 }
