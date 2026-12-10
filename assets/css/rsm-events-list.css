@@ -417,7 +417,8 @@
     font-size: 14px;
 }
 
-.rsm-events-card--past .rsm-events-card__btn-results {
+.rsm-events-card--past .rsm-events-card__btn-results,
+.rsm-events-card--past .rsm-events-card__btn-gallery {
     padding: 8px 14px;
     font-size: 13px;
 }

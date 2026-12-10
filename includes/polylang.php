@@ -196,6 +196,7 @@ function rsm_polylang_label_strings() {
         'overview_participants_label' => 'Participants',
         'overview_live_label'         => 'Live',
         'overview_results_label'      => 'Results',
+        'overview_gallery_label'      => 'Gallery',
     );
 
     $strings = array();

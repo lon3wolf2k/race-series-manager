@@ -42,7 +42,7 @@ function rsm_render_help_page() {
 
     $content .= '<h2>' . esc_html__( 'Settings', 'race-series-manager' ) . '</h2>';
     $content .= '<ul>';
-    $content .= '<li>' . esc_html__( 'Customize event overview button labels (Registration, Participants, Live, Results).', 'race-series-manager' ) . '</li>';
+    $content .= '<li>' . esc_html__( 'Customize event overview button labels (Registration, Participants, Live, Results, Gallery).', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Toggle showing event excerpts in the overview table.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Choose whether action links open in a new tab.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Pick the plugin theme (light, dark, green, autumn or summer) to match your site.', 'race-series-manager' ) . '</li>';
@@ -68,6 +68,7 @@ function rsm_render_help_page() {
     $content .= '<li>' . esc_html__( 'Add Google Maps links for race start and finish points to make the labels clickable on the race page.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Use the Hero image toggle on races to show or hide the featured image banner.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Event overview tables show races with dates, times, and configured action buttons that honor settings.', 'race-series-manager' ) . '</li>';
+    $content .= '<li>' . esc_html__( 'Add a Gallery URL on the event edit screen (under Live tracking) to show a Gallery button below Results on the event and race pages, the event overview, the event banner and the events page. It is hidden when the field is empty.', 'race-series-manager' ) . '</li>';
     $content .= '</ul>';
 
     $content .= '<h2>' . esc_html__( 'Route, map & aid stations', 'race-series-manager' ) . '</h2>';

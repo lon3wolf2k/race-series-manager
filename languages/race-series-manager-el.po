@@ -373,8 +373,8 @@ msgid "Created: %1$d. Updated: %2$d. Skipped: %3$d."
 msgstr "Δημιουργήθηκαν: %1$d. Ενημερώθηκαν: %2$d. Παραλείφθηκαν: %3$d."
 
 #: includes/admin-help.php:44
-msgid "Customize event overview button labels (Registration, Participants, Live, Results)."
-msgstr "Προσαρμόστε τις ετικέτες των κουμπιών της επισκόπησης εκδήλωσης (Εγγραφή, Συμμετέχοντες, Live, Αποτελέσματα)."
+msgid "Customize event overview button labels (Registration, Participants, Live, Results, Gallery)."
+msgstr "Προσαρμόστε τις ετικέτες των κουμπιών της επισκόπησης εκδήλωσης (Εγγραφή, Συμμετέχοντες, Live, Αποτελέσματα, Γκαλερί)."
 
 #: includes/admin-menu.php:265
 msgid "Customize event overview button labels and choose whether links open in a new tab."
@@ -2269,3 +2269,27 @@ msgstr "Λίστα όλων των εκδηλώσεων σε κάρτες (ίδ�
 #: includes/admin-help.php
 msgid "lists all events as cards with image, dates, start location, races and the Registration button, like the /events/ page. show = all, upcoming or past; limit = most events per section; featured=\"no\" turns off the wide card for the next event."
 msgstr "εμφανίζει όλες τις εκδηλώσεις σε κάρτες με εικόνα, ημερομηνίες, τόπο εκκίνησης, αγώνες και το κουμπί Εγγραφής, όπως η σελίδα /events/. show = all, upcoming ή past· limit = μέγιστος αριθμός εκδηλώσεων ανά ενότητα· featured=\"no\" απενεργοποιεί τη μεγάλη κάρτα της επόμενης εκδήλωσης."
+
+#: includes/meta-event.php
+msgid "Photo gallery"
+msgstr "Φωτογραφίες"
+
+#: includes/meta-event.php
+msgid "Gallery URL"
+msgstr "URL γκαλερί"
+
+#: includes/meta-event.php
+msgid "Link to the event photo gallery (a page on this site or an external album). The Gallery button appears below Results only when this is filled."
+msgstr "Σύνδεσμος προς τη γκαλερί φωτογραφιών της διοργάνωσης (σελίδα του site ή εξωτερικό άλμπουμ). Το κουμπί Γκαλερί εμφανίζεται κάτω από τα Αποτελέσματα μόνο όταν το πεδίο είναι συμπληρωμένο."
+
+#: includes/settings.php
+msgid "Gallery"
+msgstr "Γκαλερί"
+
+#: includes/settings.php
+msgid "Gallery button label"
+msgstr "Ετικέτα κουμπιού γκαλερί"
+
+#: includes/admin-help.php
+msgid "Add a Gallery URL on the event edit screen (under Live tracking) to show a Gallery button below Results on the event and race pages, the event overview, the event banner and the events page. It is hidden when the field is empty."
+msgstr "Συμπληρώστε το URL γκαλερί στην επεξεργασία της διοργάνωσης (κάτω από το Live tracking) για να εμφανίζεται κουμπί Γκαλερί κάτω από τα Αποτελέσματα στις σελίδες διοργάνωσης και αγώνα, στην επισκόπηση, στο banner και στη σελίδα διοργανώσεων. Όταν το πεδίο είναι κενό, το κουμπί δεν εμφανίζεται."
