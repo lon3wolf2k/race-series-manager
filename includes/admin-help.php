@@ -36,6 +36,7 @@ function rsm_render_help_page() {
     $content .= '<li><code>[rsm_race_link id="456"]</code> ' . esc_html__( 'outputs a link to a specific race.', 'race-series-manager' ) . '</li>';
     $content .= '<li><code>[rsm_race_showcase event="123" count="4" title="Featured races"]</code> ' . esc_html__( 'embeds the race showcase grid used by the widget so you can drop it onto any page.', 'race-series-manager' ) . '</li>';
     $content .= '<li><code>[rsm_event_banner event="123" title="Race weekend"]</code> ' . esc_html__( 'outputs the countdown banner with Registration, Participants, and Live buttons for the selected event.', 'race-series-manager' ) . '</li>';
+    $content .= '<li><code>[rsm_events show="upcoming" limit="6"]</code> ' . esc_html__( 'lists all events as cards with image, dates, start location, races and the Registration button, like the /events/ page. show = all, upcoming or past; limit = most events per section; featured="no" turns off the wide card for the next event.', 'race-series-manager' ) . '</li>';
     $content .= '</ul>';
     $content .= '<p>' . esc_html__( 'Event and Race edit screens include a “Shortcodes” box with copy-to-clipboard buttons you can paste into pages or posts.', 'race-series-manager' ) . '</p>';
 
