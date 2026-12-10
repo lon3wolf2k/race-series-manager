@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: race-series-manager\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-05 04:48+0000\n"
-"PO-Revision-Date: 2026-12-10 15:50+0000\n"
+"PO-Revision-Date: 2026-12-10 16:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: Greek\n"
 "Language: el\n"
@@ -1259,6 +1259,18 @@ msgstr "Κώδικας ενσωμάτωσης Plotaroute / χάρτη διαδρ
 msgid "Plugin theme"
 msgstr "Θέμα plugin"
 
+#: includes/settings.php:1560
+msgid "Polylang does not translate %s on this site, so their languages were not set. Tick them under Languages > Settings > Custom post types and import again with \"Update existing items\" ticked."
+msgstr "Το Polylang δεν μεταφράζει τα %s σε αυτό το site, οπότε δεν ορίστηκε η γλώσσα τους. Τσεκάρετέ τα στο Γλώσσες > Ρυθμίσεις > Custom post types και κάντε ξανά εισαγωγή με τσεκαρισμένο το «Ενημέρωση υπαρχόντων στοιχείων»."
+
+#: includes/settings.php:1523
+msgid "Polylang: language set on %1$d items, %2$d groups of translations linked, %3$d button label translations added."
+msgstr "Polylang: ορίστηκε γλώσσα σε %1$d στοιχεία, συνδέθηκαν %2$d ομάδες μεταφράσεων, προστέθηκαν %3$d μεταφράσεις ετικετών κουμπιών."
+
+#: includes/settings.php:1540
+msgid "Polylang: these languages do not exist on this site, so their items got no language: %s. Add them under Languages and import again with \"Update existing items\" ticked."
+msgstr "Polylang: αυτές οι γλώσσες δεν υπάρχουν σε αυτό το site, οπότε τα στοιχεία τους δεν πήραν γλώσσα: %s. Προσθέστε τις στις Γλώσσες και κάντε ξανά εισαγωγή με τσεκαρισμένο το «Ενημέρωση υπαρχόντων στοιχείων»."
+
 #: includes/race-status.php:21
 msgid "Postponed"
 msgstr "Αναβλήθηκε"
@@ -2118,6 +2130,10 @@ msgstr "Widgets & banner"
 #: includes/admin-menu.php:152
 msgid "Widgets and banners that highlight the next start line."
 msgstr "Widgets και banner που αναδεικνύουν την επόμενη εκκίνηση."
+
+#: includes/admin-help.php:51
+msgid "With Polylang on both sites, the export also carries each item’s language, its translation links and the translations of the button labels. Before importing, add the same languages on the new site and tick the same post types under Languages → Settings → Custom post types."
+msgstr "Με Polylang και στα δύο site, η εξαγωγή μεταφέρει επίσης τη γλώσσα κάθε στοιχείου, τις συνδέσεις μεταφράσεων και τις μεταφράσεις των ετικετών των κουμπιών. Πριν την εισαγωγή, προσθέστε τις ίδιες γλώσσες στο νέο site και τσεκάρετε τους ίδιους τύπους άρθρων στο Γλώσσες → Ρυθμίσεις → Custom post types."
 
 #: includes/admin-help.php:83
 msgid "With Polylang, tick Results under Languages → Settings → Custom post types to translate them. The results page shows each result in the visitor’s language, or the original when it has no translation."

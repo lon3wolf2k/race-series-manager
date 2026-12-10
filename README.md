@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.14
+- **Version:** 1.15
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -23,7 +23,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - Searchable per-runner results tables imported from CSV, with race/category/gender filters.
 - schema.org `SportsEvent` structured data and "Add to calendar" (.ics and Google Calendar) buttons.
 - Admin dashboard and settings organised in tabs and cards (Overview, Shortcodes, Tools, Help; Display, REST API & embeds, Backup & tools).
-- Export/import of all Events, Races, Results and settings to another site, as JSON (files fetched from their address) or as a ZIP that carries the images, PDFs and GPX files. Import can update existing items (matched by slug) instead of skipping them.
+- Export/import of all Events, Races, Results and settings to another site, as JSON (files fetched from their address) or as a ZIP that carries the images, PDFs and GPX files. Import can update existing items (matched by slug) instead of skipping them. With Polylang active on both sites, the export also carries each item's language, its translation links and the translations of the button labels.
 - REST API integration for external consumption of race data.
 - Translation-ready with `.po`/`.mo` files in `/languages`.
 - Polylang support: Events, Races and Results can be translated (Results appear under Languages > Settings > Custom post types). The results page shows each result in the visitor's language, or the original when it has no translation.
@@ -53,6 +53,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Changelog
 
+- **1.15** – Export/import carries Polylang data (language, translation links, button label translations) when Polylang is active on both sites; nothing changes without Polylang.
 - **1.14** – Help page, dashboard tips, plugin description and this README brought up to date with the latest features; Greek translation for the new texts.
 - **1.13** – Aid-station ▼ markers on the booklet profile and on the race page map and profile; booklet profile stats line removed.
 - **1.12** – Results can be translated with Polylang.
