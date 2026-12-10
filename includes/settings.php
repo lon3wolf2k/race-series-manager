@@ -16,6 +16,8 @@ function rsm_get_settings_defaults() {
         'overview_gallery_label'      => 'Gallery',
         'overview_show_excerpt'       => 1,
         'overview_action_new_tab'     => 1,
+        'sidebar_upcoming_events'     => 1,
+        'sidebar_upcoming_label'      => 'Upcoming events',
         'race_ordering'               => 'post_id',
         'race_showcase_aspect_ratio'  => '4:3',
         'theme'                       => 'light',
@@ -165,6 +167,12 @@ function rsm_sanitize_settings( $input ) {
 
     $output['overview_action_new_tab'] = empty( $input['overview_action_new_tab'] ) ? 0 : 1;
 
+    $output['sidebar_upcoming_events'] = empty( $input['sidebar_upcoming_events'] ) ? 0 : 1;
+
+    $output['sidebar_upcoming_label'] = isset( $input['sidebar_upcoming_label'] )
+        ? sanitize_text_field( $input['sidebar_upcoming_label'] )
+        : $defaults['sidebar_upcoming_label'];
+
     $output['race_ordering'] = ( isset( $input['race_ordering'] ) && in_array( $input['race_ordering'], $allowed_ordering, true ) )
         ? $input['race_ordering']
         : $defaults['race_ordering'];
@@ -256,6 +264,10 @@ function rsm_register_polylang_strings() {
         'overview_gallery_label'      => array(
             'name'    => __( 'Gallery button label', 'race-series-manager' ),
             'default' => 'Gallery',
+        ),
+        'sidebar_upcoming_label'      => array(
+            'name'    => __( 'Upcoming events box heading', 'race-series-manager' ),
+            'default' => 'Upcoming events',
         ),
     );
 
@@ -426,7 +438,7 @@ function rsm_register_settings() {
         'rsm_display_settings',
         esc_html__( 'Display options', 'race-series-manager' ),
         function() {
-            echo '<p>' . esc_html__( 'Choose which color theme is applied to the plugin elements.', 'race-series-manager' ) . '</p>';
+            echo '<p>' . esc_html__( 'Choose the color theme of the plugin elements and what the event and race sidebars show.', 'race-series-manager' ) . '</p>';
         },
         'rsm-settings'
     );
@@ -446,6 +458,31 @@ function rsm_register_settings() {
                 'autumn' => esc_html__( 'Autumn', 'race-series-manager' ),
                 'summer' => esc_html__( 'Summer', 'race-series-manager' ),
             ),
+        )
+    );
+
+    add_settings_field(
+        'sidebar_upcoming_events',
+        esc_html__( 'Show upcoming events in sidebar', 'race-series-manager' ),
+        'rsm_render_checkbox_setting_field',
+        'rsm-settings',
+        'rsm_display_settings',
+        array(
+            'name'        => 'sidebar_upcoming_events',
+            'description' => esc_html__( 'Show a box with the next upcoming events (title and date) in the sidebar of event and race pages, below the summary. The event being viewed is left out and the box is hidden when there are no other upcoming events.', 'race-series-manager' ),
+        )
+    );
+
+    add_settings_field(
+        'sidebar_upcoming_label',
+        esc_html__( 'Upcoming events box heading', 'race-series-manager' ),
+        'rsm_render_text_setting_field',
+        'rsm-settings',
+        'rsm_display_settings',
+        array(
+            'name'        => 'sidebar_upcoming_label',
+            'placeholder' => esc_html__( 'Upcoming events', 'race-series-manager' ),
+            'default'     => 'Upcoming events',
         )
     );
 

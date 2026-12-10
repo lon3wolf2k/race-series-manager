@@ -418,7 +418,8 @@ while ( have_posts() ) :
         </main>
 
         <!-- SIDEBAR / SUMMARY -->
-        <aside class="rsm-race-sidebar">
+        <?php $rsm_upcoming_box = function_exists( 'rsm_get_sidebar_upcoming_events_markup' ) ? rsm_get_sidebar_upcoming_events_markup( (int) $event_id ) : ''; ?>
+        <aside class="rsm-race-sidebar<?php echo $rsm_upcoming_box ? ' rsm-race-sidebar--has-upcoming' : ''; ?>">
             <div class="rsm-race-summary">
 
                 <h2 class="rsm-summary-title">
@@ -581,6 +582,8 @@ while ( have_posts() ) :
                 </div>
 
             </div>
+
+            <?php echo $rsm_upcoming_box; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
         </aside>
 
     </div>
