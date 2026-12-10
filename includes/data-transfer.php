@@ -527,6 +527,11 @@ class RSM_Import_Media {
      * @return bool
      */
     private function is_safe_gpx( $path ) {
+        // Same checks as a GPX uploaded in the Media Library.
+        if ( function_exists( 'rsm_validate_gpx_file' ) ) {
+            return true === rsm_validate_gpx_file( $path );
+        }
+
         $content = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
         if ( ! is_string( $content ) || '' === $content ) {
             return false;

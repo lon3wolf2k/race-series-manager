@@ -97,6 +97,96 @@ function rsm_validate_gpx_file( $path ) {
         }
     }
 
+    // The text checks above can be dodged with character references
+    // (xmlns:h="http://www.w3.org/1999/&#120;html") or prefixed tags
+    // (<h:script>), so also read the file as XML and check what a browser
+    // would see.
+    if ( ! rsm_gpx_xml_is_safe( $contents ) ) {
+        return new WP_Error( 'rsm_gpx_unsafe', __( 'This GPX file contains code that is not allowed (scripts or embedded HTML), so it was not uploaded.', 'race-series-manager' ) );
+    }
+
+    return true;
+}
+
+/**
+ * Parse GPX content as XML and refuse anything a browser could run.
+ *
+ * The root must be <gpx>. No element may be in the XHTML, SVG, MathML or
+ * XSLT namespace, the document may have no processing instruction (such as
+ * xml-stylesheet) or DOCTYPE, and no attribute may hold a script URL or an
+ * XLink. Content that is not well-formed XML is refused too.
+ *
+ * @param string $contents File content.
+ * @return bool
+ */
+function rsm_gpx_xml_is_safe( $contents ) {
+    if ( ! is_string( $contents ) || '' === trim( $contents ) || ! class_exists( 'DOMDocument' ) ) {
+        return false;
+    }
+
+    $doc      = new DOMDocument();
+    $previous = libxml_use_internal_errors( true );
+    // LIBXML_NONET: no network access. Entities are not substituted.
+    $loaded = $doc->loadXML( $contents, LIBXML_NONET );
+    libxml_clear_errors();
+    libxml_use_internal_errors( $previous );
+
+    if ( ! $loaded || ! $doc->documentElement || $doc->doctype ) {
+        return false;
+    }
+
+    if ( 'gpx' !== strtolower( (string) $doc->documentElement->localName ) ) {
+        return false;
+    }
+
+    $blocked_ns = array(
+        'http://www.w3.org/1999/xhtml',
+        'http://www.w3.org/2000/svg',
+        'http://www.w3.org/1998/math/mathml',
+        'http://www.w3.org/1999/xsl/transform',
+        'http://www.w3.org/1999/xlink',
+        'http://www.w3.org/2001/xinclude',
+    );
+
+    $xpath = new DOMXPath( $doc );
+
+    // Processing instructions anywhere (xml-stylesheet and the like).
+    $pis = $xpath->query( '//processing-instruction()' );
+    if ( false === $pis || $pis->length > 0 ) {
+        return false;
+    }
+
+    $nodes = $xpath->query( '//* | //@*' );
+    if ( false === $nodes ) {
+        return false;
+    }
+
+    foreach ( $nodes as $node ) {
+        $ns = strtolower( trim( (string) $node->namespaceURI ) );
+        if ( '' !== $ns && in_array( $ns, $blocked_ns, true ) ) {
+            return false;
+        }
+
+        if ( XML_ATTRIBUTE_NODE === $node->nodeType ) {
+            $name  = strtolower( (string) $node->localName );
+            $value = strtolower( preg_replace( '/[\x00-\x20]+/', '', (string) $node->value ) );
+            if ( 0 === strpos( $name, 'on' ) || preg_match( '/^(javascript|vbscript|data):/', $value ) ) {
+                return false;
+            }
+        }
+    }
+
+    // Namespace declarations are not attributes in DOM: check them apart.
+    $declared = $xpath->query( '//namespace::*' );
+    if ( false === $declared ) {
+        return false;
+    }
+    foreach ( $declared as $ns_node ) {
+        if ( in_array( strtolower( trim( (string) $ns_node->nodeValue ) ), $blocked_ns, true ) ) {
+            return false;
+        }
+    }
+
     return true;
 }
 

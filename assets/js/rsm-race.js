@@ -1,5 +1,14 @@
 (function () {
+    // Headings come from textContent, which decodes &lt; and friends: escape
+    // them again before they are written into the print window as HTML.
+    function escapeHtml(text) {
+        return String(text).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
     function openPrintWindow(title, styles, bodyHtml) {
+        title = escapeHtml(title);
         var printWindow = window.open('', '', 'width=1100,height=780');
         if (!printWindow) {
             return;

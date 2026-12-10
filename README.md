@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.20
+- **Version:** 1.21
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -55,6 +55,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Changelog
 
+- **1.21** – Security: GPX files (uploads and imports) are now also read as XML and refused when they hide HTML/SVG code with character references or prefixed tags, carry processing instructions or script links. The Print buttons escape the page heading they copy into the print window. The race placeholder image shows a translated label and its colours again.
 - **1.20** – Gallery button: a new Gallery URL field on the event edit screen (under Live tracking). When filled, a Gallery button appears right below Results on the event and race pages, in the event overview, the event banner and the events page cards. Its label can be changed (and translated with Polylang) like the other buttons; included in export/import and the REST API (`_rsm_event_gallery_url`).
 - **1.19** – Events page: an event without its own image now borrows one from its Polylang translation, a race (or race translation) or the first race gallery image, before falling back to the placeholder. Balanced layout: one upcoming event is shown wide, two side by side, three or more as a wide card plus up to three columns.
 - **1.18** – The map Print button on the race page no longer prints empty frames: it waits for the map and elevation images to load, then prints them together on one A4 landscape page.
