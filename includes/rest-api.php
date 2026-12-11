@@ -117,6 +117,46 @@ function rsm_apply_rest_api_visibility_settings( $args, $post_type ) {
 add_filter( 'register_post_type_args', 'rsm_apply_rest_api_visibility_settings', 10, 2 );
 
 /**
+ * Let the REST API show the registered RS Manager fields under `meta`.
+ *
+ * WordPress (since 4.9.8) adds `meta` to a post type's REST data only when
+ * the post type supports 'custom-fields'. Events and Races did not, so the
+ * fields registered below never appeared in /wp/v2/cmt_event or
+ * /wp/v2/cmt_race. Support is added only for the types shared over REST.
+ * The classic "Custom Fields" box that comes with it is removed again in
+ * rsm_remove_custom_fields_box(), so the edit screens look as before.
+ *
+ * @param array  $args      Post type args.
+ * @param string $post_type Post type slug.
+ *
+ * @return array
+ */
+function rsm_add_rest_custom_fields_support( $args, $post_type ) {
+    if ( ! in_array( $post_type, array( 'cmt_event', 'cmt_race' ), true ) || empty( $args['show_in_rest'] ) ) {
+        return $args;
+    }
+
+    $supports = isset( $args['supports'] ) && is_array( $args['supports'] ) ? $args['supports'] : array();
+    if ( ! in_array( 'custom-fields', $supports, true ) ) {
+        $supports[]       = 'custom-fields';
+        $args['supports'] = $supports;
+    }
+
+    return $args;
+}
+add_filter( 'register_post_type_args', 'rsm_add_rest_custom_fields_support', 20, 2 );
+
+/**
+ * Remove the classic "Custom Fields" box from the Event and Race edit
+ * screens: every field already has its own box.
+ */
+function rsm_remove_custom_fields_box() {
+    remove_meta_box( 'postcustom', 'cmt_event', 'normal' );
+    remove_meta_box( 'postcustom', 'cmt_race', 'normal' );
+}
+add_action( 'add_meta_boxes', 'rsm_remove_custom_fields_box', 99 );
+
+/**
  * Register REST-visible meta fields for events and races when enabled.
  */
 function rsm_register_rest_api_fields() {
