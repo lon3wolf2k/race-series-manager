@@ -2635,3 +2635,11 @@ msgstr "Όνομα που εμφανίζεται με το τηλέφωνο"
 #: includes/settings.php
 msgid "Race organizer"
 msgstr "Διοργάνωση αγώνα"
+
+#: includes/settings.php
+msgid "SOS button"
+msgstr "Κουμπί SOS"
+
+#: includes/settings.php
+msgid "Show the SOS button in the app. Turn it off on days without a race so it is not pressed by mistake. Phones pick up the change at their next sync."
+msgstr "Εμφάνιση του κουμπιού SOS στην εφαρμογή. Απενεργοποιήστε το τις μέρες χωρίς αγώνα, ώστε να μην πατηθεί κατά λάθος. Τα κινητά παίρνουν την αλλαγή στον επόμενο συγχρονισμό."
