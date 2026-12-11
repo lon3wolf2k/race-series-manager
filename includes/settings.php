@@ -24,6 +24,7 @@ function rsm_get_settings_defaults() {
         'theme'                       => 'light',
         'rest_api_events'             => 1,
         'rest_api_races'              => 1,
+        'rest_api_gpx'                => 1,
         'rest_api_results'            => 0,
         'embed_extra_hosts'           => '',
     );
@@ -208,6 +209,9 @@ function rsm_sanitize_settings( $input ) {
 
     $output['rest_api_events']  = empty( $input['rest_api_events'] ) ? 0 : 1;
     $output['rest_api_races']   = empty( $input['rest_api_races'] ) ? 0 : 1;
+    // The settings form always sends this key (a hidden 0 before the
+    // checkbox), so a missing key means an older settings file: keep it on.
+    $output['rest_api_gpx']     = ( ! isset( $input['rest_api_gpx'] ) || ! empty( $input['rest_api_gpx'] ) ) ? 1 : 0;
     $output['rest_api_results'] = empty( $input['rest_api_results'] ) ? 0 : 1;
 
     $output['embed_extra_hosts'] = isset( $input['embed_extra_hosts'] )
@@ -547,7 +551,20 @@ function rsm_register_settings() {
         'rsm_rest_api_settings',
         array(
             'name'        => 'rest_api_races',
-            'description' => esc_html__( 'Enable REST API access for Races and their meta fields (including GPX links).', 'race-series-manager' ),
+            'description' => esc_html__( 'Enable REST API access for Races and their meta fields.', 'race-series-manager' ),
+        )
+    );
+
+    add_settings_field(
+        'rest_api_gpx',
+        esc_html__( 'Expose GPX routes in REST', 'race-series-manager' ),
+        'rsm_render_checkbox_setting_field',
+        'rsm-settings',
+        'rsm_rest_api_settings',
+        array(
+            'name'        => 'rest_api_gpx',
+            'send_off'    => true,
+            'description' => esc_html__( 'Include each race’s GPX file (gpx_file_url, _rsm_race_gpx_file_id) and the GPX / route download URL in the Races REST data, for the mobile app. Needs “Expose Races in REST”. The GPX file itself stays a public file in the Media Library, and the download button on the race page is not affected.', 'race-series-manager' ),
         )
     );
 
@@ -620,6 +637,9 @@ function rsm_render_checkbox_setting_field( $args ) {
     $checked     = ! empty( $settings[ $name ] );
     $description = isset( $args['description'] ) ? $args['description'] : '';
     ?>
+    <?php if ( ! empty( $args['send_off'] ) ) : ?>
+        <input type="hidden" name="rsm_settings[<?php echo esc_attr( $name ); ?>]" value="0" />
+    <?php endif; ?>
     <label for="rsm_settings_<?php echo esc_attr( $name ); ?>">
         <input type="checkbox"
                name="rsm_settings[<?php echo esc_attr( $name ); ?>]"

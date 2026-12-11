@@ -131,7 +131,7 @@ function rsm_register_rest_api_fields() {
     }
 
     if ( ! empty( $settings['rest_api_races'] ) ) {
-        rsm_register_race_rest_meta();
+        rsm_register_race_rest_meta( ! empty( $settings['rest_api_gpx'] ) );
     }
 }
 add_action( 'rest_api_init', 'rsm_register_rest_api_fields' );
@@ -178,8 +178,10 @@ function rsm_register_event_rest_meta() {
 
 /**
  * Register REST meta for races.
+ *
+ * @param bool $include_gpx Whether the GPX file and the GPX / route download URL are exposed.
  */
-function rsm_register_race_rest_meta() {
+function rsm_register_race_rest_meta( $include_gpx = true ) {
     $meta_fields = array(
         '_rsm_race_event_id'             => array( 'type' => 'integer' ),
         '_rsm_race_distance'             => array( 'type' => 'string' ),
@@ -216,6 +218,10 @@ function rsm_register_race_rest_meta() {
         '_rsm_race_show_elev_chart'      => array( 'type' => 'string' ),
     );
 
+    if ( ! $include_gpx ) {
+        unset( $meta_fields['_rsm_race_gpx_file_id'], $meta_fields['_rsm_race_route_url'] );
+    }
+
     foreach ( $meta_fields as $key => $schema ) {
         $schema_definition = isset( $schema['schema'] ) ? $schema['schema'] : array( 'type' => $schema['type'] );
 
@@ -232,6 +238,10 @@ function rsm_register_race_rest_meta() {
                 'sanitize_callback' => 'rsm_rest_sanitize_meta',
             )
         );
+    }
+
+    if ( ! $include_gpx ) {
+        return;
     }
 
     register_rest_field(

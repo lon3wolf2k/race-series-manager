@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.29
+- **Version:** 1.30
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -25,7 +25,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - Admin dashboard and settings organised in tabs and cards (Overview, Shortcodes, Tools, Help; Display, REST API & embeds, Backup & tools).
 - *Delete all plugin data* tool (Settings → Backup & tools → Danger zone) with YES confirmation, to start from scratch.
 - Export/import of all Events, Races, Results and settings to another site, as JSON (files fetched from their address) or as a ZIP that carries the images, PDFs and GPX files. Import can update existing items (matched by slug) instead of skipping them, and sends large files in parts, so the host's upload limit does not matter. With Polylang active on both sites, the export also carries each item's language, its translation links and the translations of the button labels.
-- REST API integration for external consumption of race data.
+- REST API integration for external consumption of race data. Races can be shared with or without their GPX routes (*Expose GPX routes in REST*, on by default).
 - Translation-ready with `.po`/`.mo` files in `/languages`.
 - Polylang support: Events, Races and Results can be translated (Results appear under Languages > Settings > Custom post types). The results page shows each result in the visitor's language, or the original when it has no translation.
 - Theme-friendly frontend styles with selectable light/dark/green/autumn/summer themes.
@@ -58,6 +58,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Changelog
 
+- **1.30** – New setting *Expose GPX routes in REST* (Settings → REST API & embeds, on by default, so nothing changes after updating). Unticked, the Races REST data leaves out `gpx_file_url`, `_rsm_race_gpx_file_id` and `_rsm_race_route_url`; the rest of the race data stays. The GPX file stays a public Media Library file and the race page download button still works.
 - **1.29** – Race booklet: the introduction taken from the race description is removed; start, finish and route now sit in one row under the key-number cards.
 - **1.28** – Race booklet redesigned in a magazine style that stays easy to print: white A4 pages with one accent colour that follows the plugin theme (darker shades for print on the dark, autumn and summer themes), a large title and key-number cards (distance, ascent, cut-off, stations), the first paragraph of the race description as an introduction next to start/finish, numbered sections, aid stations with km badges and highlighted cut-offs, the schedule split by day with the times in their own column (when written as headings with lists; otherwise shown as typed), and page numbers. Greek capitals are written without accents. Changing the theme refreshes cached booklets.
 - **1.27** – Event page information as tabs: the Info, Race announcement, Rules, Schedule, Access and Travel sections are shown one at a time, chosen with the buttons above them, instead of one long page. New setting *Show event information as tabs* (Settings → Display, on by default; uncheck it for the old layout). Tabs work with the keyboard and screen readers, `#event-…` links open the right tab, printing shows every section, and the Info tab is left out when the event has no main text.
