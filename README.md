@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.28
+- **Version:** 1.29
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -16,7 +16,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - Front-end results display with lightbox galleries.
 - Shortcodes for showcasing events, races, banners, and results on any page.
 - Widgets for race showcases and event banners with theme-aware styling.
-- PDF race booklet (via bundled Dompdf), cached between downloads: a printable, magazine-style A4 layout in the colour of the plugin theme, with the race details and key numbers, the first paragraph of the race description, the uploaded static map image, an elevation profile drawn from the GPX file with km markers every 5 km and aid stations marked, the aid-station table, the schedule split by day and the contact details.
+- PDF race booklet (via bundled Dompdf), cached between downloads: a printable, magazine-style A4 layout in the colour of the plugin theme, with the race details and key numbers, the uploaded static map image, an elevation profile drawn from the GPX file with km markers every 5 km and aid stations marked, the aid-station table, the schedule split by day and the contact details.
 - Race status (scheduled, postponed, cancelled, sold out) with badges on the site.
 - Interactive route map and elevation profile from the race GPX file (bundled Leaflet, OpenStreetMap tiles), each with its own checkbox, with aid stations shown as ▼ markers.
 - Aid stations and cut-offs edited row by row (Station, KM, D+, D-, Cut-off), shown as a printable table on the race page and in the booklet.
@@ -58,6 +58,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Changelog
 
+- **1.29** – Race booklet: the introduction taken from the race description is removed; start, finish and route now sit in one row under the key-number cards.
 - **1.28** – Race booklet redesigned in a magazine style that stays easy to print: white A4 pages with one accent colour that follows the plugin theme (darker shades for print on the dark, autumn and summer themes), a large title and key-number cards (distance, ascent, cut-off, stations), the first paragraph of the race description as an introduction next to start/finish, numbered sections, aid stations with km badges and highlighted cut-offs, the schedule split by day with the times in their own column (when written as headings with lists; otherwise shown as typed), and page numbers. Greek capitals are written without accents. Changing the theme refreshes cached booklets.
 - **1.27** – Event page information as tabs: the Info, Race announcement, Rules, Schedule, Access and Travel sections are shown one at a time, chosen with the buttons above them, instead of one long page. New setting *Show event information as tabs* (Settings → Display, on by default; uncheck it for the old layout). Tabs work with the keyboard and screen readers, `#event-…` links open the right tab, printing shows every section, and the Info tab is left out when the event has no main text.
 - **1.26** – The plugin description now says it is for running and cycling races in general, not only trail running. The *Open action links in new tab* setting now applies to every event action button: Registration, Participants, Live, Results and Gallery open in the same tab when it is unchecked and in a new tab when it is checked, on event pages, race pages, `[rsm_event_overview]`, the event banner and the `/events/` cards. Before, the event and race page sidebars always opened Results and Gallery in a new tab, and the `/events/` cards ignored the setting for them.
