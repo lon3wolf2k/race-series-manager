@@ -2643,3 +2643,15 @@ msgstr "Κουμπί SOS"
 #: includes/settings.php
 msgid "Show the SOS button in the app. Turn it off on days without a race so it is not pressed by mistake. Phones pick up the change at their next sync."
 msgstr "Εμφάνιση του κουμπιού SOS στην εφαρμογή. Απενεργοποιήστε το τις μέρες χωρίς αγώνα, ώστε να μην πατηθεί κατά λάθος. Τα κινητά παίρνουν την αλλαγή στον επόμενο συγχρονισμό."
+
+#: includes/settings.php
+msgid "112 on the SOS screen"
+msgstr "112 στην οθόνη SOS"
+
+#: includes/settings.php
+msgid "Offer to call or text 112 on the SOS screen, below the organizer. The runner's coordinates and the share button are always shown."
+msgstr "Προσφορά κλήσης ή SMS στο 112 στην οθόνη SOS, κάτω από τη διοργάνωση. Οι συντεταγμένες του δρομέα και το κουμπί κοινοποίησης εμφανίζονται πάντα."
+
+#: includes/settings.php
+msgid "The SOS button of the mobile app offers to call this number or send it the runner's location. Leave it empty to hide those options."
+msgstr "Το κουμπί SOS της εφαρμογής κινητού προσφέρει κλήση σε αυτόν τον αριθμό ή αποστολή της τοποθεσίας του δρομέα σε αυτόν. Αφήστε το κενό για να κρυφτούν αυτές οι επιλογές."

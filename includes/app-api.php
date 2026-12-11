@@ -655,6 +655,7 @@ function rsm_app_api_get_events( $request ) {
         'offline_map' => function_exists( 'rsm_offline_map_api_data' ) ? rsm_offline_map_api_data() : null,
         'emergency'   => rsm_app_api_emergency( $settings ),
         'sos_enabled' => ! isset( $settings['app_sos_enabled'] ) || ! empty( $settings['app_sos_enabled'] ),
+        'sos_112'     => ! isset( $settings['app_sos_112'] ) || ! empty( $settings['app_sos_112'] ),
     );
 
     $etag     = '"' . md5( wp_json_encode( $body ) ) . '"';
