@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.34
+- **Version:** 1.35
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -60,6 +60,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Changelog
 
+- **1.35** – Mobile app: new `rsm/v1/app/config` (SOS switches and organizer contact, never cached), so the app picks up an SOS change every time it opens. `rsm/v1/app/events` now sends `Cache-Control: no-cache` instead of `public, max-age=300`.
 - **1.34** – Mobile app: *112 on the SOS screen* on/off (default on). `rsm/v1/app/events` returns `sos_112`. Greek translation.
 - **1.33** – Mobile app: *SOS button* on/off switch in the *Mobile app* settings section. `rsm/v1/app/events` returns `sos_enabled` (true/false); the app hides the SOS button when it is false. Greek translation.
 - **1.32** – Mobile app: new *Mobile app* section under *REST API & embeds* for the organizer emergency phone (and a name shown with it). `rsm/v1/app/events` returns it as `emergency: {phone, name}` (null when empty) for the app's SOS button. Greek translation for the new texts.
