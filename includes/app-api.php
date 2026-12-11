@@ -17,7 +17,12 @@
  * SHA-256, zoom levels, bounds) or null; see offline-map.php.
  *
  * The response carries an ETag. A request with the same If-None-Match gets
- * 304 Not Modified with no body.
+ * 304 Not Modified with no body. Cache-Control is no-cache, so a cache in
+ * between must ask the site again before it reuses a copy.
+ *
+ * GET /wp-json/rsm/v1/app/config returns only the SOS switches and the
+ * organizer contact, with no-store headers, so the app can check them each
+ * time it opens without downloading the events.
  *
  * It follows the REST API settings: nothing is served while *Expose Events*
  * is off, races are left out while *Expose Races* is off, and the GPX
@@ -72,8 +77,53 @@ function rsm_app_api_register_routes() {
             ),
         )
     );
+
+    register_rest_route(
+        'rsm/v1',
+        '/app/config',
+        array(
+            'methods'             => WP_REST_Server::READABLE,
+            'callback'            => 'rsm_app_api_get_config',
+            'permission_callback' => '__return_true',
+        )
+    );
 }
 add_action( 'rest_api_init', 'rsm_app_api_register_routes' );
+
+/**
+ * The SOS switches and the organizer contact, shared by both endpoints.
+ *
+ * @param array $settings Plugin settings.
+ * @return array
+ */
+function rsm_app_api_sos_config( $settings ) {
+    return array(
+        'emergency'   => rsm_app_api_emergency( $settings ),
+        'sos_enabled' => ! isset( $settings['app_sos_enabled'] ) || ! empty( $settings['app_sos_enabled'] ),
+        'sos_112'     => ! isset( $settings['app_sos_112'] ) || ! empty( $settings['app_sos_112'] ),
+    );
+}
+
+/**
+ * Callback of GET rsm/v1/app/config. Never cached: the organizer may switch
+ * SOS on or off minutes before a race.
+ *
+ * @return WP_REST_Response
+ */
+function rsm_app_api_get_config() {
+    $body              = rsm_app_api_sos_config( rsm_get_settings() );
+    $body['generated'] = gmdate( 'Y-m-d\TH:i:s\Z' );
+
+    // LiteSpeed Cache and similar page caches: do not keep this response.
+    do_action( 'litespeed_control_set_nocache', 'rsm app config' );
+
+    $response = new WP_REST_Response( $body, 200 );
+    $response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0' );
+    $response->header( 'Pragma', 'no-cache' );
+    $response->header( 'Expires', '0' );
+
+    return $response;
+}
 
 /**
  * Language slugs of the site, or an empty array without Polylang.
@@ -653,10 +703,7 @@ function rsm_app_api_get_events( $request ) {
         'count'       => count( $events ),
         'events'      => $events,
         'offline_map' => function_exists( 'rsm_offline_map_api_data' ) ? rsm_offline_map_api_data() : null,
-        'emergency'   => rsm_app_api_emergency( $settings ),
-        'sos_enabled' => ! isset( $settings['app_sos_enabled'] ) || ! empty( $settings['app_sos_enabled'] ),
-        'sos_112'     => ! isset( $settings['app_sos_112'] ) || ! empty( $settings['app_sos_112'] ),
-    );
+    ) + rsm_app_api_sos_config( $settings );
 
     $etag     = '"' . md5( wp_json_encode( $body ) ) . '"';
     $if_none  = (string) $request->get_header( 'if_none_match' );
@@ -671,7 +718,9 @@ function rsm_app_api_get_events( $request ) {
     }
 
     $response->header( 'ETag', $etag );
-    $response->header( 'Cache-Control', 'public, max-age=300' );
+    // no-cache: caches may keep a copy but must revalidate it (cheap, thanks to
+    // the ETag), so an SOS switch change is never served stale.
+    $response->header( 'Cache-Control', 'no-cache' );
     if ( '' !== $lang ) {
         $response->header( 'Content-Language', $lang );
     }
