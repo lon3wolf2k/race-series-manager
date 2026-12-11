@@ -2480,3 +2480,19 @@ msgstr "Χάθηκε η σύνδεση με το site. Δοκιμάστε ξαν
 #: includes/admin-help.php
 msgid "A large export is sent to the new site in parts, so it imports even when the host accepts only small uploads. Keep the page open until the Settings page shows the result."
 msgstr "Μια μεγάλη εξαγωγή στέλνεται στο νέο site σε κομμάτια, οπότε εισάγεται ακόμη κι αν ο πάροχος δέχεται μόνο μικρά αρχεία. Αφήστε τη σελίδα ανοιχτή μέχρι να εμφανιστεί το αποτέλεσμα στη σελίδα Ρυθμίσεων."
+
+#: includes/settings.php
+msgid "Show event information as tabs"
+msgstr "Εμφάνιση πληροφοριών εκδήλωσης σε καρτέλες"
+
+#: includes/settings.php
+msgid "On event pages, show the information sections (info, race announcement, rules, schedule, access, travel) one at a time, chosen with the tab buttons. Unchecked: all sections are shown one below the other and the buttons scroll to them."
+msgstr "Στις σελίδες εκδηλώσεων, οι ενότητες πληροφοριών (πληροφορίες, ανακοίνωση αγώνα, κανονισμοί, πρόγραμμα, πρόσβαση, μετακίνηση) εμφανίζονται μία κάθε φορά, επιλέγοντας με τα κουμπιά καρτελών. Χωρίς τσεκ: όλες οι ενότητες εμφανίζονται η μία κάτω από την άλλη και τα κουμπιά μετακινούν τη σελίδα σε αυτές."
+
+#: templates/single-cmt_event.php
+msgid "Event information"
+msgstr "Πληροφορίες εκδήλωσης"
+
+#: includes/admin-help.php
+msgid "Tick “Show event information as tabs” (Settings → Display) to show the event page sections (info, race announcement, rules, schedule, access, travel) one at a time, chosen with the buttons above them. Unchecked, all sections are shown one below the other."
+msgstr "Τσεκάρετε «Εμφάνιση πληροφοριών εκδήλωσης σε καρτέλες» (Ρυθμίσεις → Εμφάνιση) για να εμφανίζονται οι ενότητες της σελίδας εκδήλωσης (πληροφορίες, ανακοίνωση αγώνα, κανονισμοί, πρόγραμμα, πρόσβαση, μετακίνηση) μία κάθε φορά, επιλέγοντας με τα κουμπιά από πάνω τους. Χωρίς τσεκ, όλες οι ενότητες εμφανίζονται η μία κάτω από την άλλη."

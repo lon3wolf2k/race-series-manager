@@ -32,6 +32,8 @@ while ( have_posts() ) :
     $schedule      = get_post_meta( $event_id, '_rsm_event_schedule', true );
     $access        = get_post_meta( $event_id, '_rsm_event_access', true );
     $travel        = get_post_meta( $event_id, '_rsm_event_travel', true );
+    $has_info      = '' !== trim( (string) get_post_field( 'post_content', $event_id ) );
+    $use_tabs      = ! empty( $settings['event_tabs'] );
 
     // Registration / live URLs (ΜΟΝΟ URLs)
     $reg_url       = get_post_meta( $event_id, '_rsm_event_registration_url', true );
@@ -87,10 +89,12 @@ while ( have_posts() ) :
             </header>
 
             <!-- TABS / ANCHOR NAV -->
-            <nav class="rsm-event-tabs">
-                <a href="#event-info" class="rsm-event-tab is-active">
-                    <?php esc_html_e( 'Info', 'race-series-manager' ); ?>
-                </a>
+            <nav class="rsm-event-tabs" aria-label="<?php esc_attr_e( 'Event information', 'race-series-manager' ); ?>"<?php echo $use_tabs ? ' data-rsm-tabs="1"' : ''; ?>>
+                <?php if ( $has_info ) : ?>
+                    <a href="#event-info" class="rsm-event-tab is-active">
+                        <?php esc_html_e( 'Info', 'race-series-manager' ); ?>
+                    </a>
+                <?php endif; ?>
 
                 <?php if ( ! empty( $announcement ) ) : ?>
                     <a href="#event-announcement" class="rsm-event-tab">
@@ -124,9 +128,11 @@ while ( have_posts() ) :
             </nav>
 
             <!-- MAIN EVENT CONTENT (WordPress editor) -->
-            <section id="event-info" class="rsm-race-section rsm-race-section--content rsm-event-section rsm-event-section--info">
-                <?php the_content(); ?>
-            </section>
+            <?php if ( $has_info ) : ?>
+                <section id="event-info" class="rsm-race-section rsm-race-section--content rsm-event-section rsm-event-section--info">
+                    <?php the_content(); ?>
+                </section>
+            <?php endif; ?>
 
             <!-- 1. RACE ANNOUNCEMENT -->
             <?php if ( ! empty( $announcement ) ) : ?>
@@ -292,25 +298,94 @@ while ( have_posts() ) :
 
 <script>
 (function() {
-    var tabs = document.querySelectorAll('.rsm-event-tab');
+    var nav = document.querySelector('.rsm-event-tabs');
+    if (!nav) return;
 
-    if (!tabs.length) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll('.rsm-event-tab'));
+    var items = [];
+    links.forEach(function(link) {
+        var id = (link.getAttribute('href') || '').replace(/^#/, '');
+        var panel = id ? document.getElementById(id) : null;
+        if (panel) items.push({ tab: link, panel: panel, id: id });
+    });
+    if (!items.length) return;
 
-    tabs.forEach(function(tab) {
-        tab.addEventListener('click', function(e) {
-            var targetId = this.getAttribute('href');
-            if (!targetId || !targetId.startsWith('#')) return;
-
-            var section = document.querySelector(targetId);
-            if (!section) return;
-
-            e.preventDefault();
-
-            tabs.forEach(function(t) { t.classList.remove('is-active'); });
-            this.classList.add('is-active');
-
-            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Scroll mode (setting off, or only one section): buttons jump to the section.
+    if (!nav.hasAttribute('data-rsm-tabs') || items.length < 2) {
+        items.forEach(function(item) {
+            item.tab.addEventListener('click', function(e) {
+                e.preventDefault();
+                items.forEach(function(i) { i.tab.classList.remove('is-active'); });
+                item.tab.classList.add('is-active');
+                item.panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
         });
+        return;
+    }
+
+    // Tabs mode: one section visible at a time. Without JavaScript every
+    // section stays visible and the buttons are plain anchor links.
+    nav.setAttribute('role', 'tablist');
+    nav.classList.add('is-tabs');
+
+    function select(index, focus) {
+        items.forEach(function(item, i) {
+            var on = i === index;
+            item.tab.classList.toggle('is-active', on);
+            item.tab.setAttribute('aria-selected', on ? 'true' : 'false');
+            item.tab.setAttribute('tabindex', on ? '0' : '-1');
+            item.panel.hidden = !on;
+        });
+        if (focus) items[index].tab.focus();
+    }
+
+    function indexOfHash() {
+        var hash = window.location.hash.replace(/^#/, '');
+        for (var i = 0; i < items.length; i++) {
+            if (items[i].id === hash) return i;
+        }
+        return -1;
+    }
+
+    items.forEach(function(item, i) {
+        item.tab.setAttribute('role', 'tab');
+        item.tab.setAttribute('aria-controls', item.id);
+        if (!item.tab.id) item.tab.id = item.id + '-tab';
+        item.panel.setAttribute('role', 'tabpanel');
+        item.panel.setAttribute('aria-labelledby', item.tab.id);
+        item.panel.classList.add('rsm-event-panel');
+
+        item.tab.addEventListener('click', function(e) {
+            e.preventDefault();
+            select(i, false);
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', '#' + item.id);
+            }
+        });
+
+        item.tab.addEventListener('keydown', function(e) {
+            var next = -1;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % items.length;
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + items.length) % items.length;
+            if (e.key === 'Home') next = 0;
+            if (e.key === 'End') next = items.length - 1;
+            if (e.key === ' ') next = i;
+            if (next < 0) return;
+            e.preventDefault();
+            select(next, true);
+        });
+    });
+
+    var start = indexOfHash();
+    select(start < 0 ? 0 : start, false);
+    if (start >= 0) nav.scrollIntoView({ block: 'start' });
+
+    window.addEventListener('hashchange', function() {
+        var i = indexOfHash();
+        if (i >= 0) {
+            select(i, false);
+            nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     });
 })();
 </script>
