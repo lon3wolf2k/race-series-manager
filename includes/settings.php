@@ -17,6 +17,7 @@ function rsm_get_settings_defaults() {
         'overview_show_excerpt'       => 1,
         'overview_action_new_tab'     => 1,
         'sidebar_upcoming_events'     => 1,
+        'event_tabs'                  => 1,
         'sidebar_upcoming_label'      => 'Upcoming events',
         'race_ordering'               => 'post_id',
         'race_showcase_aspect_ratio'  => '4:3',
@@ -185,6 +186,8 @@ function rsm_sanitize_settings( $input ) {
     $output['overview_action_new_tab'] = empty( $input['overview_action_new_tab'] ) ? 0 : 1;
 
     $output['sidebar_upcoming_events'] = empty( $input['sidebar_upcoming_events'] ) ? 0 : 1;
+
+    $output['event_tabs'] = empty( $input['event_tabs'] ) ? 0 : 1;
 
     $output['sidebar_upcoming_label'] = isset( $input['sidebar_upcoming_label'] )
         ? sanitize_text_field( $input['sidebar_upcoming_label'] )
@@ -475,6 +478,18 @@ function rsm_register_settings() {
                 'autumn' => esc_html__( 'Autumn', 'race-series-manager' ),
                 'summer' => esc_html__( 'Summer', 'race-series-manager' ),
             ),
+        )
+    );
+
+    add_settings_field(
+        'event_tabs',
+        esc_html__( 'Show event information as tabs', 'race-series-manager' ),
+        'rsm_render_checkbox_setting_field',
+        'rsm-settings',
+        'rsm_display_settings',
+        array(
+            'name'        => 'event_tabs',
+            'description' => esc_html__( 'On event pages, show the information sections (info, race announcement, rules, schedule, access, travel) one at a time, chosen with the tab buttons. Unchecked: all sections are shown one below the other and the buttons scroll to them.', 'race-series-manager' ),
         )
     );
 

@@ -128,6 +128,7 @@
     border: 1px solid var(--rsm-border);
     background: var(--rsm-surface-alt);
     color: var(--rsm-text-primary);
+    text-decoration: none;
     cursor: pointer;
     transition: 0.25s ease;
 }
@@ -137,6 +138,30 @@
     background: var(--rsm-accent);
     color: var(--rsm-accent-contrast);
     border-color: transparent;
+}
+
+.rsm-event-tab:focus-visible {
+    outline: 2px solid var(--rsm-accent);
+    outline-offset: 2px;
+}
+
+/* Tabs mode (Settings > Display > Show event information as tabs) */
+.rsm-event-tabs.is-tabs {
+    display: flex;
+}
+
+.rsm-event-panel[hidden] {
+    display: none !important;
+}
+
+@media print {
+    .rsm-event-tabs.is-tabs {
+        display: none;
+    }
+
+    .rsm-event-panel[hidden] {
+        display: block !important;
+    }
 }
 
 .rsm-event-tab-content {
