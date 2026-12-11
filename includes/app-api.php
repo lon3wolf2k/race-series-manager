@@ -13,6 +13,9 @@
  *   language. Ignored when Polylang is not active.
  * - when: upcoming (default), past or all.
  *
+ * `offline_map` holds the uploaded PMTiles file (address, version, size,
+ * SHA-256, zoom levels, bounds) or null; see offline-map.php.
+ *
  * The response carries an ETag. A request with the same If-None-Match gets
  * 304 Not Modified with no body.
  *
@@ -630,6 +633,7 @@ function rsm_app_api_get_events( $request ) {
         'modified'    => $modified,
         'count'       => count( $events ),
         'events'      => $events,
+        'offline_map' => function_exists( 'rsm_offline_map_api_data' ) ? rsm_offline_map_api_data() : null,
     );
 
     $etag     = '"' . md5( wp_json_encode( $body ) ) . '"';

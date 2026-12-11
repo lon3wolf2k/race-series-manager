@@ -849,6 +849,11 @@ function rsm_get_settings_tabs() {
             'icon'     => 'rest-api',
             'sections' => array( 'rsm_rest_api_settings', 'rsm_embed_settings' ),
         ),
+        'offline_map'  => array(
+            'label'    => __( 'Offline map', 'race-series-manager' ),
+            'icon'     => 'location-alt',
+            'sections' => array(),
+        ),
         'tools'        => array(
             'label'    => __( 'Backup & tools', 'race-series-manager' ),
             'icon'     => 'admin-tools',
@@ -1008,6 +1013,12 @@ function rsm_render_settings_page() {
                 <?php rsm_render_reset_data_panel(); ?>
             </div>
         </section>
+
+        <?php if ( function_exists( 'rsm_render_offline_map_panel' ) ) : ?>
+            <section id="rsm-tab-offline_map" class="rsm-tab-panel" role="tabpanel" aria-labelledby="rsm-tab-btn-offline_map">
+                <?php rsm_render_offline_map_panel(); ?>
+            </section>
+        <?php endif; ?>
     </div>
     <?php
 }

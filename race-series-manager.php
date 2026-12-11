@@ -62,6 +62,7 @@ require_once RSM_PLUGIN_DIR . 'includes/import-chunked.php';
 require_once RSM_PLUGIN_DIR . 'includes/reset-data.php';
 require_once RSM_PLUGIN_DIR . 'includes/rest-api.php';
 require_once RSM_PLUGIN_DIR . 'includes/app-api.php';
+require_once RSM_PLUGIN_DIR . 'includes/offline-map.php';
 require_once RSM_PLUGIN_DIR . 'includes/clone.php';
 require_once RSM_PLUGIN_DIR . 'includes/meta-event.php';
 require_once RSM_PLUGIN_DIR . 'includes/meta-race.php';

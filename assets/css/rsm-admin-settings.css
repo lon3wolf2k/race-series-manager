@@ -490,8 +490,25 @@
     font-size: 13px;
 }
 
-.rsm-tabs-ready[data-rsm-active="tools"] .rsm-settings-form {
+.rsm-tabs-ready[data-rsm-active="tools"] .rsm-settings-form,
+.rsm-tabs-ready[data-rsm-active="offline_map"] .rsm-settings-form {
     display: none;
+}
+
+.rsm-offline-map__facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 16px;
+    margin: 12px 0;
+}
+
+.rsm-offline-map__facts dt {
+    font-weight: 600;
+}
+
+.rsm-offline-map__facts dd {
+    margin: 0;
+    word-break: break-all;
 }
 
 /* ---------- Small screens ---------- */
