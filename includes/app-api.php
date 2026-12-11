@@ -516,6 +516,25 @@ function rsm_app_api_event_data( $event, $lang, $settings ) {
 }
 
 /**
+ * Organizer emergency contact for the app's SOS screen, or null when none is set.
+ *
+ * @param array $settings Plugin settings.
+ * @return array|null
+ */
+function rsm_app_api_emergency( $settings ) {
+    $phone = isset( $settings['app_emergency_phone'] ) ? trim( (string) $settings['app_emergency_phone'] ) : '';
+
+    if ( '' === $phone ) {
+        return null;
+    }
+
+    return array(
+        'phone' => $phone,
+        'name'  => isset( $settings['app_emergency_name'] ) ? trim( (string) $settings['app_emergency_name'] ) : '',
+    );
+}
+
+/**
  * Callback of GET rsm/v1/app/events.
  *
  * @param WP_REST_Request $request Request.
@@ -634,6 +653,7 @@ function rsm_app_api_get_events( $request ) {
         'count'       => count( $events ),
         'events'      => $events,
         'offline_map' => function_exists( 'rsm_offline_map_api_data' ) ? rsm_offline_map_api_data() : null,
+        'emergency'   => rsm_app_api_emergency( $settings ),
     );
 
     $etag     = '"' . md5( wp_json_encode( $body ) ) . '"';

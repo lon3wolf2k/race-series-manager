@@ -2615,3 +2615,23 @@ msgstr "Το ανέβασμα σταμάτησε:"
 
 msgid "Offline map"
 msgstr "Χάρτης εκτός σύνδεσης"
+
+#: includes/settings.php
+msgid "Mobile app"
+msgstr "Εφαρμογή κινητού"
+
+#: includes/settings.php
+msgid "The SOS button of the mobile app offers to call this number or send it the runner's location. Leave it empty to hide those options; calls to 112 are always offered."
+msgstr "Το κουμπί SOS της εφαρμογής κινητού προσφέρει κλήση σε αυτόν τον αριθμό ή αποστολή της τοποθεσίας του δρομέα σε αυτόν. Αφήστε το κενό για να κρυφτούν αυτές οι επιλογές· η κλήση στο 112 προσφέρεται πάντα."
+
+#: includes/settings.php
+msgid "Organizer emergency phone"
+msgstr "Τηλέφωνο έκτακτης ανάγκης διοργάνωσης"
+
+#: includes/settings.php
+msgid "Name shown with the phone"
+msgstr "Όνομα που εμφανίζεται με το τηλέφωνο"
+
+#: includes/settings.php
+msgid "Race organizer"
+msgstr "Διοργάνωση αγώνα"
