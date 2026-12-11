@@ -1857,8 +1857,8 @@ msgid "The route map could not be loaded."
 msgstr "Δεν ήταν δυνατή η φόρτωση του χάρτη διαδρομής."
 
 #: includes/admin-help.php:96
-msgid "The “Race booklet” button on the race page creates a PDF with the race details, the aid-station table, the uploaded static map image and an elevation profile drawn from the GPX file (km markers every 5 km, aid stations marked). If the GPX file has no elevation, the uploaded elevation image is used."
-msgstr "Το κουμπί «Φυλλάδιο αγώνα» στη σελίδα του αγώνα δημιουργεί PDF με τα στοιχεία του αγώνα, τον πίνακα σταθμών, τη στατική εικόνα χάρτη που ανεβάσατε και υψομετρικό προφίλ από το αρχείο GPX (ενδείξεις κάθε 5 χλμ., σημειωμένοι σταθμοί). Αν το GPX δεν έχει υψόμετρο, χρησιμοποιείται η εικόνα υψομετρικού που ανεβάσατε."
+msgid "The “Race booklet” button on the race page creates a printable, magazine-style A4 PDF in the colour of the plugin theme: race details and key numbers, the first paragraph of the race description, the uploaded static map image, an elevation profile drawn from the GPX file (km markers every 5 km, aid stations marked), the aid-station table, the event schedule split by day and the contact details. If the GPX file has no elevation, the uploaded elevation image is used."
+msgstr "Το κουμπί «Φυλλάδιο αγώνα» στη σελίδα του αγώνα δημιουργεί εκτυπώσιμο PDF A4 σε στυλ περιοδικού, στο χρώμα του θέματος του plugin: στοιχεία και βασικά νούμερα του αγώνα, την πρώτη παράγραφο της περιγραφής, τη στατική εικόνα χάρτη που ανεβάσατε, υψομετρικό προφίλ από το αρχείο GPX (ενδείξεις κάθε 5 χλμ., σημειωμένοι σταθμοί), τον πίνακα σταθμών, το πρόγραμμα της εκδήλωσης ανά ημέρα και τα στοιχεία επικοινωνίας. Αν το GPX δεν έχει υψόμετρο, χρησιμοποιείται η εικόνα υψομετρικού που ανεβάσατε."
 
 #: includes/meta-event.php:169
 msgid "These contact details appear at the bottom of the race booklet PDF."
@@ -2496,3 +2496,7 @@ msgstr "Πληροφορίες εκδήλωσης"
 #: includes/admin-help.php
 msgid "Tick “Show event information as tabs” (Settings → Display) to show the event page sections (info, race announcement, rules, schedule, access, travel) one at a time, chosen with the buttons above them. Unchecked, all sections are shown one below the other."
 msgstr "Τσεκάρετε «Εμφάνιση πληροφοριών εκδήλωσης σε καρτέλες» (Ρυθμίσεις → Εμφάνιση) για να εμφανίζονται οι ενότητες της σελίδας εκδήλωσης (πληροφορίες, ανακοίνωση αγώνα, κανονισμοί, πρόγραμμα, πρόσβαση, μετακίνηση) μία κάθε φορά, επιλέγοντας με τα κουμπιά από πάνω τους. Χωρίς τσεκ, όλες οι ενότητες εμφανίζονται η μία κάτω από την άλλη."
+
+#: includes/pdf-booklet.php
+msgid "Stations"
+msgstr "Σταθμοί"

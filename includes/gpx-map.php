@@ -278,11 +278,12 @@ function rsm_gpx_format_km( $m ) {
  * @param int     $race_id  Race post ID.
  * @param array[] $aid_rows Aid stations (station, km, ...); those with a KM
  *                          inside the route get a marker on the profile.
+ * @param array   $colors   Optional colours: line, area, marker.
  *
  * @return array { svg: string, stats: string, stations: int } or an empty array when the
  *               GPX file is missing or has fewer than two elevation points.
  */
-function rsm_race_gpx_profile_static( $race_id, $aid_rows = array() ) {
+function rsm_race_gpx_profile_static( $race_id, $aid_rows = array(), $colors = array() ) {
     $points   = rsm_race_gpx_points( $race_id );
     $with_ele = array_values(
         array_filter(
@@ -340,7 +341,15 @@ function rsm_race_gpx_profile_static( $race_id, $aid_rows = array() ) {
     $base = $h - $pad_b;
     $area = $line . sprintf( ' L%.1f %.1f L%.1f %.1f Z', $x( $total ), $base, $pad_l, $base );
 
-    $accent = '#1f3c8a';
+    $colors = wp_parse_args(
+        $colors,
+        array(
+            'line'   => '#1f3c8a',
+            'area'   => '#dde2ee',
+            'marker' => '#1f2937',
+        )
+    );
+    $accent = $colors['line'];
     $muted  = '#7d7d7d';
     $label  = function ( $tx, $ty, $anchor, $text ) use ( $muted ) {
         return sprintf(
@@ -356,7 +365,7 @@ function rsm_race_gpx_profile_static( $race_id, $aid_rows = array() ) {
     $svg  = sprintf( '<svg xmlns="http://www.w3.org/2000/svg" width="%1$d" height="%2$d" viewBox="0 0 %1$d %2$d">', $w, $h );
     $svg .= sprintf( '<line x1="%1$d" y1="%2$.1f" x2="%3$d" y2="%2$.1f" stroke="#e5e7f0" stroke-width="1"/>', $pad_l, $y( $max ), $w - $pad_r );
     $svg .= sprintf( '<line x1="%1$d" y1="%2$.1f" x2="%3$d" y2="%2$.1f" stroke="#e5e7f0" stroke-width="1"/>', $pad_l, $base, $w - $pad_r );
-    $svg .= sprintf( '<path d="%s" fill="#dde2ee" stroke="none"/>', $area );
+    $svg .= sprintf( '<path d="%s" fill="%s" stroke="none"/>', $area, $colors['area'] );
     $svg .= sprintf( '<path d="%s" fill="none" stroke="%s" stroke-width="2"/>', $line, $accent );
     $svg .= $label( $pad_l - 6, $y( $max ) + 5, 'end', round( $max ) . ' m' );
     $svg .= $label( $pad_l - 6, $y( $min ) + 5, 'end', round( $min ) . ' m' );
@@ -393,7 +402,7 @@ function rsm_race_gpx_profile_static( $race_id, $aid_rows = array() ) {
         }
         $sx   = $x( $d );
         $sy   = $y( $found['ele'] );
-        $svg .= rsm_gpx_station_marker_svg( $sx, $sy );
+        $svg .= rsm_gpx_station_marker_svg( $sx, $sy, $colors['marker'] );
         ++$stations;
     }
     $svg .= '</svg>';
@@ -432,18 +441,20 @@ function rsm_gpx_parse_km( $value ) {
 /**
  * SVG of the aid-station marker: a triangle whose tip sits on ($x, $y).
  *
- * @param float $x Tip x.
- * @param float $y Tip y.
+ * @param float  $x    Tip x.
+ * @param float  $y    Tip y.
+ * @param string $fill Marker colour.
  *
  * @return string
  */
-function rsm_gpx_station_marker_svg( $x, $y ) {
+function rsm_gpx_station_marker_svg( $x, $y, $fill = '#1f2937' ) {
     return sprintf(
-        '<path d="M%1$.1f %2$.1f L%3$.1f %4$.1f L%5$.1f %4$.1f Z" fill="#1f2937"/>',
+        '<path d="M%1$.1f %2$.1f L%3$.1f %4$.1f L%5$.1f %4$.1f Z" fill="%6$s"/>',
         $x,
         $y,
         $x - 7,
         $y - 14,
-        $x + 7
+        $x + 7,
+        esc_attr( $fill )
     );
 }

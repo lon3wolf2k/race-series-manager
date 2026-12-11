@@ -100,7 +100,7 @@ function rsm_render_help_page() {
     $content .= '</ul>';
 
     $content .= '<h2>' . esc_html__( 'PDF Booklet', 'race-series-manager' ) . '</h2>';
-    $content .= '<p>' . esc_html__( 'The “Race booklet” button on the race page creates a PDF with the race details, the aid-station table, the uploaded static map image and an elevation profile drawn from the GPX file (km markers every 5 km, aid stations marked). If the GPX file has no elevation, the uploaded elevation image is used.', 'race-series-manager' ) . '</p>';
+    $content .= '<p>' . esc_html__( 'The “Race booklet” button on the race page creates a printable, magazine-style A4 PDF in the colour of the plugin theme: race details and key numbers, the first paragraph of the race description, the uploaded static map image, an elevation profile drawn from the GPX file (km markers every 5 km, aid stations marked), the aid-station table, the event schedule split by day and the contact details. If the GPX file has no elevation, the uploaded elevation image is used.', 'race-series-manager' ) . '</p>';
     $content .= '<p>' . esc_html__( 'The PDF generator relies on the bundled Dompdf library. If generation fails, check the status panel in settings and reinstall the /lib/dompdf directory if needed.', 'race-series-manager' ) . '</p>';
 
     $content .= '<h2>' . esc_html__( 'Troubleshooting', 'race-series-manager' ) . '</h2>';
