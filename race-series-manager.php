@@ -2,7 +2,7 @@
 /*
 Plugin Name: Race Series Manager
 Description: Manage running and cycling events and races (road, trail, mountain, MTB and more): race pages with GPX map and elevation profile, aid stations and cut-offs, CSV results tables, PDF race booklets, countdowns and Polylang support.
-Version: 1.30
+Version: 1.31
 Author: lon3wolf (lon3wolf2k@gmail.com)
 Text Domain: race-series-manager
 Domain Path: /languages
@@ -22,7 +22,7 @@ if ( ! defined( 'RSM_PLUGIN_URL' ) ) {
     define( 'RSM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 }
 if ( ! defined( 'RSM_PLUGIN_VERSION' ) ) {
-    define( 'RSM_PLUGIN_VERSION', '1.30' );
+    define( 'RSM_PLUGIN_VERSION', '1.31' );
 }
 
 // -----------------------------------------------------------------------------
@@ -61,6 +61,8 @@ require_once RSM_PLUGIN_DIR . 'includes/data-transfer.php';
 require_once RSM_PLUGIN_DIR . 'includes/import-chunked.php';
 require_once RSM_PLUGIN_DIR . 'includes/reset-data.php';
 require_once RSM_PLUGIN_DIR . 'includes/rest-api.php';
+require_once RSM_PLUGIN_DIR . 'includes/app-api.php';
+require_once RSM_PLUGIN_DIR . 'includes/offline-map.php';
 require_once RSM_PLUGIN_DIR . 'includes/clone.php';
 require_once RSM_PLUGIN_DIR . 'includes/meta-event.php';
 require_once RSM_PLUGIN_DIR . 'includes/meta-race.php';

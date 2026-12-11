@@ -2512,3 +2512,106 @@ msgstr "Περιλαμβάνει το αρχείο GPX κάθε αγώνα (gpx_
 #: includes/admin-help.php
 msgid "Under Settings → REST API & embeds, choose what the WordPress REST API shares: Events, Races and Results, and with “Expose GPX routes in REST” whether each race’s GPX file and route download URL are included in the Races data (on by default, for the mobile app). Turning it off only removes them from the API; the GPX file stays public in the Media Library and the race page download button keeps working."
 msgstr "Στις Ρυθμίσεις → REST API & ενσωματώσεις επιλέγετε τι μοιράζεται το REST API του WordPress: Εκδηλώσεις, Αγώνες και Αποτελέσματα, και με το «Διαδρομές GPX στο REST» αν το αρχείο GPX και ο σύνδεσμος λήψης διαδρομής κάθε αγώνα περιλαμβάνονται στα δεδομένα των Αγώνων (ενεργό από προεπιλογή, για την εφαρμογή κινητού). Αν το απενεργοποιήσετε, αφαιρούνται μόνο από το API· το αρχείο GPX μένει δημόσιο στη Βιβλιοθήκη πολυμέσων και το κουμπί λήψης στη σελίδα του αγώνα συνεχίζει να λειτουργεί."
+
+msgid "Language slug (Polylang). Default: the site default language."
+msgstr "Κωδικός γλώσσας (Polylang). Προεπιλογή: η προεπιλεγμένη γλώσσα του ιστότοπου."
+
+msgid "Which events: upcoming, past or all."
+msgstr "Ποιες διοργανώσεις: upcoming (επερχόμενες), past (παλαιότερες) ή all (όλες)."
+
+#, php-format
+msgid "Unknown language. Use one of: %s"
+msgstr "Άγνωστη γλώσσα. Χρησιμοποιήστε μία από: %s"
+
+msgid "The file cannot be read."
+msgstr "Το αρχείο δεν μπορεί να διαβαστεί."
+
+msgid "This is not a PMTiles file."
+msgstr "Αυτό δεν είναι αρχείο PMTiles."
+
+msgid "Only PMTiles version 3 files are supported."
+msgstr "Υποστηρίζονται μόνο αρχεία PMTiles έκδοσης 3."
+
+msgid "You do not have permission to change the offline map."
+msgstr "Δεν έχετε δικαίωμα να αλλάξετε τον χάρτη εκτός σύνδεσης."
+
+msgid "This upload is no longer available. Please choose the file and upload it again."
+msgstr "Αυτή η μεταφόρτωση δεν είναι πλέον διαθέσιμη. Επιλέξτε το αρχείο και ανεβάστε το ξανά."
+
+msgid "No file was chosen. Please choose the .pmtiles file."
+msgstr "Δεν επιλέχθηκε αρχείο. Επιλέξτε το αρχείο .pmtiles."
+
+msgid "Please choose a .pmtiles file."
+msgstr "Επιλέξτε ένα αρχείο .pmtiles."
+
+#, php-format
+msgid "The file is larger than %s."
+msgstr "Το αρχείο είναι μεγαλύτερο από %s."
+
+msgid "No offline map has been uploaded."
+msgstr "Δεν έχει ανέβει χάρτης εκτός σύνδεσης."
+
+msgid "Mobile app"
+msgstr "Εφαρμογή κινητού"
+
+msgid "Offline map (PMTiles)"
+msgstr "Χάρτης εκτός σύνδεσης (PMTiles)"
+
+msgid "Upload one .pmtiles file of the area. The mobile app downloads it once and shows the map without a connection. The file is sent in parts, so the host upload limit does not matter. A new upload replaces the old file and raises the version, so the app knows to download it again."
+msgstr "Ανεβάστε ένα αρχείο .pmtiles της περιοχής. Η εφαρμογή κινητού το κατεβάζει μία φορά και δείχνει τον χάρτη χωρίς σύνδεση. Το αρχείο στέλνεται σε κομμάτια, οπότε το όριο μεταφόρτωσης του host δεν έχει σημασία. Ένα νέο ανέβασμα αντικαθιστά το παλιό αρχείο και ανεβάζει την έκδοση, ώστε η εφαρμογή να ξέρει ότι πρέπει να το κατεβάσει ξανά."
+
+msgid "The offline map was uploaded."
+msgstr "Ο χάρτης εκτός σύνδεσης ανέβηκε."
+
+msgid "The offline map was removed."
+msgstr "Ο χάρτης εκτός σύνδεσης αφαιρέθηκε."
+
+msgid "File"
+msgstr "Αρχείο"
+
+msgid "Version"
+msgstr "Έκδοση"
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Zoom levels"
+msgstr "Επίπεδα ζουμ"
+
+msgid "Area"
+msgstr "Περιοχή"
+
+msgid "Uploaded"
+msgstr "Ανέβηκε"
+
+msgid "App API"
+msgstr "API εφαρμογής"
+
+msgid "Replace with a new .pmtiles file"
+msgstr "Αντικατάσταση με νέο αρχείο .pmtiles"
+
+msgid "Choose the .pmtiles file"
+msgstr "Επιλέξτε το αρχείο .pmtiles"
+
+#, php-format
+msgid "Up to %s. Needs JavaScript."
+msgstr "Έως %s. Χρειάζεται JavaScript."
+
+msgid "Upload map"
+msgstr "Ανέβασμα χάρτη"
+
+msgid "Remove map"
+msgstr "Αφαίρεση χάρτη"
+
+#, php-format
+msgid "Uploading the map: %s"
+msgstr "Ανέβασμα χάρτη: %s"
+
+msgid "Checking the file…"
+msgstr "Έλεγχος του αρχείου…"
+
+msgid "The upload stopped:"
+msgstr "Το ανέβασμα σταμάτησε:"
+
+msgid "Offline map"
+msgstr "Χάρτης εκτός σύνδεσης"
