@@ -27,6 +27,7 @@ function rsm_get_settings_defaults() {
         'rest_api_gpx'                => 1,
         'rest_api_results'            => 0,
         'embed_extra_hosts'           => '',
+        'app_sos_enabled'             => 1,
         'app_emergency_phone'         => '',
         'app_emergency_name'          => '',
     );
@@ -219,6 +220,10 @@ function rsm_sanitize_settings( $input ) {
     $output['embed_extra_hosts'] = isset( $input['embed_extra_hosts'] )
         ? implode( "\n", rsm_parse_embed_host_list( $input['embed_extra_hosts'] ) )
         : $defaults['embed_extra_hosts'];
+
+    // The form always sends this key (hidden 0 before the checkbox); a
+    // missing key means an older settings file: keep the button on.
+    $output['app_sos_enabled'] = ( ! isset( $input['app_sos_enabled'] ) || ! empty( $input['app_sos_enabled'] ) ) ? 1 : 0;
 
     $output['app_emergency_phone'] = isset( $input['app_emergency_phone'] )
         ? rsm_sanitize_phone( $input['app_emergency_phone'] )
@@ -613,6 +618,19 @@ function rsm_register_settings() {
             echo '<p>' . esc_html__( 'The SOS button of the mobile app offers to call this number or send it the runner\'s location. Leave it empty to hide those options; calls to 112 are always offered.', 'race-series-manager' ) . '</p>';
         },
         'rsm-settings'
+    );
+
+    add_settings_field(
+        'app_sos_enabled',
+        esc_html__( 'SOS button', 'race-series-manager' ),
+        'rsm_render_checkbox_setting_field',
+        'rsm-settings',
+        'rsm_app_settings',
+        array(
+            'name'        => 'app_sos_enabled',
+            'send_off'    => true,
+            'description' => esc_html__( 'Show the SOS button in the app. Turn it off on days without a race so it is not pressed by mistake. Phones pick up the change at their next sync.', 'race-series-manager' ),
+        )
     );
 
     add_settings_field(
