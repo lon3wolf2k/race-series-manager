@@ -562,8 +562,8 @@ msgid "Enable REST API access for Events and their meta fields."
 msgstr "Ενεργοποιεί την πρόσβαση REST API στις Εκδηλώσεις και τα πεδία τους."
 
 #: includes/settings.php:459
-msgid "Enable REST API access for Races and their meta fields (including GPX links)."
-msgstr "Ενεργοποιεί την πρόσβαση REST API στους Αγώνες και τα πεδία τους (μαζί με τους συνδέσμους GPX)."
+msgid "Enable REST API access for Races and their meta fields."
+msgstr "Ενεργοποιεί την πρόσβαση REST API στους Αγώνες και τα πεδία τους."
 
 #: includes/post-types.php:18 includes/post-types.php:20
 msgid "Event"
@@ -2500,3 +2500,15 @@ msgstr "Τσεκάρετε «Εμφάνιση πληροφοριών εκδήλ�
 #: includes/pdf-booklet.php
 msgid "Stations"
 msgstr "Σταθμοί"
+
+#: includes/settings.php
+msgid "Expose GPX routes in REST"
+msgstr "Διαδρομές GPX στο REST"
+
+#: includes/settings.php
+msgid "Include each race’s GPX file (gpx_file_url, _rsm_race_gpx_file_id) and the GPX / route download URL in the Races REST data, for the mobile app. Needs “Expose Races in REST”. The GPX file itself stays a public file in the Media Library, and the download button on the race page is not affected."
+msgstr "Περιλαμβάνει το αρχείο GPX κάθε αγώνα (gpx_file_url, _rsm_race_gpx_file_id) και τον σύνδεσμο λήψης GPX / διαδρομής στα δεδομένα REST των Αγώνων, για την εφαρμογή κινητού. Χρειάζεται το «Αγώνες στο REST». Το ίδιο το αρχείο GPX παραμένει δημόσιο αρχείο στη Βιβλιοθήκη πολυμέσων και το κουμπί λήψης στη σελίδα του αγώνα δεν επηρεάζεται."
+
+#: includes/admin-help.php
+msgid "Under Settings → REST API & embeds, choose what the WordPress REST API shares: Events, Races and Results, and with “Expose GPX routes in REST” whether each race’s GPX file and route download URL are included in the Races data (on by default, for the mobile app). Turning it off only removes them from the API; the GPX file stays public in the Media Library and the race page download button keeps working."
+msgstr "Στις Ρυθμίσεις → REST API & ενσωματώσεις επιλέγετε τι μοιράζεται το REST API του WordPress: Εκδηλώσεις, Αγώνες και Αποτελέσματα, και με το «Διαδρομές GPX στο REST» αν το αρχείο GPX και ο σύνδεσμος λήψης διαδρομής κάθε αγώνα περιλαμβάνονται στα δεδομένα των Αγώνων (ενεργό από προεπιλογή, για την εφαρμογή κινητού). Αν το απενεργοποιήσετε, αφαιρούνται μόνο από το API· το αρχείο GPX μένει δημόσιο στη Βιβλιοθήκη πολυμέσων και το κουμπί λήψης στη σελίδα του αγώνα συνεχίζει να λειτουργεί."
