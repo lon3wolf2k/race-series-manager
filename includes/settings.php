@@ -27,6 +27,8 @@ function rsm_get_settings_defaults() {
         'rest_api_gpx'                => 1,
         'rest_api_results'            => 0,
         'embed_extra_hosts'           => '',
+        'app_emergency_phone'         => '',
+        'app_emergency_name'          => '',
     );
 }
 
@@ -217,6 +219,13 @@ function rsm_sanitize_settings( $input ) {
     $output['embed_extra_hosts'] = isset( $input['embed_extra_hosts'] )
         ? implode( "\n", rsm_parse_embed_host_list( $input['embed_extra_hosts'] ) )
         : $defaults['embed_extra_hosts'];
+
+    $output['app_emergency_phone'] = isset( $input['app_emergency_phone'] )
+        ? rsm_sanitize_phone( $input['app_emergency_phone'] )
+        : $defaults['app_emergency_phone'];
+    $output['app_emergency_name']  = isset( $input['app_emergency_name'] )
+        ? mb_substr( sanitize_text_field( $input['app_emergency_name'] ), 0, 80 )
+        : $defaults['app_emergency_name'];
 
     return $output;
 }
@@ -596,8 +605,56 @@ function rsm_register_settings() {
         'rsm-settings',
         'rsm_embed_settings'
     );
+
+    add_settings_section(
+        'rsm_app_settings',
+        esc_html__( 'Mobile app', 'race-series-manager' ),
+        function() {
+            echo '<p>' . esc_html__( 'The SOS button of the mobile app offers to call this number or send it the runner\'s location. Leave it empty to hide those options; calls to 112 are always offered.', 'race-series-manager' ) . '</p>';
+        },
+        'rsm-settings'
+    );
+
+    add_settings_field(
+        'app_emergency_phone',
+        esc_html__( 'Organizer emergency phone', 'race-series-manager' ),
+        'rsm_render_text_setting_field',
+        'rsm-settings',
+        'rsm_app_settings',
+        array(
+            'name'        => 'app_emergency_phone',
+            'placeholder' => '+30 69...',
+        )
+    );
+
+    add_settings_field(
+        'app_emergency_name',
+        esc_html__( 'Name shown with the phone', 'race-series-manager' ),
+        'rsm_render_text_setting_field',
+        'rsm-settings',
+        'rsm_app_settings',
+        array(
+            'name'        => 'app_emergency_name',
+            'placeholder' => esc_html__( 'Race organizer', 'race-series-manager' ),
+        )
+    );
 }
 add_action( 'admin_init', 'rsm_register_settings' );
+
+/**
+ * Keep only the characters a phone number needs: digits, a leading + and spaces.
+ *
+ * @param string $raw Raw input.
+ * @return string
+ */
+function rsm_sanitize_phone( $raw ) {
+    $raw   = trim( (string) $raw );
+    $plus  = ( '' !== $raw && '+' === $raw[0] ) ? '+' : '';
+    $phone = preg_replace( '/[^0-9 ]/', '', $raw );
+    $phone = trim( preg_replace( '/\s+/', ' ', $phone ) );
+
+    return '' === $phone ? '' : substr( $plus . $phone, 0, 30 );
+}
 
 /**
  * Render text input field for settings.
@@ -847,7 +904,7 @@ function rsm_get_settings_tabs() {
         'integrations' => array(
             'label'    => __( 'REST API & embeds', 'race-series-manager' ),
             'icon'     => 'rest-api',
-            'sections' => array( 'rsm_rest_api_settings', 'rsm_embed_settings' ),
+            'sections' => array( 'rsm_rest_api_settings', 'rsm_embed_settings', 'rsm_app_settings' ),
         ),
         'offline_map'  => array(
             'label'    => __( 'Offline map', 'race-series-manager' ),

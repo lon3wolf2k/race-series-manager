@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.31
+- **Version:** 1.32
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -60,6 +60,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Changelog
 
+- **1.32** – Mobile app: new *Mobile app* section under *REST API & embeds* for the organizer emergency phone (and a name shown with it). `rsm/v1/app/events` returns it as `emergency: {phone, name}` (null when empty) for the app's SOS button. Greek translation for the new texts.
 - **1.31** – App API for the mobile app: new endpoint `rsm/v1/app/events` (events of one language with nested races, aid stations, GPX and modified times, ETag). `/wp/v2/cmt_event` and `/wp/v2/cmt_race` now include the registered RS Manager fields under `meta` (Events and Races gained 'custom-fields' support for the REST API; the classic Custom Fields box stays hidden). New *Offline map* settings tab to upload a `.pmtiles` file in parts, exposed at `rsm/v1/app/offline-map`. Greek translation for the new texts.
 - **1.30** – New setting *Expose GPX routes in REST* (Settings → REST API & embeds, on by default, so nothing changes after updating). Unticked, the Races REST data leaves out `gpx_file_url`, `_rsm_race_gpx_file_id` and `_rsm_race_route_url`; the rest of the race data stays. The GPX file stays a public Media Library file and the race page download button still works.
 - **1.29** – Race booklet: the introduction taken from the race description is removed; start, finish and route now sit in one row under the key-number cards.
