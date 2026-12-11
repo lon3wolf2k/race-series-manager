@@ -1857,8 +1857,8 @@ msgid "The route map could not be loaded."
 msgstr "Δεν ήταν δυνατή η φόρτωση του χάρτη διαδρομής."
 
 #: includes/admin-help.php:96
-msgid "The “Race booklet” button on the race page creates a printable, magazine-style A4 PDF in the colour of the plugin theme: race details and key numbers, the first paragraph of the race description, the uploaded static map image, an elevation profile drawn from the GPX file (km markers every 5 km, aid stations marked), the aid-station table, the event schedule split by day and the contact details. If the GPX file has no elevation, the uploaded elevation image is used."
-msgstr "Το κουμπί «Φυλλάδιο αγώνα» στη σελίδα του αγώνα δημιουργεί εκτυπώσιμο PDF A4 σε στυλ περιοδικού, στο χρώμα του θέματος του plugin: στοιχεία και βασικά νούμερα του αγώνα, την πρώτη παράγραφο της περιγραφής, τη στατική εικόνα χάρτη που ανεβάσατε, υψομετρικό προφίλ από το αρχείο GPX (ενδείξεις κάθε 5 χλμ., σημειωμένοι σταθμοί), τον πίνακα σταθμών, το πρόγραμμα της εκδήλωσης ανά ημέρα και τα στοιχεία επικοινωνίας. Αν το GPX δεν έχει υψόμετρο, χρησιμοποιείται η εικόνα υψομετρικού που ανεβάσατε."
+msgid "The “Race booklet” button on the race page creates a printable, magazine-style A4 PDF in the colour of the plugin theme: race details and key numbers, the uploaded static map image, an elevation profile drawn from the GPX file (km markers every 5 km, aid stations marked), the aid-station table, the event schedule split by day and the contact details. If the GPX file has no elevation, the uploaded elevation image is used."
+msgstr "Το κουμπί «Φυλλάδιο αγώνα» στη σελίδα του αγώνα δημιουργεί εκτυπώσιμο PDF A4 σε στυλ περιοδικού, στο χρώμα του θέματος του plugin: στοιχεία και βασικά νούμερα του αγώνα, τη στατική εικόνα χάρτη που ανεβάσατε, υψομετρικό προφίλ από το αρχείο GPX (ενδείξεις κάθε 5 χλμ., σημειωμένοι σταθμοί), τον πίνακα σταθμών, το πρόγραμμα της εκδήλωσης ανά ημέρα και τα στοιχεία επικοινωνίας. Αν το GPX δεν έχει υψόμετρο, χρησιμοποιείται η εικόνα υψομετρικού που ανεβάσατε."
 
 #: includes/meta-event.php:169
 msgid "These contact details appear at the bottom of the race booklet PDF."

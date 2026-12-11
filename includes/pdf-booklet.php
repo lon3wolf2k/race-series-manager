@@ -339,29 +339,6 @@ function rsm_booklet_upper( $text ) {
 }
 
 /**
- * First paragraph of the race description, as plain text, for the booklet
- * introduction.
- *
- * @param WP_Post|null $post Race post.
- *
- * @return string
- */
-function rsm_booklet_intro( $post ) {
-    if ( ! $post || '' === trim( $post->post_content ) ) {
-        return '';
-    }
-
-    $html = wpautop( strip_shortcodes( $post->post_content ) );
-    if ( ! preg_match( '#<p[^>]*>(.*?)</p>#s', $html, $m ) ) {
-        return '';
-    }
-
-    $text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $m[1] ) ) );
-
-    return wp_trim_words( $text, 90, '…' );
-}
-
-/**
  * Split the event schedule into days when it is written as headings, each
  * followed by a list (e.g. "Saturday" + one item per time). An item that
  * starts with a time ("06:00", "13:00–15:30", "~16:00") keeps it apart.
@@ -524,7 +501,6 @@ function rsm_build_race_booklet_html( $race_id ) {
         $elev_chart_src = '';
     }
 
-    $intro         = rsm_booklet_intro( $post );
     $schedule_days = rsm_booklet_schedule_days( $event_schedule );
 
     // Summary cards: only the values that are filled in.
@@ -588,12 +564,9 @@ function rsm_build_race_booklet_html( $race_id ) {
         table.rsm-cards td { border: 0.8pt solid #cfcfcf; border-top: 2.2pt solid <?php echo esc_attr( $accent ); ?>; padding: 2.5mm 3mm; vertical-align: top; }
         .rsm-big { font-size: 17pt; font-weight: bold; line-height: 1.1; }
         .rsm-lbl { font-size: 6.8pt; letter-spacing: .14em; color: #777; margin-top: 1mm; }
-        table.rsm-intro { width: 100%; border-collapse: collapse; margin-bottom: 4mm; }
-        table.rsm-intro td { vertical-align: top; }
-        .rsm-lede { font-size: 10.5pt; line-height: 1.5; border-left: 2.2pt solid <?php echo esc_attr( $accent ); ?>; padding: 0 6mm 0 4mm; }
-        .rsm-where { font-size: 8.5pt; }
-        .rsm-where div { border-bottom: 0.5pt solid #ddd; padding: 1.5mm 0; }
-        .rsm-where span { display: block; font-size: 6.8pt; letter-spacing: .14em; color: #777; }
+        table.rsm-where { width: 100%; border-collapse: collapse; margin: -1mm 0 4mm; font-size: 8.5pt; }
+        table.rsm-where td { vertical-align: top; border-bottom: 0.5pt solid #ddd; padding: 1.5mm 4mm 1.5mm 0; }
+        table.rsm-where span { display: block; font-size: 6.8pt; letter-spacing: .14em; color: #777; }
         h2 { font-size: 13pt; letter-spacing: .04em; margin: 0 0 3mm; page-break-after: avoid; }
         h2 .rsm-no { color: <?php echo esc_attr( $accent ); ?>; margin-right: 2mm; }
         .rsm-sec { margin-top: 6mm; page-break-inside: avoid; }
@@ -655,18 +628,11 @@ function rsm_build_race_booklet_html( $race_id ) {
         </tr></table>
     <?php endif; ?>
 
-    <?php if ( $intro || $places ) : ?>
-        <table class="rsm-intro"><tr>
-            <?php if ( $intro ) : ?>
-                <td style="width:64%"><div class="rsm-lede"><?php echo esc_html( $intro ); ?></div></td>
-            <?php endif; ?>
-            <?php if ( $places ) : ?>
-                <td class="rsm-where">
-                    <?php foreach ( $places as $place ) : ?>
-                        <div><span><?php echo esc_html( rsm_booklet_upper( $place[0] ) ); ?></span><b><?php echo esc_html( $place[1] ); ?></b></div>
-                    <?php endforeach; ?>
-                </td>
-            <?php endif; ?>
+    <?php if ( $places ) : ?>
+        <table class="rsm-where"><tr>
+            <?php foreach ( $places as $place ) : ?>
+                <td><span><?php echo esc_html( rsm_booklet_upper( $place[0] ) ); ?></span><b><?php echo esc_html( $place[1] ); ?></b></td>
+            <?php endforeach; ?>
         </tr></table>
     <?php endif; ?>
 
