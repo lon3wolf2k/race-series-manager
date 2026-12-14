@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" role="img" aria-label="Race Series Manager">
+  <rect x="0" y="0" width="120" height="90" rx="8" fill="#f3f6fa"/>
+  <path d="M22 66a38 38 0 0 1 76 0" fill="none" stroke="#2271b1" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="64" cy="24" r="6" fill="#1d2327"/>
+  <path d="M60 33l-9 10 8 4-6 15M60 33l9 8 9-3M62 46l9 8-3 10M51 43l-9-2" fill="none" stroke="#1d2327" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M86 46V26h14l-4 5 4 5H86" fill="#d63638" stroke="#d63638" stroke-width="2" stroke-linejoin="round"/>
+</svg>
