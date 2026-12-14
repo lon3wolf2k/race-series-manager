@@ -2655,3 +2655,105 @@ msgstr "Προσφορά κλήσης ή SMS στο 112 στην οθόνη SOS,
 #: includes/settings.php
 msgid "The SOS button of the mobile app offers to call this number or send it the runner's location. Leave it empty to hide those options."
 msgstr "Το κουμπί SOS της εφαρμογής κινητού προσφέρει κλήση σε αυτόν τον αριθμό ή αποστολή της τοποθεσίας του δρομέα σε αυτόν. Αφήστε το κενό για να κρυφτούν αυτές οι επιλογές."
+
+#: includes/flatsome-ux-builder.php
+msgid "Choose one of your events."
+msgstr "Επιλέξτε μία από τις εκδηλώσεις σας."
+
+#: includes/flatsome-ux-builder.php
+msgid "RSM Events list"
+msgstr "RSM Λίστα εκδηλώσεων"
+
+#: includes/flatsome-ux-builder.php
+msgid "Events to show"
+msgstr "Εκδηλώσεις προς εμφάνιση"
+
+#: includes/flatsome-ux-builder.php
+msgid "All events"
+msgstr "Όλες οι εκδηλώσεις"
+
+#: includes/flatsome-ux-builder.php
+msgid "Upcoming only"
+msgstr "Μόνο επερχόμενες"
+
+#: includes/flatsome-ux-builder.php
+msgid "Past only"
+msgstr "Μόνο προηγούμενες"
+
+#: includes/flatsome-ux-builder.php
+msgid "Maximum number of events"
+msgstr "Μέγιστος αριθμός εκδηλώσεων"
+
+#: includes/flatsome-ux-builder.php
+msgid "0 shows all of them."
+msgstr "Με 0 εμφανίζονται όλες."
+
+#: includes/flatsome-ux-builder.php
+msgid "Next event as a wide card"
+msgstr "Η επόμενη εκδήλωση ως φαρδιά κάρτα"
+
+#: includes/flatsome-ux-builder.php
+msgid "RSM Event overview"
+msgstr "RSM Επισκόπηση εκδήλωσης"
+
+#: includes/flatsome-ux-builder.php
+msgid "RSM Race showcase"
+msgstr "RSM Προβολή αγώνων"
+
+#: includes/flatsome-ux-builder.php
+msgid "Number of races"
+msgstr "Αριθμός αγώνων"
+
+#: includes/flatsome-ux-builder.php
+msgid "Title"
+msgstr "Τίτλος"
+
+#: includes/flatsome-ux-builder.php
+msgid "Leave empty for no title."
+msgstr "Αφήστε το κενό για να μην εμφανιστεί τίτλος."
+
+#: includes/flatsome-ux-builder.php
+msgid "RSM Event banner"
+msgstr "RSM Banner εκδήλωσης"
+
+#: includes/flatsome-ux-builder.php
+msgid "Leave empty to use the event title."
+msgstr "Αφήστε το κενό για να χρησιμοποιηθεί ο τίτλος της εκδήλωσης."
+
+#: includes/flatsome-ux-builder.php
+msgid "RSM Event link"
+msgstr "RSM Σύνδεσμος εκδήλωσης"
+
+#: includes/flatsome-ux-builder.php
+msgid "Link text"
+msgstr "Κείμενο συνδέσμου"
+
+#: includes/flatsome-ux-builder.php
+msgid "Leave empty to use the title."
+msgstr "Αφήστε το κενό για να χρησιμοποιηθεί ο τίτλος."
+
+#: includes/flatsome-ux-builder.php
+msgid "RSM Race link"
+msgstr "RSM Σύνδεσμος αγώνα"
+
+#: includes/flatsome-ux-builder.php
+msgid "Choose one of your races."
+msgstr "Επιλέξτε έναν από τους αγώνες σας."
+
+#: includes/flatsome-ux-builder.php
+msgid "RSM Results table"
+msgstr "RSM Πίνακας αποτελεσμάτων"
+
+#: includes/flatsome-ux-builder.php
+msgid "Choose one of your Results entries."
+msgstr "Επιλέξτε μία από τις καταχωρήσεις Αποτελεσμάτων σας."
+
+#: includes/flatsome-ux-builder.php
+msgid "— Select —"
+msgstr "— Επιλογή —"
+
+#. translators: %d: post ID.
+#: includes/flatsome-ux-builder.php
+#, php-format
+msgid "(no title) #%d"
+msgstr "(χωρίς τίτλο) #%d"
