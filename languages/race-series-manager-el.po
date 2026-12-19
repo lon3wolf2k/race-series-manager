@@ -2847,3 +2847,27 @@ msgstr "Χρώμα hex, π.χ. #0f3a55. Κενό: προεπιλογή."
 #: includes/flatsome-ux-builder.php
 msgid "Hex colour such as #f7941d. Empty: default."
 msgstr "Χρώμα hex, π.χ. #f7941d. Κενό: προεπιλογή."
+#: includes/settings.php
+msgid "Banner other events heading"
+msgstr "Τίτλος «Άλλοι αγώνες» στο banner"
+
+#: includes/settings.php
+msgid "Show Gallery button on the event banner"
+msgstr "Εμφάνιση κουμπιού Gallery στο banner εκδήλωσης"
+
+#: includes/settings.php
+msgid "Unchecked: the countdown banner leaves out the Gallery button. The button still shows on event pages, race pages and the events list."
+msgstr "Χωρίς επιλογή: το banner αντίστροφης μέτρησης δεν δείχνει το κουμπί Gallery. Το κουμπί εμφανίζεται κανονικά στις σελίδες εκδηλώσεων, αγώνων και στη λίστα εκδηλώσεων."
+
+#: includes/settings.php
+msgid "Show other events on the event banner"
+msgstr "Εμφάνιση άλλων εκδηλώσεων στο banner"
+
+#: includes/settings.php
+msgid "Below the banner buttons, show a button with the title and date of each other published event. They follow the Order field of the events (Event attributes box, lowest first), then the date."
+msgstr "Κάτω από τα κουμπιά του banner, εμφανίζεται ένα κουμπί με τον τίτλο και την ημερομηνία κάθε άλλης δημοσιευμένης εκδήλωσης. Η σειρά ακολουθεί το πεδίο «Σειρά» των εκδηλώσεων (πλαίσιο Ιδιότητες εκδήλωσης, μικρότερο πρώτα) και μετά την ημερομηνία."
+
+#: includes/settings.php
+#: includes/widgets.php
+msgid "Other events"
+msgstr "Άλλοι αγώνες"
