@@ -145,7 +145,10 @@ function rsm_event_overview_shortcode( $atts ) {
                         </a>
                     <?php endif; ?>
 
-                    <?php if ( $results_url ) : ?>
+                    <?php $rsm_results_picker = ( $results_url && function_exists( 'rsm_render_results_picker' ) ) ? rsm_render_results_picker( $event_id, array( 'variant' => 'inline' ) ) : ''; ?>
+                    <?php if ( $rsm_results_picker ) : ?>
+                        <?php echo $rsm_results_picker; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+                    <?php elseif ( $results_url ) : ?>
                         <a class="rsm-summary-btn rsm-event-results-btn"
                            href="<?php echo esc_url( $results_url ); ?>"<?php echo $target_attr; ?>>
                             <?php echo esc_html( rsm_get_setting_label( $settings, 'overview_results_label', 'Results' ) ); ?>

@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.40
+- **Version:** 1.41
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -47,6 +47,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 - **Gallery link:** Fill the Gallery URL on the event edit screen to add a Gallery button below Results; it stays hidden while the field is empty.
 - **Results:** Add results (`cmt_result`) and display them via shortcodes or the built-in results layout.
 - **Shortcodes & Widgets:** Use the provided shortcodes and widgets to place showcases, banners, and countdowns anywhere on your site.
+- **Results year dropdown:** Beside the year dropdown, the button opens the chosen year's results page (CSV table or external link) or its PDF, and changes on its own when another year is picked. Setting *Results year dropdown*.
 - **Results tables:** On a result record, paste or load the CSV from your timing system (first row = column names). Visitors open it from the event results page, or place it anywhere with `[rsm_results_table id="123"]`.
 - **Aid stations & cut-offs:** In the race details, add one row per station (Station, KM, D+, D-, Cut-off), all typed by hand; add, remove and reorder rows. They show as a printable table on the race page and in the PDF booklet. Nothing is taken from the GPX file.
 - **Route map & profile:** Upload the race GPX file under *Race media & map* and tick "Show an interactive map…" and/or "Show an elevation profile…". Aid stations with a KM value are marked on both. A separate checkbox shows or hides the uploaded elevation image on the race page. The plugin allows `.gpx` uploads in the media library; GPX files that contain scripts or embedded HTML are refused.
@@ -62,6 +63,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Changelog
 
+- **1.41** – Results year dropdown: instead of a plain Results button, event pages, race pages, `[rsm_event_overview]` and the event banner show a dropdown with the years that have results and a button beside it. The button changes with the chosen year: *Open results page* when that year has a CSV results table (or an external results link), *Open results PDF* when it only has a PDF. With one year there is no dropdown, only the year and the button. Turn it off under Settings (*Results year dropdown*) to get the old Results button that opens the list of all years.
 - **1.40** – Race profiles widget is now compact by default, about the height of the event banner: race buttons on the left with a thin distance bar (the chosen race's bar fills its button), a low profile on the right with one-line summit labels. On phones the profile sits on top, buttons show race names only and distance/D+ move to the line below. The earlier tall panel is still available with `size="large"`.
 - **1.39** – Event banner *Other events* buttons are now the same size as the action buttons (Registration etc.); on phones they stack one per row, full width, name left and date right.
 - **1.38** – New *Race profiles* widget and shortcode `[rsm_race_profiles]`: one elevation profile with the event's races listed below it. Tapping a race morphs the profile into that race's GPX profile (shared height scale, so shorter races look smaller), with an animated bar, start and finish names from the race data (*Start location*, *Finish location*), the highest summits labelled with the aid-station name typed at that KM, and a line with start/finish, date, time and cut-off. Also a Flatsome UX Builder element. Greek translation.

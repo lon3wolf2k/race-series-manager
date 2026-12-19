@@ -16,6 +16,7 @@ function rsm_get_settings_defaults() {
         'overview_gallery_label'      => 'Gallery',
         'overview_show_excerpt'       => 1,
         'overview_action_new_tab'     => 1,
+        'results_year_picker'         => 1,
         'sidebar_upcoming_events'     => 1,
         'event_tabs'                  => 1,
         'sidebar_upcoming_label'      => 'Upcoming events',
@@ -192,6 +193,8 @@ function rsm_sanitize_settings( $input ) {
     $output['overview_show_excerpt'] = empty( $input['overview_show_excerpt'] ) ? 0 : 1;
 
     $output['overview_action_new_tab'] = empty( $input['overview_action_new_tab'] ) ? 0 : 1;
+
+    $output['results_year_picker'] = empty( $input['results_year_picker'] ) ? 0 : 1;
 
     $output['sidebar_upcoming_events'] = empty( $input['sidebar_upcoming_events'] ) ? 0 : 1;
 
@@ -445,6 +448,18 @@ function rsm_register_settings() {
         array(
             'name'        => 'overview_action_new_tab',
             'description' => esc_html__( 'Open the event action buttons (registration, participants, live, results, gallery) in a new tab, on event and race pages, [rsm_event_overview], the event banner and the events page. Unchecked: they open in the same tab.', 'race-series-manager' ),
+        )
+    );
+
+    add_settings_field(
+        'results_year_picker',
+        esc_html__( 'Results year dropdown', 'race-series-manager' ),
+        'rsm_render_checkbox_setting_field',
+        'rsm-settings',
+        'rsm_overview_settings',
+        array(
+            'name'        => 'results_year_picker',
+            'description' => esc_html__( 'Instead of the Results button, show a dropdown with the years that have results and a button beside it. The button follows the chosen year: "Open results page" when that year has a CSV results table (or an external results link), "Open results PDF" when it only has a PDF. Shown on event and race pages, [rsm_event_overview] and the event banner. Unchecked: the Results button opens the list of all years.', 'race-series-manager' ),
         )
     );
 
