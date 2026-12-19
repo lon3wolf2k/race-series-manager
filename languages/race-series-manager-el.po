@@ -2758,6 +2758,95 @@ msgstr "— Επιλογή —"
 msgid "(no title) #%d"
 msgstr "(χωρίς τίτλο) #%d"
 
+#: includes/race-profiles.php
+msgid "RS Manager: Race Profiles"
+msgstr "RS Manager: Προφίλ αγώνων"
+
+#: includes/race-profiles.php
+msgid "One elevation profile with the races of an event; tap a race to see its profile."
+msgstr "Ένα υψομετρικό προφίλ με τους αγώνες μιας διοργάνωσης· πατήστε έναν αγώνα για να δείτε το προφίλ του."
+
+#: includes/race-profiles.php
+msgid "The event being viewed"
+msgstr "Η διοργάνωση που προβάλλεται"
+
+#: includes/race-profiles.php
+msgid "No elevation profile for this race yet."
+msgstr "Δεν υπάρχει ακόμη υψομετρικό προφίλ για αυτόν τον αγώνα."
+
+#. translators: %s: kilometre number
+#: includes/race-profiles.php
+#, php-format
+msgid "km %s"
+msgstr "χλμ %s"
+
+#. translators: 1: place name, 2: kilometre number
+#: includes/race-profiles.php
+#, php-format
+msgid "%1$s, km %2$s"
+msgstr "%1$s, χλμ %2$s"
+
+#. translators: %s: start and finish place
+#: includes/race-profiles.php
+#, php-format
+msgid "Start and finish in %s"
+msgstr "Αφετηρία και τερματισμός: %s"
+
+#. translators: 1: start place, 2: finish place
+#: includes/race-profiles.php
+#, php-format
+msgid "From %1$s to %2$s"
+msgstr "Από %1$s έως %2$s"
+
+#. translators: %s: hours
+#: includes/race-profiles.php
+#, php-format
+msgid "cut-off %s h"
+msgstr "όριο %s ώρες"
+
+#: includes/meta-shortcodes.php
+msgid "Race profiles"
+msgstr "Προφίλ αγώνων"
+
+#: includes/meta-shortcodes.php
+msgid "Race profiles for this race's event"
+msgstr "Προφίλ αγώνων της διοργάνωσης αυτού του αγώνα"
+
+#: includes/admin-help.php
+msgid "shows one elevation profile with the event’s races as a list; tapping a race animates the profile into that race’s GPX profile, with start and finish names from the race. Optional: race (shown first), title, bg and fill (hex colours). Also available as the “RS Manager: Race Profiles” widget."
+msgstr "δείχνει ένα υψομετρικό προφίλ με τους αγώνες της διοργάνωσης σε λίστα· πατώντας έναν αγώνα το προφίλ μετατρέπεται με κίνηση στο προφίλ GPX εκείνου του αγώνα, με τα ονόματα αφετηρίας και τερματισμού από τα στοιχεία του αγώνα. Προαιρετικά: race (ο αγώνας που φαίνεται πρώτος), title, bg και fill (χρώματα hex). Υπάρχει και ως widget «RS Manager: Προφίλ αγώνων»."
+
+#: includes/admin-menu.php
+msgid "One elevation profile with the event’s races; tap a race to see its profile."
+msgstr "Ένα υψομετρικό προφίλ με τους αγώνες της διοργάνωσης· πατήστε έναν αγώνα για να δείτε το προφίλ του."
+
+#: includes/admin-menu.php
+msgid "Race profiles widget or [rsm_race_profiles] shortcode: one elevation profile, tap a race to see it."
+msgstr "Widget προφίλ αγώνων ή shortcode [rsm_race_profiles]: ένα υψομετρικό προφίλ, πατήστε έναν αγώνα για να το δείτε."
+
+#: includes/flatsome-ux-builder.php
+msgid "RSM Race profiles"
+msgstr "RSM Προφίλ αγώνων"
+
+#: includes/flatsome-ux-builder.php
+msgid "Empty: the event of the page being viewed."
+msgstr "Κενό: η διοργάνωση της σελίδας που προβάλλεται."
+
+#: includes/flatsome-ux-builder.php
+msgid "Background colour"
+msgstr "Χρώμα φόντου"
+
+#: includes/flatsome-ux-builder.php
+msgid "Profile colour"
+msgstr "Χρώμα προφίλ"
+
+#: includes/flatsome-ux-builder.php
+msgid "Hex colour such as #0f3a55. Empty: default."
+msgstr "Χρώμα hex, π.χ. #0f3a55. Κενό: προεπιλογή."
+
+#: includes/flatsome-ux-builder.php
+msgid "Hex colour such as #f7941d. Empty: default."
+msgstr "Χρώμα hex, π.χ. #f7941d. Κενό: προεπιλογή."
 #: includes/settings.php
 msgid "Banner other events heading"
 msgstr "Τίτλος «Άλλοι αγώνες» στο banner"

@@ -172,6 +172,7 @@ function rsm_render_admin_home() {
         array( '[rsm_event_link id="123"]', __( 'Output a link to a specific event.', 'race-series-manager' ) ),
         array( '[rsm_race_link id="456"]', __( 'Output a link to a specific race.', 'race-series-manager' ) ),
         array( '[rsm_race_showcase event="123" count="4" title="Featured races"]', __( 'Embed the race showcase grid used by the widget.', 'race-series-manager' ) ),
+        array( '[rsm_race_profiles event="123"]', __( 'One elevation profile with the event’s races; tap a race to see its profile.', 'race-series-manager' ) ),
         array( '[rsm_event_banner event="123" title="Race weekend"]', __( 'Render the countdown banner with Registration / Participants / Live buttons.', 'race-series-manager' ) ),
         array( '[rsm_events show="upcoming" limit="6"]', __( 'List all events as cards (the same cards as the /events/ page). show = all, upcoming or past.', 'race-series-manager' ) ),
     );
@@ -251,6 +252,7 @@ function rsm_render_admin_home() {
                     <ul class="rsm-list">
                         <li><?php esc_html_e( 'Race showcase widget or [rsm_race_showcase] shortcode with event, count, and optional title.', 'race-series-manager' ); ?></li>
                         <li><?php esc_html_e( 'Event banner widget or [rsm_event_banner] shortcode for countdowns and action buttons.', 'race-series-manager' ); ?></li>
+                        <li><?php esc_html_e( 'Race profiles widget or [rsm_race_profiles] shortcode: one elevation profile, tap a race to see it.', 'race-series-manager' ); ?></li>
                     </ul>
                     <p class="rsm-note"><?php esc_html_e( 'Shortcode boxes on Event and Race edit screens include ready-to-copy embeds.', 'race-series-manager' ); ?></p>
                 </div>
