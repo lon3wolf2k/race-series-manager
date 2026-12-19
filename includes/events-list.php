@@ -723,6 +723,78 @@ function rsm_get_sidebar_upcoming_events( $exclude_ids = array(), $limit = 5 ) {
 }
 
 /**
+ * Other events for the event banner's "Other events" row.
+ *
+ * Every published event except the one on the banner (and its Polylang
+ * translations), ordered by the event Order field (menu_order, lowest
+ * first), then by date, then by title. Polylang keeps the query to the
+ * current language.
+ *
+ * @param int $current_event_id Event shown on the banner.
+ *
+ * @return array[] Each { id, title, url, date_short }.
+ */
+function rsm_get_banner_other_events( $current_event_id ) {
+    $settings = rsm_get_settings();
+    $exclude  = function_exists( 'rsm_get_event_translation_ids' ) ? rsm_get_event_translation_ids( $current_event_id ) : array( absint( $current_event_id ) );
+
+    $query = new WP_Query(
+        array(
+            'post_type'      => 'cmt_event',
+            'post_status'    => 'publish',
+            'posts_per_page' => -1,
+            'no_found_rows'  => true,
+            'post__not_in'   => array_map( 'absint', (array) $exclude ),
+            'orderby'        => 'menu_order title',
+            'order'          => 'ASC',
+        )
+    );
+
+    $events = array();
+
+    foreach ( $query->posts as $event ) {
+        if ( post_password_required( $event ) ) {
+            continue;
+        }
+
+        $races = rsm_events_list_get_races( $event->ID, $settings );
+        $range = rsm_events_list_date_range( $event->ID, $races );
+
+        $events[] = array(
+            'id'         => $event->ID,
+            'title'      => get_the_title( $event ),
+            'url'        => get_permalink( $event ),
+            'order'      => (int) $event->menu_order,
+            'start'      => $range['start'] ? $range['start'] : PHP_INT_MAX,
+            'date_short' => $range['start'] ? wp_date( 'j/n', $range['start'] ) : '',
+        );
+    }
+
+    usort(
+        $events,
+        function ( $a, $b ) {
+            if ( $a['order'] !== $b['order'] ) {
+                return $a['order'] <=> $b['order'];
+            }
+
+            if ( $a['start'] !== $b['start'] ) {
+                return $a['start'] <=> $b['start'];
+            }
+
+            return strcasecmp( $a['title'], $b['title'] );
+        }
+    );
+
+    /**
+     * Filters the events listed in the banner's "Other events" row.
+     *
+     * @param array[] $events           Each { id, title, url, order, start, date_short }.
+     * @param int     $current_event_id Event shown on the banner.
+     */
+    return (array) apply_filters( 'rsm_banner_other_events', $events, $current_event_id );
+}
+
+/**
  * Markup of the sidebar "Upcoming events" box.
  *
  * Empty when the box is turned off in Settings or there is nothing to show.

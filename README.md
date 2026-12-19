@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.36
+- **Version:** 1.37
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -61,6 +61,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Changelog
 
+- **1.37** – Event banner: Registration is the first button, solid red with white text; Gallery button hidden on the banner (setting *Show Gallery button on the event banner*); new *Other events* row below the buttons with a button per other event (title + date, e.g. 14/9), ordered by the event Order field then date (settings *Show other events on the event banner*, *Banner other events heading*, translatable with Polylang). Race showcase cards: race name in bold dark text that theme rules (e.g. Flatsome dark sections) can no longer turn white. Greek translation.
 - **1.36** – Flatsome UX Builder: the plugin's seven shortcodes are UX Builder elements (group *Race Series Manager*) with settings fields and dropdowns for event, race and Results. Loaded only when Flatsome's builder runs; shortcodes unchanged. Greek translation.
 - **1.35** – Mobile app: new `rsm/v1/app/config` (SOS switches and organizer contact, never cached), so the app picks up an SOS change every time it opens. `rsm/v1/app/events` now sends `Cache-Control: no-cache` instead of `public, max-age=300`.
 - **1.34** – Mobile app: *112 on the SOS screen* on/off (default on). `rsm/v1/app/events` returns `sos_112`. Greek translation.

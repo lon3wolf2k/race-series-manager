@@ -19,6 +19,9 @@ function rsm_get_settings_defaults() {
         'sidebar_upcoming_events'     => 1,
         'event_tabs'                  => 1,
         'sidebar_upcoming_label'      => 'Upcoming events',
+        'banner_show_gallery'         => 0,
+        'banner_other_events'         => 1,
+        'banner_other_events_label'   => 'Other events',
         'race_ordering'               => 'post_id',
         'race_showcase_aspect_ratio'  => '4:3',
         'theme'                       => 'light',
@@ -198,6 +201,14 @@ function rsm_sanitize_settings( $input ) {
         ? sanitize_text_field( $input['sidebar_upcoming_label'] )
         : $defaults['sidebar_upcoming_label'];
 
+    $output['banner_show_gallery'] = empty( $input['banner_show_gallery'] ) ? 0 : 1;
+
+    $output['banner_other_events'] = empty( $input['banner_other_events'] ) ? 0 : 1;
+
+    $output['banner_other_events_label'] = isset( $input['banner_other_events_label'] )
+        ? sanitize_text_field( $input['banner_other_events_label'] )
+        : $defaults['banner_other_events_label'];
+
     $output['race_ordering'] = ( isset( $input['race_ordering'] ) && in_array( $input['race_ordering'], $allowed_ordering, true ) )
         ? $input['race_ordering']
         : $defaults['race_ordering'];
@@ -309,6 +320,10 @@ function rsm_register_polylang_strings() {
         'sidebar_upcoming_label'      => array(
             'name'    => __( 'Upcoming events box heading', 'race-series-manager' ),
             'default' => 'Upcoming events',
+        ),
+        'banner_other_events_label'   => array(
+            'name'    => __( 'Banner other events heading', 'race-series-manager' ),
+            'default' => 'Other events',
         ),
     );
 
@@ -536,6 +551,43 @@ function rsm_register_settings() {
             'name'        => 'sidebar_upcoming_label',
             'placeholder' => esc_html__( 'Upcoming events', 'race-series-manager' ),
             'default'     => 'Upcoming events',
+        )
+    );
+
+    add_settings_field(
+        'banner_show_gallery',
+        esc_html__( 'Show Gallery button on the event banner', 'race-series-manager' ),
+        'rsm_render_checkbox_setting_field',
+        'rsm-settings',
+        'rsm_display_settings',
+        array(
+            'name'        => 'banner_show_gallery',
+            'description' => esc_html__( 'Unchecked: the countdown banner leaves out the Gallery button. The button still shows on event pages, race pages and the events list.', 'race-series-manager' ),
+        )
+    );
+
+    add_settings_field(
+        'banner_other_events',
+        esc_html__( 'Show other events on the event banner', 'race-series-manager' ),
+        'rsm_render_checkbox_setting_field',
+        'rsm-settings',
+        'rsm_display_settings',
+        array(
+            'name'        => 'banner_other_events',
+            'description' => esc_html__( 'Below the banner buttons, show a button with the title and date of each other published event. They follow the Order field of the events (Event attributes box, lowest first), then the date.', 'race-series-manager' ),
+        )
+    );
+
+    add_settings_field(
+        'banner_other_events_label',
+        esc_html__( 'Banner other events heading', 'race-series-manager' ),
+        'rsm_render_text_setting_field',
+        'rsm-settings',
+        'rsm_display_settings',
+        array(
+            'name'        => 'banner_other_events_label',
+            'placeholder' => esc_html__( 'Other events', 'race-series-manager' ),
+            'default'     => 'Other events',
         )
     );
 
