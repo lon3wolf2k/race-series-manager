@@ -311,7 +311,13 @@ function rsm_get_event_banner_markup( $event_id, $title = '' ) {
     $part_url    = get_post_meta( $event_id, '_rsm_event_participants_url', true );
     $live_url    = get_post_meta( $event_id, '_rsm_event_live_url', true );
     $results_url = function_exists( 'rsm_get_results_page_url' ) ? rsm_get_results_page_url( $event_id ) : '';
-    $gallery_url = get_post_meta( $event_id, '_rsm_event_gallery_url', true );
+    $gallery_url = ! empty( $settings['banner_show_gallery'] ) ? get_post_meta( $event_id, '_rsm_event_gallery_url', true ) : '';
+
+    $other_events = array();
+    if ( ! empty( $settings['banner_other_events'] ) && function_exists( 'rsm_get_banner_other_events' ) ) {
+        $other_events = rsm_get_banner_other_events( $event_id );
+    }
+    $other_label = rsm_get_setting_label( $settings, 'banner_other_events_label', 'Other events' );
 
     $datetime      = rsm_get_event_next_race_datetime( $event_id );
     $background_id = $datetime['race_id'] ? $datetime['race_id'] : 0;
@@ -364,16 +370,18 @@ function rsm_get_event_banner_markup( $event_id, $title = '' ) {
                 <?php endif; ?>
             </div>
 
-            <?php if ( $info_url || $reg_url || $part_url || $live_url || $results_url || $gallery_url ) : ?>
+            <?php if ( $info_url || $reg_url || $part_url || $live_url || $results_url || $gallery_url || $other_events ) : ?>
+            <div class="rsm-event-banner__side">
+                <?php if ( $info_url || $reg_url || $part_url || $live_url || $results_url || $gallery_url ) : ?>
                 <div class="rsm-event-banner__actions">
-                    <?php if ( $info_url ) : ?>
-                        <a class="rsm-banner-btn" href="<?php echo esc_url( $info_url ); ?>"<?php echo $target_attr; ?>>
-                            <?php echo esc_html( $info_label ); ?>
-                        </a>
-                    <?php endif; ?>
                     <?php if ( $reg_url ) : ?>
                         <a class="rsm-banner-btn rsm-banner-btn--register" href="<?php echo esc_url( $reg_url ); ?>"<?php echo $target_attr; ?>>
                             <?php echo esc_html( $reg_label ); ?>
+                        </a>
+                    <?php endif; ?>
+                    <?php if ( $info_url ) : ?>
+                        <a class="rsm-banner-btn" href="<?php echo esc_url( $info_url ); ?>"<?php echo $target_attr; ?>>
+                            <?php echo esc_html( $info_label ); ?>
                         </a>
                     <?php endif; ?>
                     <?php if ( $part_url ) : ?>
@@ -397,6 +405,24 @@ function rsm_get_event_banner_markup( $event_id, $title = '' ) {
                         </a>
                     <?php endif; ?>
                 </div>
+                <?php endif; ?>
+
+                <?php if ( $other_events ) : ?>
+                    <nav class="rsm-event-banner__others" aria-label="<?php echo esc_attr( $other_label ); ?>">
+                        <span class="rsm-event-banner__others-label"><?php echo esc_html( $other_label ); ?></span>
+                        <div class="rsm-event-banner__others-list">
+                            <?php foreach ( $other_events as $other ) : ?>
+                                <a class="rsm-banner-other" href="<?php echo esc_url( $other['url'] ); ?>">
+                                    <span class="rsm-banner-other__name"><?php echo esc_html( $other['title'] ); ?></span>
+                                    <?php if ( ! empty( $other['date_short'] ) ) : ?>
+                                        <span class="rsm-banner-other__date"><?php echo esc_html( $other['date_short'] ); ?></span>
+                                    <?php endif; ?>
+                                </a>
+                            <?php endforeach; ?>
+                        </div>
+                    </nav>
+                <?php endif; ?>
+            </div>
             <?php endif; ?>
         </div>
     </div>

@@ -198,6 +198,7 @@ function rsm_polylang_label_strings() {
         'overview_results_label'      => 'Results',
         'overview_gallery_label'      => 'Gallery',
         'sidebar_upcoming_label'      => 'Upcoming events',
+        'banner_other_events_label'   => 'Other events',
     );
 
     $strings = array();

@@ -60,10 +60,14 @@
     gap: 10px;
 }
 
-.rsm-race-card__title {
+/* Two classes so theme rules such as Flatsome's ".dark h3" (white text)
+   cannot hide the race name on the light card. */
+.rsm-race-showcase .rsm-race-card .rsm-race-card__title {
     font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
     margin: 0;
-    color: var(--rsm-text-primary);
+    color: var(--rsm-race-card-title, var(--rsm-text-primary));
 }
 
 .rsm-race-card__meta {
