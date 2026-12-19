@@ -286,3 +286,178 @@ function rsm_build_result_table_page( $result_id, $event_id ) {
     <?php
     return ob_get_clean();
 }
+
+// -----------------------------------------------------------------------------
+// Results year picker (1.41)
+// -----------------------------------------------------------------------------
+
+/**
+ * Published result records of an event (and its Polylang translations),
+ * one per edition in the visitor's language, newest edition first.
+ *
+ * @param int $event_id Event post ID.
+ *
+ * @return WP_Post[]
+ */
+function rsm_get_event_result_posts( $event_id ) {
+    $event_id = absint( $event_id );
+    if ( ! $event_id ) {
+        return array();
+    }
+
+    $q = new WP_Query(
+        array(
+            'post_type'      => 'cmt_result',
+            'post_status'    => 'publish',
+            'posts_per_page' => -1,
+            'no_found_rows'  => true,
+            'lang'           => '',
+            'meta_query'     => array(
+                array(
+                    'key'     => '_rsm_res_event_id',
+                    'value'   => function_exists( 'rsm_get_event_translation_ids' ) ? rsm_get_event_translation_ids( $event_id ) : array( $event_id ),
+                    'compare' => 'IN',
+                ),
+            ),
+        )
+    );
+
+    $posts = $q->posts;
+    if ( function_exists( 'rsm_polylang_pick_result_translations' ) ) {
+        $posts = rsm_polylang_pick_result_translations( $posts );
+    }
+
+    usort(
+        $posts,
+        function ( $a, $b ) {
+            $cmp = strnatcasecmp(
+                (string) get_post_meta( $b->ID, '_rsm_res_edition', true ),
+                (string) get_post_meta( $a->ID, '_rsm_res_edition', true )
+            );
+
+            return 0 !== $cmp ? $cmp : strcmp( $b->post_date, $a->post_date );
+        }
+    );
+
+    return array_values( $posts );
+}
+
+/**
+ * Where each edition of an event's results opens, newest first.
+ *
+ * Results uploaded as CSV open the on-site results page; otherwise the
+ * external results URL, otherwise the PDF. Editions with none are left out.
+ *
+ * @param int $event_id Event post ID.
+ *
+ * @return array[] Each: id, year, url, kind (table|external|pdf), label, new_tab.
+ */
+function rsm_get_event_result_editions( $event_id ) {
+    $settings      = function_exists( 'rsm_get_settings' ) ? rsm_get_settings() : array();
+    $editions      = array();
+
+    foreach ( rsm_get_event_result_posts( $event_id ) as $post ) {
+        $year     = trim( (string) get_post_meta( $post->ID, '_rsm_res_edition', true ) );
+        $pdf_id   = get_post_meta( $post->ID, '_rsm_res_pdf_id', true );
+        $pdf_url  = $pdf_id ? wp_get_attachment_url( $pdf_id ) : '';
+        $external = get_post_meta( $post->ID, '_rsm_res_external_url', true );
+
+        if ( function_exists( 'rsm_result_has_table' ) && rsm_result_has_table( $post->ID ) ) {
+            $edition = array(
+                'url'     => add_query_arg( 'rsm_result', $post->ID, rsm_get_results_page_url( $event_id ) ),
+                'kind'    => 'table',
+                'label'   => __( 'Open results page', 'race-series-manager' ),
+                'new_tab' => ! empty( $settings['overview_action_new_tab'] ),
+            );
+        } elseif ( $external ) {
+            $edition = array(
+                'url'     => $external,
+                'kind'    => 'external',
+                'label'   => __( 'Open results page', 'race-series-manager' ),
+                'new_tab' => true,
+            );
+        } elseif ( $pdf_url ) {
+            $edition = array(
+                'url'     => $pdf_url,
+                'kind'    => 'pdf',
+                'label'   => __( 'Open results PDF', 'race-series-manager' ),
+                'new_tab' => true,
+            );
+        } else {
+            continue;
+        }
+
+        $edition['id']   = $post->ID;
+        $edition['year'] = '' !== $year ? $year : get_the_title( $post );
+        $editions[]      = $edition;
+    }
+
+    return (array) apply_filters( 'rsm_event_result_editions', $editions, $event_id );
+}
+
+/**
+ * Year dropdown with a button beside it that opens the chosen year's results:
+ * the results page for CSV results, otherwise the results link or the PDF.
+ *
+ * @param int   $event_id Event post ID.
+ * @param array $args     variant (sidebar|banner), button_class.
+ *
+ * @return string HTML, or '' when the event has no results to open or the
+ *                picker is turned off in Settings (callers then show the plain
+ *                Results button).
+ */
+function rsm_render_results_picker( $event_id, $args = array() ) {
+    $settings = function_exists( 'rsm_get_settings' ) ? rsm_get_settings() : array();
+    if ( isset( $settings['results_year_picker'] ) && empty( $settings['results_year_picker'] ) ) {
+        return '';
+    }
+
+    $editions = rsm_get_event_result_editions( $event_id );
+    if ( empty( $editions ) ) {
+        return '';
+    }
+
+    $args = wp_parse_args(
+        $args,
+        array(
+            'variant'      => 'sidebar',
+            'button_class' => 'rsm-summary-btn rsm-event-results-btn',
+        )
+    );
+
+    wp_enqueue_script( 'rsm-results-picker' );
+
+    $first      = $editions[0];
+    $select_id  = function_exists( 'wp_unique_id' ) ? wp_unique_id( 'rsm-results-year-' ) : 'rsm-results-year-' . absint( $event_id );
+    $year_label = __( 'Results year', 'race-series-manager' );
+    $label_text = rsm_get_setting_label( $settings, 'overview_results_label', 'Results' );
+
+    ob_start();
+    ?>
+    <div class="rsm-results-picker rsm-results-picker--<?php echo esc_attr( sanitize_html_class( $args['variant'] ) ); ?>" data-rsm-results-picker>
+        <?php if ( 'sidebar' === $args['variant'] && count( $editions ) > 1 ) : ?>
+            <label class="rsm-results-picker__label" for="<?php echo esc_attr( $select_id ); ?>"><?php echo esc_html( $label_text ); ?></label>
+        <?php elseif ( 'sidebar' === $args['variant'] ) : ?>
+            <span class="rsm-results-picker__label"><?php echo esc_html( $label_text ); ?></span>
+        <?php endif; ?>
+        <div class="rsm-results-picker__row">
+            <?php if ( count( $editions ) > 1 ) : ?>
+                <select id="<?php echo esc_attr( $select_id ); ?>" class="rsm-results-picker__select" aria-label="<?php echo esc_attr( $year_label ); ?>">
+                    <?php foreach ( $editions as $edition ) : ?>
+                        <option value="<?php echo esc_url( $edition['url'] ); ?>"
+                                data-label="<?php echo esc_attr( $edition['label'] ); ?>"
+                                data-kind="<?php echo esc_attr( $edition['kind'] ); ?>"
+                                data-new-tab="<?php echo $edition['new_tab'] ? '1' : '0'; ?>"><?php echo esc_html( $edition['year'] ); ?></option>
+                    <?php endforeach; ?>
+                </select>
+            <?php else : ?>
+                <span id="<?php echo esc_attr( $select_id ); ?>" class="rsm-results-picker__select rsm-results-picker__single"><?php echo esc_html( $first['year'] ); ?></span>
+            <?php endif; ?>
+            <a class="<?php echo esc_attr( $args['button_class'] ); ?> rsm-results-picker__btn rsm-results-picker__btn--<?php echo esc_attr( $first['kind'] ); ?>"
+               href="<?php echo esc_url( $first['url'] ); ?>"<?php echo $first['new_tab'] ? ' target="_blank" rel="noopener"' : ''; ?>
+               data-kind="<?php echo esc_attr( $first['kind'] ); ?>"><?php echo esc_html( $first['label'] ); ?></a>
+        </div>
+    </div>
+    <?php
+    return ob_get_clean();
+}
