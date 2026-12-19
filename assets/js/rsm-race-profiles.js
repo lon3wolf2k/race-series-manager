@@ -77,6 +77,9 @@
                 var on = Number( b.getAttribute( 'data-race-index' ) ) === index;
                 b.classList.toggle( 'is-active', on );
                 b.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
+                if ( b.classList.contains( 'rsm-rp-card' ) && b.parentNode ) {
+                    b.parentNode.classList.toggle( 'is-active', on );
+                }
             } );
 
             Array.prototype.forEach.call( panels, function ( p ) {

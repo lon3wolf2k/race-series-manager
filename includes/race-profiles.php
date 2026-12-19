@@ -473,7 +473,7 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
                     $pct   = $max_km > 0 && $item['dist_km'] > 0 ? max( 8, round( 100 * $item['dist_km'] / $max_km ) ) : 8;
                     $img   = function_exists( 'rsm_get_race_showcase_image_url' ) ? rsm_get_race_showcase_image_url( $item['id'] ) : '';
                     ?>
-                    <div class="rsm-rp-card__item" role="listitem">
+                    <div class="rsm-rp-card__item<?php echo $i === $selected ? ' is-active' : ''; ?>" role="listitem">
                         <button type="button" class="rsm-rp-card<?php echo $i === $selected ? ' is-active' : ''; ?>" data-race-index="<?php echo esc_attr( $i ); ?>" aria-pressed="<?php echo $i === $selected ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $uid ); ?>" style="--rsm-rp-bar-ratio:<?php echo esc_attr( $pct / 100 ); ?>;">
                             <span class="rsm-rp-card__img"<?php echo $img ? ' style="background-image:url(\'' . esc_url( $img ) . '\');"' : ''; ?>>
                                 <?php if ( '' !== $item['badge'] ) : ?>
@@ -488,6 +488,7 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
                                 <?php endif; ?>
                             </span>
                         </button>
+                        <a class="rsm-rp-card__link" href="<?php echo esc_url( $item['url'] ); ?>"><?php esc_html_e( 'Race details', 'race-series-manager' ); ?> &rarr;</a>
                     </div>
                 <?php endforeach; ?>
             </div>
