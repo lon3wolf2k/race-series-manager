@@ -1,0 +1,277 @@
+/* Race profiles widget: [rsm_race_profiles] and the "RS Manager: Race Profiles" widget.
+ * Colours can be changed with the bg / fill shortcode attributes or these variables. */
+.rsm-rp {
+    --rsm-rp-bg: #0f3a55;
+    --rsm-rp-text: #ffffff;
+    --rsm-rp-muted: rgba(255, 255, 255, 0.78);
+    --rsm-rp-fill: #f7941d;
+    --rsm-rp-line: #ffffff;
+    --rsm-rp-active-bg: #f7941d;
+    --rsm-rp-active-text: #10283a;
+    --rsm-rp-bar-bg: rgba(255, 255, 255, 0.12);
+    --rsm-rp-bar-border: rgba(255, 255, 255, 0.3);
+    background: var(--rsm-rp-bg);
+    color: var(--rsm-rp-text);
+    border-radius: 14px;
+    padding: 24px clamp(16px, 4vw, 36px) 28px;
+    box-sizing: border-box;
+}
+
+.rsm-rp *,
+.rsm-rp *::before,
+.rsm-rp *::after {
+    box-sizing: border-box;
+}
+
+.rsm-rp__title {
+    color: inherit;
+    margin: 0 0 12px;
+    font-size: 1.4em;
+}
+
+.rsm-rp__chart {
+    position: relative;
+    height: clamp(200px, 42vw, 340px);
+}
+
+.rsm-rp__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.rsm-rp__area {
+    fill: var(--rsm-rp-fill);
+}
+
+.rsm-rp__line {
+    fill: none;
+    stroke: var(--rsm-rp-line);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.rsm-rp__labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.rsm-rp__labels[hidden],
+.rsm-rp__ends[hidden],
+.rsm-rp__info[hidden] {
+    display: none;
+}
+
+.rsm-rp__peak {
+    position: absolute;
+    transform: translate(-50%, calc(-100% - 6px));
+    text-align: center;
+    line-height: 1.25;
+    font-size: 0.9em;
+    white-space: nowrap;
+    color: var(--rsm-rp-text);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.rsm-rp__peak.is-left {
+    transform: translate(-10%, calc(-100% - 6px));
+    text-align: left;
+}
+
+.rsm-rp__peak.is-right {
+    transform: translate(-90%, calc(-100% - 6px));
+    text-align: right;
+}
+
+.rsm-rp__peak strong,
+.rsm-rp__peak span {
+    display: block;
+}
+
+.rsm-rp__peak strong {
+    font-weight: 700;
+}
+
+.rsm-rp__empty {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 30%;
+    margin: 0;
+    text-align: center;
+    color: var(--rsm-rp-muted);
+}
+
+.rsm-rp__ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    color: var(--rsm-rp-muted);
+    font-size: 0.95em;
+}
+
+.rsm-rp__ends span:last-child {
+    text-align: right;
+}
+
+.rsm-rp__list {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.rsm-rp__list li {
+    margin: 0;
+    padding: 0;
+}
+
+.rsm-rp__race {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+    padding: 12px 16px 12px 30px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--rsm-rp-text);
+    font: inherit;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: 1.3;
+    cursor: pointer;
+    isolation: isolate;
+    transition: color 0.35s ease, padding 0.35s ease;
+}
+
+.rsm-rp__bar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--rsm-rp-bar, 10%);
+    z-index: -1;
+    border-radius: 8px;
+    background: var(--rsm-rp-bar-bg);
+    border: 1px solid var(--rsm-rp-bar-border);
+    transition: width 0.55s cubic-bezier(0.65, 0, 0.35, 1), background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.rsm-rp__race:hover .rsm-rp__bar {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.rsm-rp__race.is-active {
+    color: var(--rsm-rp-active-text);
+    /* Text turns dark once the growing bar is under it. */
+    transition: color 0.25s ease 0.3s, padding 0.35s ease;
+}
+
+.rsm-rp__race.is-active .rsm-rp__bar {
+    width: 100%;
+    background: var(--rsm-rp-active-bg);
+    border-color: var(--rsm-rp-active-bg);
+}
+
+.rsm-rp__race:focus-visible {
+    outline: 3px solid var(--rsm-rp-active-bg);
+    outline-offset: 3px;
+}
+
+.rsm-rp__name {
+    font-weight: 800;
+    font-size: 1.2em;
+}
+
+.rsm-rp__stats {
+    font-size: 1em;
+    opacity: 0.92;
+}
+
+.rsm-rp__info {
+    margin: 22px 0 0;
+    font-size: 1.1em;
+    line-height: 1.5;
+    color: var(--rsm-rp-text);
+}
+
+.rsm-rp__more {
+    color: var(--rsm-rp-fill);
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.rsm-rp__more:hover,
+.rsm-rp__more:focus {
+    text-decoration: underline;
+    color: var(--rsm-rp-fill);
+}
+
+/* Entry animation of the labels, start/finish and details of the race just chosen. */
+.rsm-rp .is-entering {
+    animation: rsm-rp-in 0.5s ease both;
+}
+
+.rsm-rp__labels.is-entering .rsm-rp__peak {
+    animation: rsm-rp-pop 0.5s ease 0.35s both;
+}
+
+@keyframes rsm-rp-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes rsm-rp-pop {
+    from {
+        opacity: 0;
+        margin-top: 10px;
+    }
+    to {
+        opacity: 1;
+        margin-top: 0;
+    }
+}
+
+.rsm-rp__labels.is-entering {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rsm-rp__race,
+    .rsm-rp__race.is-active,
+    .rsm-rp__bar {
+        transition: none;
+    }
+
+    .rsm-rp .is-entering,
+    .rsm-rp__labels.is-entering .rsm-rp__peak {
+        animation: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .rsm-rp__race {
+        padding-left: 18px;
+    }
+
+    .rsm-rp__peak {
+        font-size: 0.8em;
+    }
+}
