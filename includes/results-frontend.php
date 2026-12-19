@@ -58,6 +58,17 @@ function rsm_build_event_results_block( $event_id ) {
 
     $q = new WP_Query( $args );
 
+    // 1.43: password-protected result records stay private.
+    $q->posts = array_values(
+        array_filter(
+            $q->posts,
+            function ( $post ) {
+                return '' === $post->post_password;
+            }
+        )
+    );
+    $q->post_count = count( $q->posts );
+
     if ( function_exists( 'rsm_polylang_pick_result_translations' ) ) {
         $q->posts = rsm_polylang_pick_result_translations( $q->posts );
         $q->post_count = count( $q->posts );
@@ -241,6 +252,7 @@ add_action( 'template_redirect', 'rsm_maybe_render_event_results_page' );
 function rsm_is_event_result( $result_id, $event_id ) {
     return 'cmt_result' === get_post_type( $result_id )
         && 'publish' === get_post_status( $result_id )
+        && '' === get_post_field( 'post_password', $result_id )
         && in_array(
             absint( get_post_meta( $result_id, '_rsm_res_event_id', true ) ),
             function_exists( 'rsm_get_event_translation_ids' ) ? rsm_get_event_translation_ids( $event_id ) : array( absint( $event_id ) ),
@@ -333,7 +345,13 @@ function rsm_get_event_result_posts( $event_id ) {
         )
     );
 
-    $posts = $q->posts;
+    // 1.43: password-protected result records stay private.
+    $posts = array_filter(
+        $q->posts,
+        function ( $post ) {
+            return '' === $post->post_password;
+        }
+    );
     if ( function_exists( 'rsm_polylang_pick_result_translations' ) ) {
         $posts = rsm_polylang_pick_result_translations( $posts );
     }

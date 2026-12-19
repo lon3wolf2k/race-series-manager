@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.42
+- **Version:** 1.43
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -63,6 +63,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Changelog
 
+- **1.43** – Security check: password-protected Results records no longer appear in the results list, the year dropdown or the results table page. A race whose event is not public (draft, private, scheduled or with a password) no longer shows that event's title, links and buttons on the race page, and the PDF booklet leaves out that event's schedule, contact and logo (the booklet is cached for everyone).
 - **1.42** – The year dropdown moved to the results page: the Results button on event pages, race pages, `[rsm_event_overview]` and the event banner is the plain button again, and the results page it opens shows a dropdown with the years and one button beside it (*Open results page* or *Open results PDF*, following the chosen year) instead of a long list of every year. A results table opened from there stays in the same tab. Setting *Results year dropdown* unchecked = the old list.
 - **1.41** – Results year dropdown: instead of a plain Results button, event pages, race pages, `[rsm_event_overview]` and the event banner show a dropdown with the years that have results and a button beside it. The button changes with the chosen year: *Open results page* when that year has a CSV results table (or an external results link), *Open results PDF* when it only has a PDF. With one year there is no dropdown, only the year and the button. Turn it off under Settings (*Results year dropdown*) to get the old Results button that opens the list of all years.
 - **1.40** – Race profiles widget is now compact by default, about the height of the event banner: race buttons on the left with a thin distance bar (the chosen race's bar fills its button), a low profile on the right with one-line summit labels. On phones the profile sits on top, buttons show race names only and distance/D+ move to the line below. The earlier tall panel is still available with `size="large"`.

@@ -84,6 +84,10 @@ while ( have_posts() ) :
 
     // Συνδεδεμένο event
     $event_id    = get_post_meta( $race_id, '_rsm_race_event_id', true );
+    // 1.43: no title, links or buttons of an event the visitor cannot see.
+    if ( $event_id && function_exists( 'rsm_post_is_viewable' ) && ! rsm_post_is_viewable( $event_id, 'cmt_event' ) ) {
+        $event_id = 0;
+    }
     $event_link  = $event_id ? get_permalink( $event_id ) : '';
     $event_title = $event_id ? get_the_title( $event_id ) : '';
 
