@@ -2871,3 +2871,11 @@ msgstr "Κάτω από τα κουμπιά του banner, εμφανίζετα�
 #: includes/widgets.php
 msgid "Other events"
 msgstr "Άλλοι αγώνες"
+
+#: includes/flatsome-ux-builder.php
+msgid "Compact (banner height)"
+msgstr "Μικρό (ύψος banner)"
+
+#: includes/flatsome-ux-builder.php
+msgid "Large"
+msgstr "Μεγάλο"

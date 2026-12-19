@@ -141,6 +141,15 @@ function rsm_ux_builder_elements() {
                     'description' => __( 'Hex colour such as #f7941d. Empty: default.', 'race-series-manager' ),
                     'default'     => '',
                 ),
+                'size'  => array(
+                    'type'    => 'select',
+                    'heading' => __( 'Size', 'race-series-manager' ),
+                    'default' => 'compact',
+                    'options' => array(
+                        'compact' => __( 'Compact (banner height)', 'race-series-manager' ),
+                        'large'   => __( 'Large', 'race-series-manager' ),
+                    ),
+                ),
             ),
         ),
         'rsm_event_banner'   => array(

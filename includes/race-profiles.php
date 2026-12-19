@@ -264,7 +264,8 @@ function rsm_race_profiles_context_event() {
  * Markup of the race profiles widget.
  *
  * @param int   $event_id Event post ID.
- * @param array $args     title, race (ID selected first), bg, fill (hex colours).
+ * @param array $args     title, race (ID selected first), bg, fill (hex colours),
+ *                        size (compact = banner height, large = tall panel).
  *
  * @return string
  */
@@ -276,6 +277,7 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
             'race'  => 0,
             'bg'    => '',
             'fill'  => '',
+            'size'  => 'compact',
         )
     );
 
@@ -349,11 +351,12 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
 
     ob_start();
     ?>
-    <div class="rsm-rp" id="<?php echo esc_attr( $uid ); ?>" data-rsm-race-profiles<?php echo $style ? ' style="' . esc_attr( $style ) . '"' : ''; ?>>
+    <div class="rsm-rp<?php echo 'large' === $args['size'] ? ' rsm-rp--large' : ''; ?>" id="<?php echo esc_attr( $uid ); ?>" data-rsm-race-profiles<?php echo $style ? ' style="' . esc_attr( $style ) . '"' : ''; ?>>
         <?php if ( '' !== $args['title'] ) : ?>
             <h2 class="rsm-rp__title"><?php echo esc_html( $args['title'] ); ?></h2>
         <?php endif; ?>
 
+        <div class="rsm-rp__plot">
         <div class="rsm-rp__chart">
             <svg class="rsm-rp__svg" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <path class="rsm-rp__area" d="<?php echo esc_attr( $area_d ); ?>"></path>
@@ -402,7 +405,9 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
                 </span>
             </div>
         <?php endforeach; ?>
+        </div>
 
+        <div class="rsm-rp__side">
         <ul class="rsm-rp__list" role="list">
             <?php foreach ( $items as $i => $item ) : ?>
                 <?php
@@ -410,7 +415,7 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
                 $pct   = $max_km > 0 && $item['dist_km'] > 0 ? max( 8, round( 100 * $item['dist_km'] / $max_km ) ) : 8;
                 ?>
                 <li>
-                    <button type="button" class="rsm-rp__race<?php echo $i === $selected ? ' is-active' : ''; ?>" data-race-index="<?php echo esc_attr( $i ); ?>" aria-pressed="<?php echo $i === $selected ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $uid ); ?>" style="--rsm-rp-bar:<?php echo esc_attr( $pct ); ?>%;">
+                    <button type="button" class="rsm-rp__race<?php echo $i === $selected ? ' is-active' : ''; ?>" data-race-index="<?php echo esc_attr( $i ); ?>" aria-pressed="<?php echo $i === $selected ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $uid ); ?>" style="--rsm-rp-bar:<?php echo esc_attr( $pct ); ?>%;--rsm-rp-bar-ratio:<?php echo esc_attr( $pct / 100 ); ?>;">
                         <span class="rsm-rp__bar" aria-hidden="true"></span>
                         <span class="rsm-rp__name"><?php echo esc_html( $item['title'] ); ?></span>
                         <?php if ( '' !== $stats ) : ?>
@@ -441,10 +446,15 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
             ?>
             <p class="rsm-rp__info" data-race-index="<?php echo esc_attr( $i ); ?>"<?php echo $i === $selected ? '' : ' hidden'; ?>>
                 <strong><?php echo esc_html( $item['title'] ); ?>:</strong>
+                <?php $info_stats = implode( ', ', array_filter( array( $item['distance'], $item['elev'] ) ) ); ?>
+                <?php if ( '' !== $info_stats ) : ?>
+                    <span class="rsm-rp__info-stats"><?php echo esc_html( $info_stats ); ?> · </span>
+                <?php endif; ?>
                 <?php echo esc_html( $parts ? implode( ' · ', $parts ) . '.' : '' ); ?>
                 <a class="rsm-rp__more" href="<?php echo esc_url( $item['url'] ); ?>"><?php esc_html_e( 'Race details', 'race-series-manager' ); ?> &rarr;</a>
             </p>
         <?php endforeach; ?>
+        </div>
     </div>
     <?php
 
@@ -452,7 +462,7 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
 }
 
 /**
- * SHORTCODE: [rsm_race_profiles event="123" race="456" title="..." bg="#0f3a55" fill="#f7941d"]
+ * SHORTCODE: [rsm_race_profiles event="123" race="456" title="..." bg="#0f3a55" fill="#f7941d" size="compact|large"]
  *
  * event: ID or slug; empty = the event being viewed (or the event of the race being viewed).
  * race:  race shown first (default: the first race in the list).
@@ -469,6 +479,7 @@ function rsm_race_profiles_shortcode( $atts ) {
             'title' => '',
             'bg'    => '',
             'fill'  => '',
+            'size'  => 'compact',
         ),
         $atts,
         'rsm_race_profiles'
@@ -486,6 +497,7 @@ function rsm_race_profiles_shortcode( $atts ) {
             'race'  => '' !== $atts['race'] ? rsm_resolve_race_id( $atts['race'] ) : 0,
             'bg'    => $atts['bg'],
             'fill'  => $atts['fill'],
+            'size'  => 'large' === $atts['size'] ? 'large' : 'compact',
         )
     );
 }

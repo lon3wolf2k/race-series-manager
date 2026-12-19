@@ -218,6 +218,200 @@
     color: var(--rsm-rp-fill);
 }
 
+/* ---------------------------------------------------------------------------
+ * Layout. Default (compact): about the height of the event banner, race
+ * buttons on the left and a low profile on the right; on phones the profile
+ * sits above a row of race buttons. size="large": tall panel, races as rows.
+ * ------------------------------------------------------------------------- */
+.rsm-rp:not(.rsm-rp--large) {
+    display: grid;
+    grid-template-columns: minmax(240px, 2fr) minmax(0, 3fr);
+    grid-template-areas:
+        "title plot"
+        "side  plot";
+    grid-template-rows: auto 1fr;
+    column-gap: 28px;
+    align-items: start;
+    padding: 20px 24px;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__title {
+    grid-area: title;
+    margin: 0 0 10px;
+    font-size: 1.15em;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__plot {
+    grid-area: plot;
+    align-self: center;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__side {
+    grid-area: side;
+    min-width: 0;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__chart {
+    height: 130px;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__ends {
+    margin-top: 6px;
+    font-size: 0.85em;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__peak {
+    font-size: 0.8em;
+    transform: translate(-50%, calc(-100% - 4px));
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__peak.is-left {
+    transform: translate(-10%, calc(-100% - 4px));
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__peak.is-right {
+    transform: translate(-90%, calc(-100% - 4px));
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__peak strong,
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__peak span {
+    display: inline;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__peak span::before {
+    content: " · ";
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__empty {
+    bottom: 20%;
+    font-size: 0.9em;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__race {
+    width: auto;
+    min-height: 0;
+    padding: 8px 14px 11px;
+    border-radius: 999px;
+    gap: 2px 8px;
+    border: 1px solid var(--rsm-rp-bar-border);
+    background: var(--rsm-rp-bar-bg);
+    overflow: hidden;
+}
+
+/* Thin bar at the bottom of each button: length = race distance. */
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__bar {
+    top: auto;
+    left: 14px;
+    right: auto;
+    bottom: 4px;
+    height: 3px;
+    width: calc((100% - 28px) * var(--rsm-rp-bar-ratio, 0.1));
+    border: 0;
+    border-radius: 3px;
+    background: var(--rsm-rp-fill);
+    opacity: 0.85;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__race:hover .rsm-rp__bar {
+    background: var(--rsm-rp-fill);
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__race.is-active {
+    padding-left: 14px;
+    border-color: var(--rsm-rp-active-bg);
+}
+
+/* Chosen race: the bar grows into the button's background. */
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__race.is-active .rsm-rp__bar {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    opacity: 1;
+    background: var(--rsm-rp-active-bg);
+    transition: width 0.45s cubic-bezier(0.65, 0, 0.35, 1), height 0.35s cubic-bezier(0.65, 0, 0.35, 1) 0.1s, left 0.3s ease, bottom 0.3s ease, border-radius 0.3s ease;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__name {
+    font-size: 1em;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__stats {
+    font-size: 0.85em;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__info {
+    margin: 12px 0 0;
+    font-size: 0.92em;
+    line-height: 1.45;
+    color: var(--rsm-rp-muted);
+}
+
+.rsm-rp__info-stats {
+    display: none;
+}
+
+.rsm-rp:not(.rsm-rp--large) .rsm-rp__info strong {
+    color: var(--rsm-rp-text);
+}
+
+@media (max-width: 760px) {
+    .rsm-rp:not(.rsm-rp--large) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "title"
+            "plot"
+            "side";
+        grid-template-rows: auto;
+        padding: 16px;
+    }
+
+    .rsm-rp:not(.rsm-rp--large) .rsm-rp__chart {
+        height: 105px;
+    }
+
+    .rsm-rp:not(.rsm-rp--large) .rsm-rp__list {
+        margin-top: 12px;
+        gap: 6px;
+    }
+
+    /* Phones: race names only on the buttons; distance and D+ go to the line below. */
+    .rsm-rp:not(.rsm-rp--large) .rsm-rp__race .rsm-rp__stats {
+        display: none;
+    }
+
+    .rsm-rp:not(.rsm-rp--large) .rsm-rp__race {
+        padding: 6px 12px 9px;
+        font-size: 0.88em;
+        white-space: nowrap;
+    }
+
+    .rsm-rp:not(.rsm-rp--large) .rsm-rp__bar {
+        left: 12px;
+        width: calc((100% - 24px) * var(--rsm-rp-bar-ratio, 0.1));
+    }
+
+    .rsm-rp:not(.rsm-rp--large) .rsm-rp__race.is-active {
+        padding-left: 12px;
+    }
+
+    .rsm-rp:not(.rsm-rp--large) .rsm-rp__info-stats {
+        display: inline;
+    }
+
+    .rsm-rp:not(.rsm-rp--large) .rsm-rp__info {
+        margin-top: 10px;
+    }
+}
+
 /* Entry animation of the labels, start/finish and details of the race just chosen. */
 .rsm-rp .is-entering {
     animation: rsm-rp-in 0.5s ease both;
