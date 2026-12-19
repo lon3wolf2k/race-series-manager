@@ -89,7 +89,7 @@ function rsm_render_help_page() {
     $content .= '<ul>';
     $content .= '<li>' . esc_html__( 'On a Result, paste or load the CSV exported from your timing system (first row = column names). Visitors get a searchable table with race, category and gender filters.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'Place a results table anywhere with the [rsm_results_table id="123"] shortcode.', 'race-series-manager' ) . '</li>';
-    $content .= '<li>' . esc_html__( 'The Results button is a year dropdown with a button beside it (Settings → Results year dropdown). The button follows the chosen year: “Open results page” when that year has a CSV results table or an external results link, “Open results PDF” when it only has a PDF.', 'race-series-manager' ) . '</li>';
+    $content .= '<li>' . esc_html__( 'The results page (opened by the Results button) shows a year dropdown with one button beside it instead of a list of every year (Settings → Results year dropdown). The button follows the chosen year: “Open results page” when that year has a CSV results table or an external results link, “Open results PDF” when it only has a PDF.', 'race-series-manager' ) . '</li>';
     $content .= '<li>' . esc_html__( 'With Polylang, tick Results under Languages → Settings → Custom post types to translate them. The results page shows each result in the visitor’s language, or the original when it has no translation.', 'race-series-manager' ) . '</li>';
     $content .= '</ul>';
 

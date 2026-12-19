@@ -459,7 +459,7 @@ function rsm_register_settings() {
         'rsm_overview_settings',
         array(
             'name'        => 'results_year_picker',
-            'description' => esc_html__( 'Instead of the Results button, show a dropdown with the years that have results and a button beside it. The button follows the chosen year: "Open results page" when that year has a CSV results table (or an external results link), "Open results PDF" when it only has a PDF. Shown on event and race pages, [rsm_event_overview] and the event banner. Unchecked: the Results button opens the list of all years.', 'race-series-manager' ),
+            'description' => esc_html__( 'On the results page (opened by the Results button), show a dropdown with the years that have results and one button beside it, instead of a list of every year. The button follows the chosen year: "Open results page" when that year has a CSV results table (or an external results link), "Open results PDF" when it only has a PDF. Unchecked: the results page lists every year.', 'race-series-manager' ),
         )
     );
 

@@ -2889,9 +2889,13 @@ msgid "Results year dropdown"
 msgstr "Λίστα χρονιών στα αποτελέσματα"
 
 #: includes/settings.php
-msgid "Instead of the Results button, show a dropdown with the years that have results and a button beside it. The button follows the chosen year: \"Open results page\" when that year has a CSV results table (or an external results link), \"Open results PDF\" when it only has a PDF. Shown on event and race pages, [rsm_event_overview] and the event banner. Unchecked: the Results button opens the list of all years."
-msgstr "Αντί για το κουμπί Αποτελέσματα, εμφανίζεται λίστα με τις χρονιές που έχουν αποτελέσματα και δίπλα ένα κουμπί. Το κουμπί αλλάζει ανάλογα με τη χρονιά: «Άνοιγμα σελίδας αποτελεσμάτων» όταν η χρονιά έχει πίνακα αποτελεσμάτων CSV (ή εξωτερικό σύνδεσμο αποτελεσμάτων), «Άνοιγμα PDF αποτελεσμάτων» όταν έχει μόνο PDF. Εμφανίζεται στις σελίδες εκδήλωσης και αγώνα, στο [rsm_event_overview] και στο banner εκδήλωσης. Χωρίς τικ: το κουμπί Αποτελέσματα ανοίγει τη λίστα με όλες τις χρονιές."
+msgid "On the results page (opened by the Results button), show a dropdown with the years that have results and one button beside it, instead of a list of every year. The button follows the chosen year: \"Open results page\" when that year has a CSV results table (or an external results link), \"Open results PDF\" when it only has a PDF. Unchecked: the results page lists every year."
+msgstr "Στη σελίδα αποτελεσμάτων (που ανοίγει το κουμπί Αποτελέσματα) εμφανίζεται λίστα με τις χρονιές που έχουν αποτελέσματα και δίπλα ένα κουμπί, αντί για κατάλογο με όλες τις χρονιές. Το κουμπί αλλάζει ανάλογα με τη χρονιά: «Άνοιγμα σελίδας αποτελεσμάτων» όταν η χρονιά έχει πίνακα αποτελεσμάτων CSV (ή εξωτερικό σύνδεσμο αποτελεσμάτων), «Άνοιγμα PDF αποτελεσμάτων» όταν έχει μόνο PDF. Χωρίς τικ: η σελίδα αποτελεσμάτων δείχνει όλες τις χρονιές σε κατάλογο."
 
 #: includes/admin-help.php
-msgid "The Results button is a year dropdown with a button beside it (Settings → Results year dropdown). The button follows the chosen year: “Open results page” when that year has a CSV results table or an external results link, “Open results PDF” when it only has a PDF."
-msgstr "Το κουμπί Αποτελέσματα είναι λίστα χρονιών με ένα κουμπί δίπλα (Ρυθμίσεις → Λίστα χρονιών στα αποτελέσματα). Το κουμπί αλλάζει ανάλογα με τη χρονιά που διαλέγετε: «Άνοιγμα σελίδας αποτελεσμάτων» όταν η χρονιά έχει πίνακα αποτελεσμάτων CSV ή εξωτερικό σύνδεσμο, «Άνοιγμα PDF αποτελεσμάτων» όταν έχει μόνο PDF."
+msgid "The results page (opened by the Results button) shows a year dropdown with one button beside it instead of a list of every year (Settings → Results year dropdown). The button follows the chosen year: “Open results page” when that year has a CSV results table or an external results link, “Open results PDF” when it only has a PDF."
+msgstr "Η σελίδα αποτελεσμάτων (που ανοίγει το κουμπί Αποτελέσματα) δείχνει λίστα χρονιών με ένα κουμπί δίπλα αντί για κατάλογο με όλες τις χρονιές (Ρυθμίσεις → Λίστα χρονιών στα αποτελέσματα). Το κουμπί αλλάζει ανάλογα με τη χρονιά που διαλέγετε: «Άνοιγμα σελίδας αποτελεσμάτων» όταν η χρονιά έχει πίνακα αποτελεσμάτων CSV ή εξωτερικό σύνδεσμο, «Άνοιγμα PDF αποτελεσμάτων» όταν έχει μόνο PDF."
+
+#: includes/results-frontend.php
+msgid "Choose a year. The button opens that year's results page or results PDF."
+msgstr "Διαλέξτε χρονιά. Το κουμπί ανοίγει τη σελίδα ή το PDF των αποτελεσμάτων της."
