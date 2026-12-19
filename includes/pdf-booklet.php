@@ -398,6 +398,12 @@ function rsm_build_race_booklet_html( $race_id ) {
     $elev_chart_id  = get_post_meta( $race_id, '_rsm_race_elev_chart_id', true );
     $event_id       = get_post_meta( $race_id, '_rsm_race_event_id', true );
 
+    // 1.43: the booklet is cached in a public folder, so it never shows an
+    // event that is not public (draft, private, scheduled or with a password).
+    if ( $event_id && ! rsm_booklet_event_is_public( $event_id ) ) {
+        $event_id = 0;
+    }
+
     // Event-level data.
     $event_logo_src   = '';
     $event_schedule   = '';
@@ -723,4 +729,22 @@ function rsm_build_race_booklet_html( $race_id ) {
 </html>
     <?php
     return ob_get_clean();
+}
+
+/**
+ * Whether an event may appear in a booklet: published, publicly viewable and
+ * without a password, whoever is logged in (the PDF is cached for everyone).
+ *
+ * @param int $event_id Event post ID.
+ *
+ * @return bool
+ */
+function rsm_booklet_event_is_public( $event_id ) {
+    $event = get_post( absint( $event_id ) );
+
+    return $event
+        && 'cmt_event' === $event->post_type
+        && 'publish' === $event->post_status
+        && '' === $event->post_password
+        && is_post_publicly_viewable( $event );
 }
