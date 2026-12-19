@@ -4,7 +4,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Version & author
 
-- **Version:** 1.38
+- **Version:** 1.39
 - **Author:** lon3wolf (lon3wolf2k@gmail.com)
 
 ## Key features
@@ -62,6 +62,7 @@ Race Series Manager is a lightweight WordPress plugin for organizing and display
 
 ## Changelog
 
+- **1.39** – Event banner *Other events* buttons are now the same size as the action buttons (Registration etc.); on phones they stack one per row, full width, name left and date right.
 - **1.38** – New *Race profiles* widget and shortcode `[rsm_race_profiles]`: one elevation profile with the event's races listed below it. Tapping a race morphs the profile into that race's GPX profile (shared height scale, so shorter races look smaller), with an animated bar, start and finish names from the race data (*Start location*, *Finish location*), the highest summits labelled with the aid-station name typed at that KM, and a line with start/finish, date, time and cut-off. Also a Flatsome UX Builder element. Greek translation.
 - **1.37** – Event banner: Registration is the first button, solid red with white text; Gallery button hidden on the banner (setting *Show Gallery button on the event banner*); new *Other events* row below the buttons with a button per other event (title + date, e.g. 14/9), ordered by the event Order field then date (settings *Show other events on the event banner*, *Banner other events heading*, translatable with Polylang). Race showcase cards: race name in bold dark text that theme rules (e.g. Flatsome dark sections) can no longer turn white. Greek translation.
 - **1.36** – Flatsome UX Builder: the plugin's seven shortcodes are UX Builder elements (group *Race Series Manager*) with settings fields and dropdowns for event, race and Results. Loaded only when Flatsome's builder runs; shortcodes unchanged. Greek translation.
