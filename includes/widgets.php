@@ -394,10 +394,7 @@ function rsm_get_event_banner_markup( $event_id, $title = '' ) {
                             <?php echo esc_html( $live_label ); ?>
                         </a>
                     <?php endif; ?>
-                    <?php $rsm_results_picker = ( $results_url && function_exists( 'rsm_render_results_picker' ) ) ? rsm_render_results_picker( $event_id, array( 'variant' => 'banner', 'button_class' => 'rsm-banner-btn' ) ) : ''; ?>
-                    <?php if ( $rsm_results_picker ) : ?>
-                        <?php echo $rsm_results_picker; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
-                    <?php elseif ( $results_url ) : ?>
+                    <?php if ( $results_url ) : ?>
                         <a class="rsm-banner-btn" href="<?php echo esc_url( $results_url ); ?>"<?php echo $target_attr; ?>>
                             <?php echo esc_html( $results_label ); ?>
                         </a>

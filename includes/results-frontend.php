@@ -97,7 +97,18 @@ function rsm_build_event_results_block( $event_id ) {
             ?>
         </h1>
 
-        <?php if ( $q->have_posts() ) : ?>
+        <?php
+        // 1.42: a year dropdown with one button instead of a long list of years.
+        $year_picker = ( $q->have_posts() && function_exists( 'rsm_render_results_picker' ) )
+            ? rsm_render_results_picker( $event_id, array( 'variant' => 'page', 'button_class' => 'rsm-btn' ) )
+            : '';
+        ?>
+        <?php if ( $year_picker ) : ?>
+            <p class="rsm-event-results-intro">
+                <?php esc_html_e( 'Choose a year. The button opens that year\'s results page or results PDF.', 'race-series-manager' ); ?>
+            </p>
+            <?php echo $year_picker; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+        <?php elseif ( $q->have_posts() ) : ?>
             <p class="rsm-event-results-intro">
                 <?php esc_html_e( 'Select an edition/year to view the full results file or external results page.', 'race-series-manager' ); ?>
             </p>
@@ -288,7 +299,7 @@ function rsm_build_result_table_page( $result_id, $event_id ) {
 }
 
 // -----------------------------------------------------------------------------
-// Results year picker (1.41)
+// Results year picker (1.41; on the results page since 1.42)
 // -----------------------------------------------------------------------------
 
 /**
@@ -400,11 +411,11 @@ function rsm_get_event_result_editions( $event_id ) {
  * the results page for CSV results, otherwise the results link or the PDF.
  *
  * @param int   $event_id Event post ID.
- * @param array $args     variant (sidebar|banner), button_class.
+ * @param array $args     variant (page|sidebar|banner|inline), button_class.
  *
  * @return string HTML, or '' when the event has no results to open or the
- *                picker is turned off in Settings (callers then show the plain
- *                Results button).
+ *                picker is turned off in Settings (the results page then shows
+ *                the list of all years).
  */
 function rsm_render_results_picker( $event_id, $args = array() ) {
     $settings = function_exists( 'rsm_get_settings' ) ? rsm_get_settings() : array();
@@ -427,17 +438,26 @@ function rsm_render_results_picker( $event_id, $args = array() ) {
 
     wp_enqueue_script( 'rsm-results-picker' );
 
+    // On the results page itself, a results table opens in the same tab.
+    if ( 'page' === $args['variant'] ) {
+        foreach ( $editions as $i => $edition ) {
+            if ( 'table' === $edition['kind'] ) {
+                $editions[ $i ]['new_tab'] = false;
+            }
+        }
+    }
+
     $first      = $editions[0];
     $select_id  = function_exists( 'wp_unique_id' ) ? wp_unique_id( 'rsm-results-year-' ) : 'rsm-results-year-' . absint( $event_id );
     $year_label = __( 'Results year', 'race-series-manager' );
-    $label_text = rsm_get_setting_label( $settings, 'overview_results_label', 'Results' );
+    $label_text = 'page' === $args['variant'] ? $year_label : rsm_get_setting_label( $settings, 'overview_results_label', 'Results' );
 
     ob_start();
     ?>
     <div class="rsm-results-picker rsm-results-picker--<?php echo esc_attr( sanitize_html_class( $args['variant'] ) ); ?>" data-rsm-results-picker>
-        <?php if ( 'sidebar' === $args['variant'] && count( $editions ) > 1 ) : ?>
+        <?php if ( in_array( $args['variant'], array( 'sidebar', 'page' ), true ) && count( $editions ) > 1 ) : ?>
             <label class="rsm-results-picker__label" for="<?php echo esc_attr( $select_id ); ?>"><?php echo esc_html( $label_text ); ?></label>
-        <?php elseif ( 'sidebar' === $args['variant'] ) : ?>
+        <?php elseif ( in_array( $args['variant'], array( 'sidebar', 'page' ), true ) ) : ?>
             <span class="rsm-results-picker__label"><?php echo esc_html( $label_text ); ?></span>
         <?php endif; ?>
         <div class="rsm-results-picker__row">

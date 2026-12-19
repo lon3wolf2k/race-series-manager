@@ -562,10 +562,7 @@ while ( have_posts() ) :
                         </a>
                     <?php endif; ?>
 
-                    <?php $rsm_results_picker = ( $results_url && function_exists( 'rsm_render_results_picker' ) ) ? rsm_render_results_picker( $event_id ) : ''; ?>
-                    <?php if ( $rsm_results_picker ) : ?>
-                        <?php echo $rsm_results_picker; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
-                    <?php elseif ( $results_url ) : ?>
+                    <?php if ( $results_url ) : ?>
                         <a href="<?php echo esc_url( $results_url ); ?>"
                            class="rsm-summary-btn rsm-event-results-btn"<?php echo rsm_action_link_target_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed string. ?>>
                             <?php esc_html_e( 'Results', 'race-series-manager' ); ?>
