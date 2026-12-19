@@ -469,3 +469,288 @@
         font-size: 0.8em;
     }
 }
+
+/* ---------------------------------------------------------------------------
+ * Race profiles + cards ([rsm_race_profiles_cards]): one block, the profile
+ * and the chosen race's details on top, a photo card per race below. The
+ * cards are the race buttons. On phones the cards scroll sideways.
+ * ------------------------------------------------------------------------- */
+.rsm-rp.rsm-rp--cards {
+    grid-template-areas:
+        "title plot"
+        "side  plot"
+        "cards cards";
+    grid-template-rows: auto 1fr auto;
+    padding: 24px;
+}
+
+.rsm-rp--cards .rsm-rp__side {
+    align-self: center;
+}
+
+.rsm-rp.rsm-rp--cards .rsm-rp__chart {
+    height: 150px;
+}
+
+.rsm-rp.rsm-rp--cards .rsm-rp__info {
+    margin: 0;
+    font-size: 0.95em;
+}
+
+.rsm-rp--cards .rsm-rp__info-title {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 1.6em;
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+.rsm-rp--cards .rsm-rp__colon {
+    display: none;
+}
+
+.rsm-rp.rsm-rp--cards .rsm-rp__info-stats {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--rsm-rp-fill);
+    font-weight: 700;
+    font-size: 1.05em;
+}
+
+.rsm-rp--cards .rsm-rp__sep {
+    display: none;
+}
+
+.rsm-rp--cards .rsm-rp__more {
+    display: table;
+    margin-top: 12px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--rsm-rp-fill);
+    color: var(--rsm-rp-active-text);
+    text-decoration: none;
+}
+
+.rsm-rp--cards .rsm-rp__more:hover,
+.rsm-rp--cards .rsm-rp__more:focus {
+    color: var(--rsm-rp-active-text);
+    text-decoration: none;
+    filter: brightness(1.08);
+}
+
+.rsm-rp__cards {
+    grid-area: cards;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.rsm-rp-card__item {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    min-width: 0;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--rsm-rp-bar-bg);
+    transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rsm-rp-card__item:hover {
+    transform: translateY(-3px);
+}
+
+.rsm-rp-card__item.is-active {
+    border-color: var(--rsm-rp-active-bg);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.rsm-rp-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--rsm-rp-text);
+    font: inherit;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    cursor: pointer;
+}
+
+.rsm-rp-card:focus-visible {
+    outline: 3px solid var(--rsm-rp-fill);
+    outline-offset: -3px;
+}
+
+/* Race details link at the bottom of each card. */
+.rsm-rp .rsm-rp-card__link {
+    display: block;
+    margin: 10px 14px 14px;
+    padding: 8px 12px;
+    border: 1px solid var(--rsm-rp-bar-border);
+    border-radius: 999px;
+    color: var(--rsm-rp-text);
+    font-size: 0.85em;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.rsm-rp .rsm-rp-card__link:hover,
+.rsm-rp .rsm-rp-card__link:focus {
+    background: var(--rsm-rp-fill);
+    border-color: var(--rsm-rp-fill);
+    color: var(--rsm-rp-active-text);
+    text-decoration: none;
+}
+
+.rsm-rp-card__img {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    background-color: rgba(255, 255, 255, 0.08);
+    background-size: cover;
+    background-position: center;
+    filter: saturate(0.75) brightness(0.8);
+    transition: filter 0.35s ease;
+}
+
+.rsm-rp-card:hover .rsm-rp-card__img,
+.rsm-rp-card.is-active .rsm-rp-card__img {
+    filter: none;
+}
+
+.rsm-rp-card__date {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: var(--rsm-rp-bg);
+    color: var(--rsm-rp-text);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.rsm-rp-card__body {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    padding: 11px 14px 15px;
+    isolation: isolate;
+    flex: 1 1 auto;
+    transition: color 0.25s ease;
+}
+
+.rsm-rp-card.is-active .rsm-rp-card__body {
+    color: var(--rsm-rp-active-text);
+    transition: color 0.25s ease 0.25s;
+}
+
+/* Thin bar = race distance; it fills the card text area when chosen. */
+.rsm-rp-card__bar {
+    position: absolute;
+    left: 14px;
+    bottom: 6px;
+    z-index: -1;
+    width: calc((100% - 28px) * var(--rsm-rp-bar-ratio, 0.1));
+    height: 3px;
+    border-radius: 3px;
+    background: var(--rsm-rp-fill);
+    transition: all 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.rsm-rp-card.is-active .rsm-rp-card__bar {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    background: var(--rsm-rp-active-bg);
+}
+
+.rsm-rp-card__name {
+    font-weight: 800;
+    font-size: 1.08em;
+    line-height: 1.25;
+}
+
+.rsm-rp-card__stats {
+    font-size: 0.88em;
+    opacity: 0.9;
+}
+
+@media (max-width: 760px) {
+    .rsm-rp.rsm-rp--cards {
+        grid-template-areas:
+            "title"
+            "plot"
+            "side"
+            "cards";
+        grid-template-rows: auto;
+        padding: 16px;
+    }
+
+    .rsm-rp.rsm-rp--cards .rsm-rp__chart {
+        height: 120px;
+    }
+
+    .rsm-rp.rsm-rp--cards .rsm-rp__side {
+        margin-top: 12px;
+    }
+
+    .rsm-rp--cards .rsm-rp__info-title {
+        font-size: 1.35em;
+    }
+
+    /* Cards in one row that scrolls sideways, next card peeking in. */
+    .rsm-rp__cards {
+        display: flex;
+        gap: 10px;
+        margin: 16px -16px 0;
+        padding: 2px 16px 6px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 16px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .rsm-rp__cards::-webkit-scrollbar {
+        display: none;
+    }
+
+    .rsm-rp-card__item {
+        flex: 0 0 62%;
+        scroll-snap-align: start;
+    }
+
+    .rsm-rp-card__img {
+        aspect-ratio: 16 / 9;
+    }
+
+    .rsm-rp-card__item:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rsm-rp-card__item,
+    .rsm-rp-card,
+    .rsm-rp-card__img,
+    .rsm-rp-card__body,
+    .rsm-rp-card.is-active .rsm-rp-card__body,
+    .rsm-rp-card__bar {
+        transition: none;
+    }
+}

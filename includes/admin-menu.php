@@ -173,6 +173,7 @@ function rsm_render_admin_home() {
         array( '[rsm_race_link id="456"]', __( 'Output a link to a specific race.', 'race-series-manager' ) ),
         array( '[rsm_race_showcase event="123" count="4" title="Featured races"]', __( 'Embed the race showcase grid used by the widget.', 'race-series-manager' ) ),
         array( '[rsm_race_profiles event="123"]', __( 'One elevation profile with the event’s races; tap a race to see its profile.', 'race-series-manager' ) ),
+        array( '[rsm_race_profiles_cards event="123"]', __( 'Race profile and race cards in one block; tap a card to see its profile.', 'race-series-manager' ) ),
         array( '[rsm_event_banner event="123" title="Race weekend"]', __( 'Render the countdown banner with Registration / Participants / Live buttons.', 'race-series-manager' ) ),
         array( '[rsm_events show="upcoming" limit="6"]', __( 'List all events as cards (the same cards as the /events/ page). show = all, upcoming or past.', 'race-series-manager' ) ),
     );

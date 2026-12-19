@@ -45,6 +45,10 @@ function rsm_render_event_shortcode_box( $post ) {
             'code'  => sprintf( '[rsm_race_profiles event="%d"]', $event_id ),
         ),
         array(
+            'label' => esc_html__( 'Race profiles & cards', 'race-series-manager' ),
+            'code'  => sprintf( '[rsm_race_profiles_cards event="%d"]', $event_id ),
+        ),
+        array(
             'label' => esc_html__( 'Event link', 'race-series-manager' ),
             'code'  => sprintf( '[rsm_event_link event="%d"]', $event_id ),
         ),

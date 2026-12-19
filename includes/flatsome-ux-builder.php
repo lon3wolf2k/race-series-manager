@@ -152,6 +152,33 @@ function rsm_ux_builder_elements() {
                 ),
             ),
         ),
+        'rsm_race_profiles_cards' => array(
+            'name'    => __( 'RSM Race profiles & cards', 'race-series-manager' ),
+            'options' => array(
+                'event' => array_merge(
+                    $event_option,
+                    array( 'description' => __( 'Empty: the event of the page being viewed.', 'race-series-manager' ) )
+                ),
+                'title' => array(
+                    'type'        => 'textfield',
+                    'heading'     => __( 'Title', 'race-series-manager' ),
+                    'description' => __( 'Leave empty for no title.', 'race-series-manager' ),
+                    'default'     => '',
+                ),
+                'bg'    => array(
+                    'type'        => 'textfield',
+                    'heading'     => __( 'Background colour', 'race-series-manager' ),
+                    'description' => __( 'Hex colour such as #0f3a55. Empty: default.', 'race-series-manager' ),
+                    'default'     => '',
+                ),
+                'fill'  => array(
+                    'type'        => 'textfield',
+                    'heading'     => __( 'Profile colour', 'race-series-manager' ),
+                    'description' => __( 'Hex colour such as #f7941d. Empty: default.', 'race-series-manager' ),
+                    'default'     => '',
+                ),
+            ),
+        ),
         'rsm_event_banner'   => array(
             'name'    => __( 'RSM Event banner', 'race-series-manager' ),
             'options' => array(

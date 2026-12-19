@@ -2899,3 +2899,27 @@ msgstr "Η σελίδα αποτελεσμάτων (που ανοίγει το �
 #: includes/results-frontend.php
 msgid "Choose a year. The button opens that year's results page or results PDF."
 msgstr "Διαλέξτε χρονιά. Το κουμπί ανοίγει τη σελίδα ή το PDF των αποτελεσμάτων της."
+
+#: includes/race-profiles.php
+msgid "RS Manager: Race Profiles & Cards"
+msgstr "RS Manager: Προφίλ & κάρτες αγώνων"
+
+#: includes/race-profiles.php
+msgid "Elevation profile and race cards in one block; tap a card to see that race's profile."
+msgstr "Υψομετρικό προφίλ και κάρτες αγώνων σε ένα ενιαίο μπλοκ· πατήστε μια κάρτα για να δείτε το προφίλ του αγώνα."
+
+#: includes/admin-help.php
+msgid "shows the race profile and the race cards in one block: the profile and the chosen race’s details on top, a photo card per race below; tapping a card shows that race’s profile. On phones the cards scroll sideways. Also available as the “RS Manager: Race Profiles & Cards” widget."
+msgstr "δείχνει το προφίλ και τις κάρτες των αγώνων σε ένα μπλοκ: πάνω το προφίλ και τα στοιχεία του επιλεγμένου αγώνα, από κάτω μια κάρτα με φωτογραφία για κάθε αγώνα· πατώντας μια κάρτα εμφανίζεται το προφίλ εκείνου του αγώνα. Στο κινητό οι κάρτες κυλούν οριζόντια. Υπάρχει και ως widget «RS Manager: Προφίλ & κάρτες αγώνων»."
+
+#: includes/admin-menu.php
+msgid "Race profile and race cards in one block; tap a card to see its profile."
+msgstr "Προφίλ και κάρτες αγώνων σε ένα μπλοκ· πατήστε μια κάρτα για να δείτε το προφίλ της."
+
+#: includes/meta-shortcodes.php
+msgid "Race profiles & cards"
+msgstr "Προφίλ & κάρτες αγώνων"
+
+#: includes/flatsome-ux-builder.php
+msgid "RSM Race profiles & cards"
+msgstr "RSM Προφίλ & κάρτες αγώνων"

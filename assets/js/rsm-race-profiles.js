@@ -40,8 +40,8 @@
     function init( root ) {
         var area = root.querySelector( '.rsm-rp__area' );
         var line = root.querySelector( '.rsm-rp__line' );
-        var buttons = root.querySelectorAll( '.rsm-rp__race' );
-        var panels = root.querySelectorAll( '[data-race-index]:not(.rsm-rp__race)' );
+        var buttons = root.querySelectorAll( '.rsm-rp__race, .rsm-rp-card' );
+        var panels = root.querySelectorAll( '.rsm-rp__labels, .rsm-rp__ends, .rsm-rp__info' );
         var labelSets = root.querySelectorAll( '.rsm-rp__labels' );
         var reduce = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
         var samples = 2;
@@ -77,6 +77,9 @@
                 var on = Number( b.getAttribute( 'data-race-index' ) ) === index;
                 b.classList.toggle( 'is-active', on );
                 b.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
+                if ( b.classList.contains( 'rsm-rp-card' ) && b.parentNode ) {
+                    b.parentNode.classList.toggle( 'is-active', on );
+                }
             } );
 
             Array.prototype.forEach.call( panels, function ( p ) {
@@ -121,6 +124,15 @@
         Array.prototype.forEach.call( buttons, function ( b ) {
             b.addEventListener( 'click', function () {
                 select( Number( b.getAttribute( 'data-race-index' ) ) );
+
+                // Cards below the profile: bring the profile back into view
+                // when it has scrolled off the top of the screen.
+                if ( b.classList.contains( 'rsm-rp-card' ) ) {
+                    var chart = root.querySelector( '.rsm-rp__chart' );
+                    if ( chart && chart.getBoundingClientRect().top < 0 && chart.scrollIntoView ) {
+                        chart.scrollIntoView( { behavior: reduce ? 'auto' : 'smooth', block: 'start' } );
+                    }
+                }
             } );
         } );
 

@@ -30,7 +30,7 @@ add_action( 'wp_enqueue_scripts', 'rsm_register_race_profiles_assets', 5 );
  * so the widget does not show unstyled for a moment.
  */
 function rsm_enqueue_race_profiles_widget_assets() {
-    if ( function_exists( 'is_active_widget' ) && is_active_widget( false, false, 'rsm_race_profiles_widget', true ) ) {
+    if ( function_exists( 'is_active_widget' ) && ( is_active_widget( false, false, 'rsm_race_profiles_widget', true ) || is_active_widget( false, false, 'rsm_race_profiles_cards_widget', true ) ) ) {
         wp_enqueue_style( 'rsm-race-profiles' );
     }
 }
@@ -237,6 +237,7 @@ function rsm_race_profiles_data( $event_id ) {
             'finish'   => trim( (string) get_post_meta( $race->ID, '_rsm_race_finish_location', true ) ),
             'when'     => $when,
             'cutoff'   => trim( (string) get_post_meta( $race->ID, '_rsm_race_cutoff_hours', true ) ),
+            'badge'    => function_exists( 'rsm_format_race_showcase_date' ) ? rsm_format_race_showcase_date( $date ) : '',
         );
     }
 
@@ -278,6 +279,7 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
             'bg'    => '',
             'fill'  => '',
             'size'  => 'compact',
+            'cards' => false,
         )
     );
 
@@ -292,6 +294,11 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
 
     wp_enqueue_style( 'rsm-race-profiles' );
     wp_enqueue_script( 'rsm-race-profiles' );
+
+    $cards = ! empty( $args['cards'] );
+    if ( $cards ) {
+        $args['size'] = 'compact';
+    }
 
     // Shared height scale, so a short race also looks smaller.
     $all_ele = array();
@@ -351,7 +358,7 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
 
     ob_start();
     ?>
-    <div class="rsm-rp<?php echo 'large' === $args['size'] ? ' rsm-rp--large' : ''; ?>" id="<?php echo esc_attr( $uid ); ?>" data-rsm-race-profiles<?php echo $style ? ' style="' . esc_attr( $style ) . '"' : ''; ?>>
+    <div class="rsm-rp<?php echo 'large' === $args['size'] ? ' rsm-rp--large' : ''; ?><?php echo $cards ? ' rsm-rp--cards' : ''; ?>" id="<?php echo esc_attr( $uid ); ?>" data-rsm-race-profiles<?php echo $style ? ' style="' . esc_attr( $style ) . '"' : ''; ?>>
         <?php if ( '' !== $args['title'] ) : ?>
             <h2 class="rsm-rp__title"><?php echo esc_html( $args['title'] ); ?></h2>
         <?php endif; ?>
@@ -408,6 +415,7 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
         </div>
 
         <div class="rsm-rp__side">
+        <?php if ( ! $cards ) : ?>
         <ul class="rsm-rp__list" role="list">
             <?php foreach ( $items as $i => $item ) : ?>
                 <?php
@@ -425,6 +433,7 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
                 </li>
             <?php endforeach; ?>
         </ul>
+        <?php endif; ?>
 
         <?php foreach ( $items as $i => $item ) : ?>
             <?php
@@ -445,16 +454,45 @@ function rsm_get_race_profiles_markup( $event_id, $args = array() ) {
             }
             ?>
             <p class="rsm-rp__info" data-race-index="<?php echo esc_attr( $i ); ?>"<?php echo $i === $selected ? '' : ' hidden'; ?>>
-                <strong><?php echo esc_html( $item['title'] ); ?>:</strong>
+                <strong class="rsm-rp__info-title"><?php echo esc_html( $item['title'] ); ?><span class="rsm-rp__colon">:</span></strong>
                 <?php $info_stats = implode( ', ', array_filter( array( $item['distance'], $item['elev'] ) ) ); ?>
                 <?php if ( '' !== $info_stats ) : ?>
-                    <span class="rsm-rp__info-stats"><?php echo esc_html( $info_stats ); ?> · </span>
+                    <span class="rsm-rp__info-stats"><?php echo esc_html( $info_stats ); ?><span class="rsm-rp__sep"> · </span></span>
                 <?php endif; ?>
                 <?php echo esc_html( $parts ? implode( ' · ', $parts ) . '.' : '' ); ?>
                 <a class="rsm-rp__more" href="<?php echo esc_url( $item['url'] ); ?>"><?php esc_html_e( 'Race details', 'race-series-manager' ); ?> &rarr;</a>
             </p>
         <?php endforeach; ?>
         </div>
+
+        <?php if ( $cards ) : ?>
+            <div class="rsm-rp__cards" role="list">
+                <?php foreach ( $items as $i => $item ) : ?>
+                    <?php
+                    $stats = implode( ', ', array_filter( array( $item['distance'], $item['elev'] ) ) );
+                    $pct   = $max_km > 0 && $item['dist_km'] > 0 ? max( 8, round( 100 * $item['dist_km'] / $max_km ) ) : 8;
+                    $img   = function_exists( 'rsm_get_race_showcase_image_url' ) ? rsm_get_race_showcase_image_url( $item['id'] ) : '';
+                    ?>
+                    <div class="rsm-rp-card__item<?php echo $i === $selected ? ' is-active' : ''; ?>" role="listitem">
+                        <button type="button" class="rsm-rp-card<?php echo $i === $selected ? ' is-active' : ''; ?>" data-race-index="<?php echo esc_attr( $i ); ?>" aria-pressed="<?php echo $i === $selected ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $uid ); ?>" style="--rsm-rp-bar-ratio:<?php echo esc_attr( $pct / 100 ); ?>;">
+                            <span class="rsm-rp-card__img"<?php echo $img ? ' style="background-image:url(\'' . esc_url( $img ) . '\');"' : ''; ?>>
+                                <?php if ( '' !== $item['badge'] ) : ?>
+                                    <span class="rsm-rp-card__date"><?php echo esc_html( $item['badge'] ); ?></span>
+                                <?php endif; ?>
+                            </span>
+                            <span class="rsm-rp-card__body">
+                                <span class="rsm-rp-card__bar" aria-hidden="true"></span>
+                                <span class="rsm-rp-card__name"><?php echo esc_html( $item['title'] ); ?></span>
+                                <?php if ( '' !== $stats ) : ?>
+                                    <span class="rsm-rp-card__stats"><?php echo esc_html( $stats ); ?></span>
+                                <?php endif; ?>
+                            </span>
+                        </button>
+                        <a class="rsm-rp-card__link" href="<?php echo esc_url( $item['url'] ); ?>"><?php esc_html_e( 'Race details', 'race-series-manager' ); ?> &rarr;</a>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
     </div>
     <?php
 
@@ -480,6 +518,7 @@ function rsm_race_profiles_shortcode( $atts ) {
             'bg'    => '',
             'fill'  => '',
             'size'  => 'compact',
+            'cards' => '',
         ),
         $atts,
         'rsm_race_profiles'
@@ -498,15 +537,39 @@ function rsm_race_profiles_shortcode( $atts ) {
             'bg'    => $atts['bg'],
             'fill'  => $atts['fill'],
             'size'  => 'large' === $atts['size'] ? 'large' : 'compact',
+            'cards' => in_array( strtolower( (string) $atts['cards'] ), array( 'yes', '1', 'true' ), true ),
         )
     );
 }
 add_shortcode( 'rsm_race_profiles', 'rsm_race_profiles_shortcode' );
 
 /**
+ * SHORTCODE: [rsm_race_profiles_cards event="123"]
+ *
+ * Race profiles and race cards in one block: the profile on top and a card
+ * per race (photo, date, distance, D+) below; tapping a card shows that
+ * race's profile. Same attributes as [rsm_race_profiles] (without size).
+ *
+ * @param array $atts Shortcode attributes.
+ *
+ * @return string
+ */
+function rsm_race_profiles_cards_shortcode( $atts ) {
+    $atts          = is_array( $atts ) ? $atts : array();
+    $atts['cards'] = 'yes';
+    unset( $atts['size'] );
+
+    return rsm_race_profiles_shortcode( $atts );
+}
+add_shortcode( 'rsm_race_profiles_cards', 'rsm_race_profiles_cards_shortcode' );
+
+/**
  * Race profiles widget.
  */
 class RSM_Race_Profiles_Widget extends WP_Widget {
+
+    /** Show the race cards below the profile. */
+    protected $cards = false;
 
     public function __construct() {
         parent::__construct(
@@ -530,7 +593,7 @@ class RSM_Race_Profiles_Widget extends WP_Widget {
             $event_id = rsm_race_profiles_context_event();
         }
 
-        $markup = rsm_get_race_profiles_markup( $event_id );
+        $markup = rsm_get_race_profiles_markup( $event_id, array( 'cards' => $this->cards ) );
         if ( '' === $markup ) {
             return;
         }
@@ -593,9 +656,29 @@ class RSM_Race_Profiles_Widget extends WP_Widget {
 }
 
 /**
- * Register the widget.
+ * Race profiles + race cards widget: one block with the profile on top and
+ * the race cards below.
+ */
+class RSM_Race_Profiles_Cards_Widget extends RSM_Race_Profiles_Widget {
+
+    protected $cards = true;
+
+    public function __construct() {
+        WP_Widget::__construct(
+            'rsm_race_profiles_cards_widget',
+            __( 'RS Manager: Race Profiles & Cards', 'race-series-manager' ),
+            array(
+                'description' => __( 'Elevation profile and race cards in one block; tap a card to see that race\'s profile.', 'race-series-manager' ),
+            )
+        );
+    }
+}
+
+/**
+ * Register the widgets.
  */
 function rsm_register_race_profiles_widget() {
     register_widget( 'RSM_Race_Profiles_Widget' );
+    register_widget( 'RSM_Race_Profiles_Cards_Widget' );
 }
 add_action( 'widgets_init', 'rsm_register_race_profiles_widget' );
